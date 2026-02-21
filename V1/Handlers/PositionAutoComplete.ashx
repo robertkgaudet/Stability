@@ -7,6 +7,7 @@ using System.Web.Services;
 using System.Web.SessionState;
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using System;
 
 
 [WebService(Namespace = "http://tempuri.org/")]
@@ -22,22 +23,23 @@ public class PositionAutoComplete : IHttpHandler, IReadOnlySessionState
 
         string method = context.Request["method"];
         string userId = context.Request["userId"];
+        string organizationId = context.Request["organizationId"];
 
         if (method == "GetSuggestions")
         {
-            GetSuggestions(context, userId);
+            GetSuggestions(context, userId, organizationId);
         }
         else if (method == "SaveNewValues")
         {
-            SaveNewValues(context, userId);
+            SaveNewValues(context, userId, organizationId);
         }
     }
 
-    private void GetSuggestions(HttpContext context, string userId)
+    private void GetSuggestions(HttpContext context, string userId, string organizationId)
     {
         string term = context.Request["term"];
         var suggestions = dc.Positions
-            .Where(p => p.Name.Contains(term))
+            .Where(p => p.Name.Contains(term) && p.OrganizationId == new Guid(organizationId))
             .OrderBy(p => p.Name)
             .Select(p => p.Name)
             .ToList();
@@ -47,7 +49,7 @@ public class PositionAutoComplete : IHttpHandler, IReadOnlySessionState
 		context.Response.Write(json);
     }
 			
-	private void SaveNewValues(HttpContext context, string userId)
+	private void SaveNewValues(HttpContext context, string userId, string organizationId)
     {
         string newValuesJson = context.Request["newValues"];
 		//string userId = context.Request["userId"];
@@ -62,6 +64,7 @@ public class PositionAutoComplete : IHttpHandler, IReadOnlySessionState
                 Position newPosition = new Position
                 {
                     Name = newValue,
+					OrganizationId = new Guid(organizationId),
 					CreatedBy = new System.Guid(userId)
                 };
                 dc.Positions.InsertOnSubmit(newPosition);

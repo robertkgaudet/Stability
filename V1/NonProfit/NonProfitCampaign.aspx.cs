@@ -48,24 +48,50 @@ public partial class V1_NonProfit_NonProfitCampaign : BaseOrganizationWebForm
 
         _todayVolunteerCount = totalVolunteersToday.ToString();
 
-        //TODAYS volunteer hours
-        var todaysVolunteerHours = dc.GetTotalHoursByCauseByDay(organizationEventId).First().Column1;
-        if (todaysVolunteerHours != null)
-        {
-            _todayVolunteerHours = todaysVolunteerHours;
-            _todayVolunteerValue = (Convert.ToInt32(todaysVolunteerHours) * volunteerHourlyRate).ToString("C");
-        }
+		// Ensure volunteerHourlyRate is valid
+		if (volunteerHourlyRate <= 0)
+		{
+			volunteerHourlyRate = 0; // Default to 0 if invalid
+		}
 
-        //TOTAL volunteer hours
-        var totalVolunteerHours = dc.GetTotalHoursByCause(organizationEventId).First().Column1;
-        if (totalVolunteerHours != null)
-        {
-            _totalVolunteerHours = totalVolunteerHours;
-            _totalVolunteerValue = (Convert.ToInt32(totalVolunteerHours) * volunteerHourlyRate).ToString("C");
-        }
+		// TOTAL volunteer hours + value
+		var result = dc.GetTotalHoursByCause(organizationEventId).FirstOrDefault();
+
+		if (result != null && result.TotalHours.HasValue)
+		{
+			decimal totalHours = result.TotalHours.Value;
+
+			int roundedTotalVolunteerHours = (int)Math.Round(totalHours, MidpointRounding.AwayFromZero);
+
+			_totalVolunteerHours = roundedTotalVolunteerHours.ToString();
+
+			_totalVolunteerValue =
+				(roundedTotalVolunteerHours * volunteerHourlyRate).ToString("C");
+		}
+		else
+		{
+			_totalVolunteerHours = "0";
+			_totalVolunteerValue = (0m * volunteerHourlyRate).ToString("C");
+		}
 
 
-        var totalVolunteers = (from uoe in dc.UserOrganizationEvents
+		// TODAY'S volunteer hours
+		var todaysVolunteerHours = dc.GetTotalHoursByCauseByDay(organizationEventId).First().Column1;
+		decimal parsedTodaysVolunteerHours;
+		if (!string.IsNullOrEmpty(todaysVolunteerHours) && decimal.TryParse(todaysVolunteerHours, out parsedTodaysVolunteerHours))
+		{
+			int roundedTodaysVolunteerHours = (int)Math.Round(parsedTodaysVolunteerHours); // Round to the nearest integer
+			_todayVolunteerHours = roundedTodaysVolunteerHours.ToString();
+			_todayVolunteerValue = (roundedTodaysVolunteerHours * volunteerHourlyRate).ToString("C");
+		}
+		else
+		{
+			_todayVolunteerHours = "0";
+			_todayVolunteerValue = (0 * volunteerHourlyRate).ToString("C");
+		}
+
+
+		var totalVolunteers = (from uoe in dc.UserOrganizationEvents
                                join t in dc.Timesheets on uoe.UserId equals t.UserId
                                where uoe.OrganizationEventId == organizationEventId
                                select new { uoe.UserId }).Distinct().Count();
@@ -184,8 +210,8 @@ public partial class V1_NonProfit_NonProfitCampaign : BaseOrganizationWebForm
 
         if (userId == organizationEvent.o.OwnerId || Roles.IsUserInRole("Administrator"))
         {
-            hypViewCases.Visible = true;
-            hypAddCase.Visible = true;
+            hypViewCases.Visible = false;
+            hypAddCase.Visible = false;
             ucPostionNavigation.IsTeamOwner = true;
             editCampaignLink = "/V1/NonProfitAdministration/EditNonProfitCampaign.aspx?OrganizationEventId=" + organizationEvent.oe.OrganizationEventId;
             editPositionsLink = "/V1/NonProfitAdministration/PositionsNeeded.aspx?OrganizationEventId=" + organizationEvent.oe.OrganizationEventId;
@@ -289,8 +315,8 @@ public partial class V1_NonProfit_NonProfitCampaign : BaseOrganizationWebForm
 
         if (userIsInOrganization && User.IsInRole("CaseManager"))
         {
-            hypViewCases.Visible = true;
-            hypAddCase.Visible = true;
+            hypViewCases.Visible = false;
+            hypAddCase.Visible = false;
         }
 
         if (!isActive)
@@ -342,11 +368,16 @@ public partial class V1_NonProfit_NonProfitCampaign : BaseOrganizationWebForm
                 lbDonate.PostBackUrl = string.Format("/V1/NonProfit/DonationDetails.aspx?organizationId={0}&donationCampaignId={1}", organizationId, CampaignId);
                 donateLink = lbDonate.PostBackUrl;
             }
-            else //if (!String.IsNullOrEmpty(organizationEvent.o.DonationURL))
+            
+			if (!String.IsNullOrEmpty(organizationEvent.o.DonationURL))
             {
                 lbDonate.Visible = true;
-                lbDonate.PostBackUrl = string.Format("/V1/NonProfit/Donation.aspx?organizationId={0}", organizationId);
-                donateLink = lbDonate.PostBackUrl;
+				lbDonate.PostBackUrl = organizationEvent.o.DonationURL;
+
+				//lbDonate.PostBackUrl = string.Format("/V1/NonProfit/Donation.aspx?organizationId={0}", organizationId);
+                
+				
+				donateLink = lbDonate.PostBackUrl;
                 //donateLink = organizationEvent.o.DonationURL;
             }
 

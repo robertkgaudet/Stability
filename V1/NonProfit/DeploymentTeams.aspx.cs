@@ -13,20 +13,22 @@ public partial class V1_NonProfit_DeploymentTeams : BaseWebForm
     public string organizationId = string.Empty;
     protected void Page_Load(object sender, EventArgs e)
     {
-
         ucMemberNavigation.UserId = userId.ToString();
         litPageName.Text = "Find Open Positions";
         organizationId = Request.QueryString["organizationId"];
 
         CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
-        var deploymentTeams = (from oep in dc.OrganizationEventPositions
-                               join oe in dc.OrganizationEvents on oep.OrganizationEventId equals oe.OrganizationEventId
+        var deploymentTeams = (from oep in dc.OpenPositions
+							   join oe in dc.OrganizationEvents on oep.OrganizationEventId equals oe.OrganizationEventId
+							   join ev in dc.Events on oe.EventId equals ev.EventId
                                join p in dc.Positions on oep.PositionId equals p.PositionId
                                join county in dc.Counties on oe.StagingCountyId equals county.CountyId
                                join city in dc.Cities on county.Code equals city.Code
                                where oe.IsActive == true
+							   && ev.IsActive == true
                                && oe.OrganizationId == new Guid(organizationId)
                                && oep.DeploymentDate >= DateTime.Now
+							   && oep.IsDeleted == false
                                select new
                                {
                                    oe.OrganizationEventId,
@@ -36,17 +38,17 @@ public partial class V1_NonProfit_DeploymentTeams : BaseWebForm
                                    County = county.Name,
                                    State = county.State,
                                    City = city.City1,
-                                   EarliestDeploymentDate = (from innerOep in dc.OrganizationEventPositions
-                                                             where innerOep.OrganizationEventId == oe.OrganizationEventId
+                                   EarliestDeploymentDate = (from innerOep in dc.OpenPositions
+															 where innerOep.OrganizationEventId == oe.OrganizationEventId
                                                              select innerOep.DeploymentDate).Min(),
-                                   LatestDeploymentDate = (from innerOep in dc.OrganizationEventPositions
-                                                           where innerOep.OrganizationEventId == oe.OrganizationEventId
+                                   LatestDeploymentDate = (from innerOep in dc.OpenPositions
+														   where innerOep.OrganizationEventId == oe.OrganizationEventId
                                                            select innerOep.DeploymentDate).Max(),
-                                   PositionCount = (from innerOep in dc.OrganizationEventPositions
-                                                    where innerOep.OrganizationEventId == oe.OrganizationEventId
+                                   PositionCount = (from innerOep in dc.OpenPositions
+													where innerOep.OrganizationEventId == oe.OrganizationEventId
                                                     select innerOep.PositionId).Distinct().Count(),
-                                   RowNum = (from innerOep in dc.OrganizationEventPositions
-                                             where innerOep.OrganizationEventId == oe.OrganizationEventId
+                                   RowNum = (from innerOep in dc.OpenPositions
+											 where innerOep.OrganizationEventId == oe.OrganizationEventId
                                              orderby innerOep.DeploymentDate ascending
                                              select innerOep.DeploymentDate).FirstOrDefault()
                                }).ToList()
@@ -89,7 +91,7 @@ public partial class V1_NonProfit_DeploymentTeams : BaseWebForm
             lbLatestDeploymentDate.Text = latestDeploymentDate.ToString("ddd, MMM dd yyyy");
             lblDeploymentLocation.Text = city + ", " + state + "<br>(" + county + " County)";
             hypCampaignName.Text = campaignName;
-            hypCampaignName.NavigateUrl = "/Cause/" + URLFriendlyCampaignName;
+            hypCampaignName.NavigateUrl = "/SignUp/" + URLFriendlyCampaignName;
             hypPositions.NavigateUrl = "/SignUp/" + URLFriendlyCampaignName;
             lblPositionCount.Text = positionCount.ToString();
         }

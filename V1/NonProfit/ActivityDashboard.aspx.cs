@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Stability;
+using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Data.SqlClient;
@@ -29,7 +30,6 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 	public string teamCounts = string.Empty;
 	public string urlFriendlyName = string.Empty;
 	public string startDate = string.Empty;
-	protected string AvailabilityByDateJson = "{}";
 
 	protected void Page_Load(object sender, EventArgs e)
 	{
@@ -54,12 +54,17 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 									   where o.URLFriendlyName == urlFriendlyName
 									   select new { o.OrganizationId }).Take(1).SingleOrDefault();
 
-			if (organizationIdCheck.OrganizationId != Guid.Empty)
-			{
-				organizationId = organizationIdCheck.OrganizationId.ToString();
-				// You can now use organizationId safely
+			if(organizationIdCheck != null)
+			{ 
+				if (organizationIdCheck.OrganizationId != Guid.Empty)
+				{
+					organizationId = organizationIdCheck.OrganizationId.ToString();
+					// You can now use organizationId safely
+				}
 			}
 		}
+
+		ucActivityDashboard.OrganizationId = organizationId;
 		var organization = (from o in dc.Organizations
 							where o.OrganizationId == new Guid(organizationId)
 							select new { o.Name, o.LogoSquare, o.Description, o.Logo, o.CoverImage, o.URLFriendlyName }).SingleOrDefault();
@@ -67,6 +72,15 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
         string squareLogo = "/V1/Images/Logo-Placeholder.png";
         if (organization != null)
 		{
+			_teamName = organization.Name;
+			imgLogo.ImageUrl = "/site/Images/Logos/" + organization.LogoSquare;
+			imgDeployedCommunities.ImageUrl = "/site/Images/Logos/" + organization.LogoSquare;
+			imgDeploymentsLogo.ImageUrl = "/site/Images/Logos/" + organization.LogoSquare;
+			imgCard.ImageUrl = "/site/Images/Logos/" + organization.LogoSquare;
+			if (User.Identity.IsAuthenticated)
+			{
+			}
+
 			if (organization.CoverImage != null)
 			{
 				_coverImage = causePhotoFolder + organization.CoverImage;
@@ -79,7 +93,7 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -93,36 +107,31 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 			Master.FbDescription = organization.Description;
 			Master.FbImage = _coverImage;
 			Master.FbSite_name = organization.Name + " Programs on Stability";
-		}
 
-		ucTeamFooter.TeamName = organization.Name;
-		ucTeamFooter.OrganizationId = organizationId;
-		ucTeamHeader.OrganizationId = organizationId;
-		ucTeamHeader.TeamLogo = squareLogo;
-		Master.FbImageType = "image/jpg";
-		Master.FbURL = Request.Url.AbsoluteUri;
+			ucTeamFooter.TeamName = organization.Name;
+			ucTeamFooter.OrganizationId = organizationId;
+			ucTeamHeader.OrganizationId = organizationId;
+			ucTeamHeader.TeamLogo = squareLogo;
+			Master.FbImageType = "image/jpg";
+			Master.FbURL = Request.Url.AbsoluteUri;
 
-		//ucTeamHeader.Logo = logo;
-		//ucTeamHeader.OrganizationId = organizationId;
-		//ucTeamHeader.PageName = "Programs";
-		//ucTeamHeader.TeamDescription = organization.Description;
-		//ucTeamHeader.TeamName = organization.Name;
-		//ucTeamHeader.TeamSquareLogo = squareLogo;
+			//ucTeamHeader.Logo = logo;
+			//ucTeamHeader.OrganizationId = organizationId;
+			//ucTeamHeader.PageName = "Programs";
+			//ucTeamHeader.TeamDescription = organization.Description;
+			//ucTeamHeader.TeamName = organization.Name;
+			//ucTeamHeader.TeamSquareLogo = squareLogo;
 
-		bool isOwner = false;
-		if (User.Identity.IsAuthenticated == true)
-		{
-			var userOrganizationOwner = (from uo in dc.UserOrganizations
-										 join o in dc.Organizations on uo.OrganizationId equals o.OrganizationId
-										 where o.OwnerId == new Guid(Membership.GetUser().ProviderUserKey.ToString()) && (uo.Status== (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending)
-                                         && uo.OrganizationId == new Guid(organizationId)
-										 select o).Take(1).SingleOrDefault();
-
-			if (userOrganizationOwner != null)
+			if (User.Identity.IsAuthenticated == true)
 			{
-				if ((userOrganizationOwner.OwnerId != userId))
+				bool isUserTeamAdministrator = IsUserTeamAdministrator(organizationId, Membership.GetUser().ProviderUserKey.ToString());
+
+				bool isOwner = IsUserIdOwner(organizationId, Membership.GetUser().ProviderUserKey.ToString());
+
+				if (isUserTeamAdministrator || isOwner)
 				{
-					isOwner = true;
+					hypNewDeployment.Visible = true;
+					hypNewDeployment.NavigateUrl = "/V1/NonProfitAdministration/RespondToEvent.aspx?organizationId=" + organizationId;
 				}
 			}
 		}
@@ -133,25 +142,6 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 		#endregion
 
 
-
-
-
-		//Guid userId = GetCurrentUserId();
-
-		var result = GetAvailabilityCountsByDate(new Guid(organizationId));
-
-		var serializer = new JavaScriptSerializer();
-		AvailabilityByDateJson = serializer.Serialize(result);
-
-
-
-
-
-
-
-
-
-
 		var organizationEvents = from oe in dc.OrganizationEvents
 								 where oe.OrganizationId == new Guid(organizationId)
 								 select new { oe.VolunteerHourlyRate, oe.OrganizationEventId };
@@ -160,20 +150,35 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 		decimal? causeVolunteerValue = 0;
 		int totalVolunteerHours = 0;
 
+		// We're looping here to get the rate paid per deployment.
 		foreach (var organizationEvent in organizationEvents)
 		{
-			//Get each cause rate and hours.
-			var totalVolunteerHour = dc.GetTotalHoursByCause(organizationEvent.OrganizationEventId).First().Column1;
-			if (totalVolunteerHour != null)
+			var result = dc.GetTotalHoursByCause(organizationEvent.OrganizationEventId).FirstOrDefault();
+
+			if (result != null && result.TotalHours.HasValue)
 			{
-				totalVolunteerHours += Convert.ToInt32(totalVolunteerHour);
-				causeVolunteerValue += (Convert.ToInt32(totalVolunteerHour) * organizationEvent.VolunteerHourlyRate);
-				totalCauseVolunteerValue += causeVolunteerValue;
+				decimal parsedVolunteerHour = result.TotalHours.Value;
+				decimal hourlyRate = organizationEvent.VolunteerHourlyRate ?? 0;
+
+				totalVolunteerHours += Convert.ToInt32(Math.Floor(parsedVolunteerHour));
+				causeVolunteerValue += parsedVolunteerHour * hourlyRate;
 			}
 		}
 
+
+		if (causeVolunteerValue.HasValue)
+		{
+			// Round to 2 decimal places if not null
+			causeVolunteerValue = Math.Round(causeVolunteerValue.Value, 2);
+		}
+		else
+		{
+			// Default to 0 if null
+			causeVolunteerValue = 0;
+		}
+
 		CultureInfo culture = new CultureInfo("en-US");
-		lblOffset.Text = string.Format(culture, "{0:C}", totalCauseVolunteerValue);
+		lblOffset.Text = string.Format(culture, "{0:C}", causeVolunteerValue);
 		lblHours.Text = string.Format(culture, "{0:N0}", totalVolunteerHours);
 
 		var totalVolunteers = (from org in dc.UserOrganizations
@@ -186,7 +191,10 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 
 		var deployments = from org in dc.Organizations
 						  join oe in dc.OrganizationEvents on org.OrganizationId equals oe.OrganizationId
+						  join ev in dc.Events on oe.EventId equals ev.EventId
 						  where oe.OrganizationId == new Guid(organizationId)
+						  &&
+						  ev.IsActive == true
 						  &&
 						  org.IsActive == true
 						  &&
@@ -206,29 +214,44 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 		litStatesCounties.Text = CrowdRelief.Tools.GetImpactedStateCountyStringByTeam(new Guid(organizationId));
 
 		LoadTeamCountGraph(organizationId);
-	}
 
-	private Dictionary<string, int> GetAvailabilityCountsByDate(Guid organizationId)
-	{
-		using (var dc = new CrowdReliefDBDataContext())
-		{
-			var availability = (from ua in dc.UserAvailableDates
-								join uo in dc.UserOrganizations
-								on ua.UserId equals uo.UserId
-								where uo.OrganizationId == organizationId
-								group ua by ua.DateAvailable into g
-								select new
-								{
-									Date = g.Key,
-									Count = g.Count()
-								})
-								.ToList();
+		//var punches = (from t in dc.Timesheets
+		//			   join uoe in dc.UserOrganizationEvents
+		//				   on t.UserOrganizationEventId equals uoe.UserOrganizationEventId
+		//			   join oe in dc.OrganizationEvents
+		//				   on uoe.OrganizationEventId equals oe.OrganizationEventId
+		//			   where oe.OrganizationId == new Guid(organizationId)
+		//					 && t.TimePunch.HasValue
+		//					 && t.UserOrganizationEventId.HasValue
+		//			   select new
+		//			   {
+		//				   t.UserId,
+		//				   t.UserOrganizationEventId,
+		//				   oe.VolunteerHourlyRate,
+		//				   PunchDate = t.TimePunch.Value.Date,
+		//				   TimePunch = t.TimePunch.Value
+		//			   }).ToList();
 
-			return availability.ToDictionary(
-				x => x.Date.ToString("yyyy-MM-dd"),
-				x => x.Count
-			);
-		}
+		var punches = (from t in dc.Timesheets
+               where t.OrganizationId == new Guid(organizationId)
+                     && t.TimePunch.HasValue
+               select new
+               {
+                   t.UserId,
+                   t.UserOrganizationEventId,
+                   VolunteerHourlyRate = 30, // Fixed rate of $30 per hour
+                   PunchDate = t.TimePunch.Value.Date,
+                   TimePunch = t.TimePunch.Value
+               }).ToList();
+
+		int totalTeamMembers = punches
+			.Select(p => p.UserId)
+			.Distinct()
+			.Count();
+
+		lblContributingMembers.Text = totalTeamMembers.ToString();
+
+
 	}
 
 	public void LoadTeamCountGraph(string organizationId)
@@ -281,13 +304,24 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 			HyperLink hypCauseName = (HyperLink)e.Item.FindControl("hypCauseName");
 			Label lblBeginDate = (Label)e.Item.FindControl("lblBeginDate");
 			Label lblEndDate = (Label)e.Item.FindControl("lblEndDate");
-			Label lblDeploymentLength = (Label)e.Item.FindControl("lblDeploymentLength");
+			Label lblDeploymentLength = (Label)e.Item.FindControl("lblDeploymentLength"); 
+			Label lblHours = (Label)e.Item.FindControl("lblHours");
+			Label lblNumbers = (Label)e.Item.FindControl("lblNumbers");
+			Label lblOffset = (Label)e.Item.FindControl("lblOffset"); 
+			Label lblDays = (Label)e.Item.FindControl("lblDays");
 			HtmlTableCell tdBeginDate = e.Item.FindControl("tdBeginDate") as HtmlTableCell;
 			HtmlTableCell tdEndDate = e.Item.FindControl("tdEndDate") as HtmlTableCell;
 
 			string campaignName = (string)DataBinder.Eval(dataItem.DataItem, "campaignName");
 			string URLFriendlyCampaignName = (string)DataBinder.Eval(dataItem.DataItem, "URLFriendlyCampaignName");
 			Guid organizationEventId = (Guid)DataBinder.Eval(dataItem.DataItem, "OrganizationEventId");
+
+			TimeCalculatorService.TimeCalculationResult result = TimeCalculatorService.TimeCalculator.CalculateTimeSummary(organizationEventId);
+
+			lblHours.Text = result.TotalHours.ToString("N2");
+			lblNumbers.Text = result.NumberOfUsers.ToString(); ;
+			lblOffset.Text = result.TotalValue.ToString("C");
+			lblDays.Text = result.TotalDaysWithEntries.ToString();
 
 			DateTime beginDate = DateTime.Now;
 			if (DataBinder.Eval(dataItem.DataItem, "BeginDate") != null)

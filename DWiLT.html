@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<title>DWiLT Entries Feed</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<style>
+		:root {
+			--bg: #f6f7fb;
+			--text: #374151;
+			--muted: #6b7280;
+			--border: #e5e7eb;
+			--row-alt: #fafafa;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+			background: var(--bg);
+			margin: 16px;
+			color: var(--text);
+		}
+
+		h1 {
+			text-align: center;
+			margin: 6px 0 10px;
+			font-size: clamp(18px,3vw,28px);
+			color: var(--text);
+		}
+
+		h5 {
+			text-align: center;
+			margin: 6px 0 10px;
+			font-size: clamp(12px, 3vw, 18px);
+		}
+
+		.controls {
+			display: grid;
+			gap: 10px;
+			margin: 12px auto 16px;
+			grid-template-columns: 1fr;
+			max-width: 1100px;
+			color: var(--text);
+		}
+
+		@media (min-width:760px) {
+			.controls {
+				grid-template-columns: 1fr 1fr;
+			}
+		}
+
+		.card {
+			background: #fff;
+			border: 1px solid var(--border);
+			border-radius: 10px;
+			padding: 12px;
+			color: var(--text);
+		}
+
+		.row {
+			display: flex;
+			gap: 12px;
+			align-items: center;
+			flex-wrap: wrap;
+		}
+
+		.bucket-group label {
+			margin-right: 12px;
+		}
+
+		input[type="text"], select {
+			padding: 10px 12px;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			font-size: 16px;
+			flex: 1 1 180px;
+			color: var(--text);
+		}
+		/* NEW */
+		input, label, button {
+			color: var(--text);
+		}
+
+		button {
+			padding: 10px 12px;
+			border: 1px solid #cbd5e1;
+			border-radius: 8px;
+			background: #fff;
+			cursor: pointer;
+			font-size: 16px;
+			color: var(--text);
+		}
+
+			button.primary {
+				background: #e5e7eb;
+			}
+
+		.muted {
+			text-align: center;
+			color: var(--muted);
+			margin: 8px 0 14px;
+			font-size: 14px;
+		}
+
+		table {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		th, td {
+			padding: 12px;
+			border-bottom: 1px solid #f1f5f9;
+			text-align: left;
+			color: var(--text);
+		}
+
+		th {
+			background: #f3f4f6;
+			color: var(--text);
+			cursor: pointer;
+			text-transform: uppercase;
+			font-size: 12px;
+			letter-spacing: .05em;
+		}
+
+		tr:nth-child(even) td {
+			background: var(--row-alt);
+		}
+
+		@media (max-width:720px) {
+			table, thead, tbody, th, tr {
+				display: block;
+			}
+
+			thead {
+				display: none;
+			}
+
+			tbody {
+				display: grid;
+				gap: 6px;
+			}
+
+			tr {
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				overflow: hidden;
+				background: #fff;
+			}
+
+			td {
+				display: block;
+				border: 0;
+				padding: 0;
+			}
+
+			.topline {
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 10px 12px;
+				line-height: 1.3;
+				color: var(--text);
+			}
+
+			.caret {
+				cursor: pointer;
+				user-select: none;
+				font-size: 14px;
+				line-height: 1;
+				width: 1em;
+				text-align: center;
+				color: var(--text);
+				transition: transform .25s ease;
+			}
+
+			.bucket {
+				font-weight: 600;
+				color: var(--text);
+			}
+
+			.msg {
+				flex: 1;
+				min-width: 0;
+				color: var(--text);
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.panel {
+				overflow: hidden;
+				max-height: 0;
+				opacity: 0;
+				transition: max-height .25s ease, opacity .25s ease;
+				border-top: 1px solid #eee;
+				color: var(--text);
+				display: none;
+			}
+
+			.panel-inner {
+				padding: 8px 12px 10px 12px;
+			}
+
+			.full-message {
+				margin-top: 6px;
+				white-space: pre-wrap;
+				overflow-wrap: anywhere;
+				line-height: 1.35;
+			}
+			/* full message */
+			.open .caret {
+				transform: rotate(90deg);
+			}
+
+			.open .panel {
+				opacity: 1;
+			}
+		}
+	</style>
+</head>
+<body>
+	<h1>My DWiLT Entries</h1>
+	<h5> Message the @DWiLT_bot on Telegram </h5>
+	<h5>/D Delegate - /W Work - /L Learn - /T Think - /H Get Help</h5>
+
+	<div class="controls">
+		<div class="card">
+			<div class="row bucket-group" style="row-gap:6px;">
+				<strong>Bucket:</strong>
+				<label><input type="radio" name="bucket" value="" checked> All</label>
+				<label><input type="radio" name="bucket" value="Delegate"> Delegate</label>
+				<label><input type="radio" name="bucket" value="Work"> Work</label>
+				<label><input type="radio" name="bucket" value="Learn"> Learn</label>
+				<label><input type="radio" name="bucket" value="Think"> Think</label>
+			</div>
+			<div class="row" style="margin-top:4px;">
+				<label><input type="checkbox" id="doneOnly"> Done</label>
+			</div>
+			<!-- NEW: Date dropdown -->
+			<div class="row" style="margin-top:4px;">
+				<strong>Date:</strong>
+				<select id="dateFilter">
+					<option value="">All dates</option>
+					<!-- options populated from data -->
+				</select>
+			</div>
+		</div>
+
+		<div class="card">
+			<div class="row">
+				<input id="msgSearch" placeholder="Search message…" />
+				<input id="assigneeSearch" placeholder="Search assignee…" />
+			</div>
+			<div class="row">
+				<button id="apply" class="primary">Apply</button>
+				<button id="clear">Clear</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="muted" id="updated"></div>
+
+	<table aria-label="DWiLT Entries">
+		<thead>
+			<tr>
+				<th data-sort="message">Message</th>
+				<th data-sort="bucket">Bucket</th>
+				<th data-sort="status">Status</th>
+				<th data-sort="assignee">Assignee</th>
+				<th data-sort="user_id">User ID</th>
+				<th data-sort="message_id">Message ID</th>
+				<th data-sort="timestamp">Timestamp</th>
+			</tr>
+		</thead>
+		<tbody id="rows">
+			<tr><td colspan="7" style="text-align:center;">Loading…</td></tr>
+		</tbody>
+	</table>
+
+	<script>
+		const URL = "https://hook.us2.make.com/bkptyv6niuaxmh1setu39b4o0ef50yi0";
+
+		const rowsEl = document.getElementById("rows");
+		const updatedEl = document.getElementById("updated");
+		const msgSearchEl = document.getElementById("msgSearch");
+		const assigneeSearchEl = document.getElementById("assigneeSearch");
+		const doneOnlyEl = document.getElementById("doneOnly");
+		const dateFilterEl = document.getElementById("dateFilter"); // NEW
+		const applyBtn = document.getElementById("apply");
+		const clearBtn = document.getElementById("clear");
+
+		let allEntries = [];
+		let sortField = null;
+		let sortAsc = true;
+
+		const HEADERS = [
+			{ key: "message", label: "Message" },
+			{ key: "bucket", label: "Bucket" },
+			{ key: "status", label: "Status" },
+			{ key: "assignee", label: "Assignee" },
+			{ key: "user_id", label: "User ID" },
+			{ key: "message_id", label: "Message ID" },
+			{ key: "timestamp", label: "Timestamp" },
+		];
+
+		function esc(s) {
+			return (s == null ? "" : String(s))
+				.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+		}
+
+		function formatDate(ts) {
+			if (!ts) return "";
+			const d = new Date(ts);
+			if (isNaN(d)) return esc(ts);
+			const mm = (d.getMonth() + 1).toString().padStart(2, '0');
+			const dd = d.getDate().toString().padStart(2, '0');
+			const yy = d.getFullYear().toString().slice(-2);
+			return `${mm}/${dd}/${yy}`;
+		}
+
+		function normalizePayload(payload) {
+			if (payload && typeof payload.json === "string") {
+				try { payload = JSON.parse(payload.json); } catch { }
+			}
+			const items = Array.isArray(payload.items)
+				? payload.items.map(it => it?.data ? it.data : it)
+				: [];
+			return { updatedAt: payload.updatedAt, items };
+		}
+
+		// NEW: build date dropdown from entries
+		function buildDateOptions(items) {
+			const set = new Set();
+			for (const it of items) {
+				const f = formatDate(it?.timestamp);
+				if (f) set.add(f);
+			}
+			const dates = Array.from(set);
+			// sort newest first by converting back to Date
+			dates.sort((a, b) => {
+				const [am, ad, ay] = a.split('/'); const [bm, bd, by] = b.split('/');
+				const da = new Date(`20${ay}-${am}-${ad}`); // yy→20yy assumption
+				const db = new Date(`20${by}-${bm}-${bd}`);
+				return db - da;
+			});
+
+			// preserve current choice if still present
+			const prev = dateFilterEl.value || "";
+			dateFilterEl.innerHTML = `<option value="">All dates</option>` +
+				dates.map(d => `<option value="${d}">${d}</option>`).join("");
+
+			if (prev && dates.includes(prev)) dateFilterEl.value = prev;
+		}
+
+		async function load() {
+			const res = await fetch(URL, { cache: "no-store" });
+			const raw = await res.json();
+			const { updatedAt, items } = normalizePayload(raw);
+			allEntries = items;
+
+			// build date options based on the current dataset
+			buildDateOptions(allEntries); // NEW
+
+			updatedEl.textContent = "Updated: " + (updatedAt || new Date().toISOString());
+			render(applyCurrentFiltersAndSort());
+		}
+
+		function applyCurrentFiltersAndSort() {
+			const bucket = document.querySelector('input[name="bucket"]:checked')?.value || "";
+			const doneOnly = doneOnlyEl.checked;
+			const msgQ = (msgSearchEl.value || "").toLowerCase().trim();
+			const asgQ = (assigneeSearchEl.value || "").toLowerCase().trim();
+			const dateChoice = (dateFilterEl.value || "");  // NEW
+
+			let result = allEntries.filter(it => {
+				if (bucket && it.bucket !== bucket) return false;
+				if (doneOnly && it.status !== "done") return false;
+				if (msgQ && !(it.message || "").toLowerCase().includes(msgQ)) return false;
+				if (asgQ && !(it.assignee || "").toLowerCase().includes(asgQ)) return false;
+
+				// NEW: filter by selected date (formatted like formatDate)
+				if (dateChoice) {
+					const d = formatDate(it.timestamp);
+					if (d !== dateChoice) return false;
+				}
+				return true;
+			});
+
+			if (sortField) {
+				result.sort((a, b) => {
+					if (sortField === "timestamp") {
+						const da = new Date(a.timestamp || 0), db = new Date(b.timestamp || 0);
+						return sortAsc ? da - db : db - da;
+					}
+					const va = (a[sortField] || "").toString().toLowerCase();
+					const vb = (b[sortField] || "").toString().toLowerCase();
+					if (va < vb) return sortAsc ? -1 : 1;
+					if (va > vb) return sortAsc ? 1 : -1;
+					return 0;
+				});
+			}
+			return result;
+		}
+
+		function render(list) {
+			if (!list.length) {
+				rowsEl.innerHTML = "<tr><td colspan='7' style='text-align:center;'>No entries found</td></tr>";
+				return;
+			}
+
+			if (window.innerWidth <= 720) {
+				rowsEl.innerHTML = list.map(it => `
+			  <tr>
+				<td>
+				  <div class="topline">
+					<span class="caret" tabindex="0">▶</span>
+					<span class="bucket">[${esc(it.bucket)}]</span>
+					<span class="msg">${esc(it.message)}</span>
+				  </div>
+				  <div class="panel">
+					<div class="panel-inner">
+					  <div><strong>Status:</strong> ${esc(it.status)}</div>
+					  <div><strong>Assignee:</strong> ${esc(it.assignee)}</div>
+					  <div><strong>User ID:</strong> ${esc(it.user_id)}</div>
+					  <div><strong>Message ID:</strong> ${esc(it.message_id)}</div>
+					  <div><strong>Date:</strong> ${formatDate(it.timestamp)}</div>
+					  <div class="full-message"><strong>Message:</strong> ${esc(it.message)}</div>
+					</div>
+				  </div>
+				</td>
+			  </tr>
+			`).join("");
+
+				rowsEl.querySelectorAll("tr").forEach(tr => {
+					const caret = tr.querySelector(".caret");
+					const panel = tr.querySelector(".panel");
+					if (!caret || !panel) return;
+
+					const toggle = () => {
+						const isOpen = tr.classList.toggle("open");
+						if (isOpen) {
+							caret.textContent = "▼";
+							panel.style.display = "block";
+							panel.style.maxHeight = "0px";
+							panel.style.opacity = "0";
+							const h = panel.scrollHeight;
+							requestAnimationFrame(() => {
+								panel.style.maxHeight = h + "px";
+								panel.style.opacity = "1";
+							});
+						} else {
+							caret.textContent = "▶";
+							panel.style.maxHeight = panel.scrollHeight + "px";
+							requestAnimationFrame(() => {
+								panel.style.maxHeight = "0px";
+								panel.style.opacity = "0";
+							});
+							panel.addEventListener("transitionend", function end() {
+								panel.style.display = "none";
+								panel.removeEventListener("transitionend", end);
+							});
+						}
+					};
+
+					caret.addEventListener("click", toggle);
+					caret.addEventListener("keydown", e => {
+						if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+					});
+				});
+
+			} else {
+				rowsEl.innerHTML = list.map(it => `
+			  <tr>
+				${HEADERS.map(h => {
+					const val = h.key === "timestamp" ? formatDate(it[h.key]) : esc(it[h.key]);
+					return `<td data-label="${h.label}">${val}</td>`;
+				}).join("")}
+			  </tr>
+			`).join("");
+			}
+		}
+
+		// Desktop sorting
+		document.querySelectorAll("th[data-sort]").forEach(th => {
+			th.addEventListener("click", () => {
+				const field = th.getAttribute("data-sort");
+				if (sortField === field) sortAsc = !sortAsc;
+				else { sortField = field; sortAsc = true; }
+				render(applyCurrentFiltersAndSort());
+			});
+		});
+
+		// Filters
+		applyBtn.addEventListener("click", () => render(applyCurrentFiltersAndSort()));
+		clearBtn.addEventListener("click", () => {
+			document.querySelector('input[name="bucket"][value=""]')?.click();
+			doneOnlyEl.checked = false;
+			msgSearchEl.value = ""; assigneeSearchEl.value = "";
+			dateFilterEl.value = "";               // NEW: reset date
+			sortField = null; sortAsc = true;
+			render(applyCurrentFiltersAndSort());
+		});
+
+		msgSearchEl.addEventListener("keydown", e => { if (e.key === "Enter") render(applyCurrentFiltersAndSort()); });
+		assigneeSearchEl.addEventListener("keydown", e => { if (e.key === "Enter") render(applyCurrentFiltersAndSort()); });
+		document.querySelectorAll('input[name="bucket"]').forEach(r => r.addEventListener("change", () => render(applyCurrentFiltersAndSort())));
+		doneOnlyEl.addEventListener("change", () => render(applyCurrentFiltersAndSort()));
+		dateFilterEl.addEventListener("change", () => render(applyCurrentFiltersAndSort())); // NEW
+
+		load();
+	</script>
+
+	<!-- Telegram Login Widget & auth callback can stay as-is -->
+</body>
+</html>

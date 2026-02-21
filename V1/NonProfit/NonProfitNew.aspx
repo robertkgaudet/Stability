@@ -1,12 +1,18 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/V1/MasterPages/Homer.master" AutoEventWireup="true" CodeFile="NonProfitNew.aspx.cs" Inherits="V1_Administration_NonProfitNew" %>
+﻿<%@ Page Title="" ValidateRequest="false" Language="C#" MasterPageFile="~/V1/MasterPages/Homer.master" AutoEventWireup="true" CodeFile="NonProfitNew.aspx.cs" Inherits="V1_Administration_NonProfitNew" %>
 <%@ MasterType VirtualPath="~/V1/MasterPages/Homer.master"%>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
     <link rel="stylesheet" href="/Homer/vendor/sweetalert/lib/sweet-alert.css" />
 	<script src="/Homer/vendor/iCheck/icheck.min.js"></script>	<script src="/Homer/vendor/jquery-validation/jquery.validate.min.js"></script>
+    <link rel="stylesheet" href="/Homer/vendor/summernote/dist/summernote.css" />
+    <link rel="stylesheet" href="/Homer/vendor/summernote/dist/summernote-bs3.css" />
 
 	<script>
 		$(function () {
+			// Add custom validation method for alphanumeric characters only
+			$.validator.addMethod("alphanumericNoSpaces", function (value, element) {
+				return this.optional(element) || /^[a-zA-Z0-9]+$/.test(value);
+			}, "Please enter only alphanumeric characters without spaces or special characters.");
 
 			$("#form1").validate({
 				rules: {
@@ -14,7 +20,8 @@
 					required: true
 					},
 					<%=txtURLFriendlyName.UniqueID%>: {
-					required: true
+						required: true,
+						alphanumericNoSpaces: true
 					}, 
 					<%=txtWebsite.UniqueID%>: {
 						url: true
@@ -72,6 +79,12 @@
 							minlength: 5
 					}
 				},
+				messages: {
+					<%=txtURLFriendlyName.UniqueID%>: {
+				required: "This field is required.",
+				alphanumericNoSpaces: "Only alphanumeric characters are allowed, no spaces or special characters."
+					}
+				},
 				submitHandler: function (form) {
 					form.submit();
 				}
@@ -86,13 +99,32 @@
 				$(document).ready(function () {
 					$('input[type="checkbox"]').each(function () {
 						$(this).addClass("i-checks");
-					});
+				});
 
 				<%=preselectedNonProfitJQuery%>
 
 				$("#nonProfit.dropdown-menu li").click(function () {
 					$("#btn-NonProfitDropdown.nonProfit").html($(this).text());
 					$("#<%=hidParentOrganizationId.ClientID%>").val($(this).attr('id'));
+				});
+
+
+				$('#<%=txtDescription.ClientID%>').summernote({
+					toolbar: [
+						['style', ['bold', 'italic', 'underline']],
+						['alignment', ['ul', 'ol', 'paragraph']]
+					],
+
+					height: 125
+				});
+
+				$('#<%=txtPurposeMission.ClientID%>').summernote({
+					toolbar: [
+						['style', ['bold', 'italic', 'underline']],
+						['alignment', ['ul', 'ol', 'paragraph']]
+					],
+
+					height: 125
 				});
 			});
 		});
@@ -232,14 +264,14 @@
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Description</label>
 								<div class="col-sm-5">
-									<textarea id="txtDescription" runat="server" class="form-control" placeholder="Organization Description"></textarea>
+									<asp:TextBox id="txtDescription" runat="server" class="form-control" placeholder="Organization Description" TextMode="MultiLine" Rows="10" ClientIDMode="Static"></asp:TextBox>
 								</div>
 							</div>
 
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Purpose/Mission</label>
 								<div class="col-sm-5">
-									<textarea id="txtPurposeMission" runat="server" class="form-control" placeholder="Organization Mission & Purpose"></textarea>
+									<asp:TextBox id="txtPurposeMission" runat="server" class="form-control" placeholder="Organization Mission & Purpose" TextMode="MultiLine" Rows="10" ClientIDMode="Static"></asp:TextBox>
 								</div>
 							</div>
 
@@ -420,6 +452,7 @@
 
 			</div>
 		</div>	
+    <script src="/Homer/vendor/summernote/dist/summernote.min.js"></script>
     <script>
 		document.getElementById('<%=txtOrganization.ClientID%>').addEventListener('input', function () {
 

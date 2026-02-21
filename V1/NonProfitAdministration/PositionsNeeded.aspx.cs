@@ -180,6 +180,7 @@ public partial class V1_NonProfitAdministration_PositionsNeeded : BaseWebForm
 		string[] arrivalTimeArr = Request.Form.GetValues("arrivalTime[]");
 		string[] leaveTimeArr = Request.Form.GetValues("leaveTime[]");
 		string[] isRemoteArr = Request.Form.GetValues("isRemote[]");
+		string[] volunteerHourlyRateArr = Request.Form.GetValues("volunteerHourlyRate[]"); // New field
 
 		//Insert the message.
 
@@ -189,9 +190,9 @@ public partial class V1_NonProfitAdministration_PositionsNeeded : BaseWebForm
 			string position = positionArr[i];
 			string positionCount = positionCountArr[i];
 			bool isRemote = isRemoteArr[i] == "1";
-
 			string arrivalTime = arrivalTimeArr[i];
 			string leaveTime = leaveTimeArr[i];
+			string volunteerHourlyRate = volunteerHourlyRateArr[i]; // New field
 
 			TimeSpan arrivalTimeSpan = TimeSpan.Zero;
 			TimeSpan leaveTimeSpan = TimeSpan.Zero;
@@ -242,8 +243,8 @@ public partial class V1_NonProfitAdministration_PositionsNeeded : BaseWebForm
 				positionId = positions.PositionId;
 			}
 
-			//INSERT ORGANIZATIONEVENTPOSITION
-			OrganizationEventPosition oep = new OrganizationEventPosition();
+			//INSERT openPositions
+			OpenPosition oep = new OpenPosition();
 			oep.OrganizationEventPositionId = organizationEventPositionId;
 			oep.OrganizationEventId = new Guid(organizationEventId);
 
@@ -264,11 +265,16 @@ public partial class V1_NonProfitAdministration_PositionsNeeded : BaseWebForm
 			{
 				oep.NumberNeeded = positionCountInt;
 			}
+			decimal hourlyRate;
+			if (decimal.TryParse(volunteerHourlyRate, out hourlyRate)) // Parse and validate the new field
+			{
+				oep.VolunteerHourlyRate = hourlyRate;
+			}
 			oep.PositionId = positionId;
 			oep.IsDeleted = false;
 			oep.CreatedBy = userId;
 			oep.CreatedOn = DateTime.Now;
-			dc.OrganizationEventPositions.InsertOnSubmit(oep);
+			dc.OpenPositions.InsertOnSubmit(oep);
 			dc.SubmitChanges();
 		}
 	}

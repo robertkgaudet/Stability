@@ -18,6 +18,7 @@ using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
 using System.Web.UI.WebControls;
+using Twilio.Rest.FlexApi.V1;
 using Twilio.TwiML.Voice;
 public partial class V1_NonProfit_People : BaseOrganizationWebForm
 {
@@ -41,6 +42,8 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
     public bool hideTeamList = false;
     private int pageSize = 50;
     private int pageNumber = 1;
+	public string URLFriendlyName;
+	public string profilePhotoFolder = System.Configuration.ConfigurationManager.AppSettings["profilePhotoFolder"].ToString();
 
 	public bool isSiteAdministrator = false;
 	public bool isTeamAdministrator = false;
@@ -92,6 +95,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
 		phAdminControls.Visible = false;
 		hiddenAdminRole.Value = "0";
 		btnRemoveTeamMember.Visible = false;
+		bool hideTeamListFlag = false;
 
         if (organization != null)
         {
@@ -105,7 +109,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
             ucTeamHeader._teamTitle = organization.Name;
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -128,6 +132,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
 			ucTeamFooter.TeamName			= organization.Name;
 			ucTeamFooter.OrganizationId		= organizationId;
 			teamName						= organization.Name;
+			URLFriendlyName					= organization.URLFriendlyName;
 
 			//ucTeamHeader.Logo = logo;
 			//ucTeamHeader.OrganizationId = organizationId;
@@ -153,6 +158,11 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
 				//FIRST SET IsSiteAdministrator, IsTeamMember, IsTeamOwner and IsTeamAdministrator
 
 				isSiteAdministrator = User.IsInRole("Administrator");
+
+				if(isSiteAdministrator)
+				{
+					btnteamOwner.Visible = true;
+				}
 
 				//SET AS TEAM MEMBER
 				isTeamMember = dc.UserOrganizations.Any(uo => uo.OrganizationId == new Guid(organizationId) && uo.UserId == userId && (uo.Status == (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending));
@@ -197,19 +207,61 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
 					hypInviteTeamMembers.NavigateUrl = "/V1/NonProfitAdministration/InviteTeam.aspx?organizationId=" + organizationId;
 				}
 
+				if (isSiteAdministrator)
+				{
+					if (organization.EnableTeamMemberVerification == false)
+					{
+						//THIS IS FOR THE VERIFIED BADGES ON THE TEAM ADMIN PANELS
+						//'TEAM VERIFIED'
+						//ENABLE FEATURE THAT LET'S ADMINS APPROVE TEAM MEMBERS
+						lblTeamVerified.Visible = false;
+						cbTeamVerified.Visible = false;
+					}
+
+					btnRemoveTeamMember.Visible = true;
+					phAdminControls.Visible = true;
+					hiddenAdminRole.Value = "1";
+				}
 				//SHOW TEAM LIST TO ALL SIGNED IN USERS UNLESS TEAM ADMIN HAS HIDDEN IT.
 				if (!hideTeamList || isSiteAdministrator || isTeamOwner || isTeamAdministrator)
 				{
 					//SHOW TEAM LIST
 					LoadTeamList();
+					LoadEvents();
+					LoadDropdowns();
+
+					if(hideTeamList)
+					{
+						divTeamListAlert.Attributes["class"] = "alert alert-danger";
+						phTableIsHiddenFromNonAdministrators.Visible = true;
+						litTeamVisibilityMessage.Text = "<i class='fa fa-warning'></i> <b>Team Administrator Note</b>: Member list is set to <b>hidden</b> in your settings. Only Team Administrators can see the list.<br />";
+						hypSettings.NavigateUrl = "/V1/NonProfitAdministration/Settings.aspx?organizationId=" + organizationId;
+					}
+					else
+					{
+						if(isSiteAdministrator || isTeamOwner || isTeamAdministrator)
+						{
+							divTeamListAlert.Attributes["class"] = "alert alert-success";
+							phTableIsHiddenFromNonAdministrators.Visible = true;
+							litTeamVisibilityMessage.Text = "<i class='fa fa-warning'></i> <b>Team Administrator Note</b>: Member list is <b>visible</b> to your team and the public.<br />";
+							hypSettings.NavigateUrl = "/V1/NonProfitAdministration/Settings.aspx?organizationId=" + organizationId;
+						}
+					}
 				}
 				else
 				{
 					//HIDE TEAM LIST
+					phTableIsHiddenFromNonAdministrators.Visible = false;
+					hideTeamListFlag = true;
+					divHiddenList.Visible = true;
+					litHiddenListMessage.Text = "<i class=\"fa fa-2x fa-exclamation-circle\"></i><hr>Contact a team administrator to see the team list.";
+					navPaging.Visible = false;
+					loader.Visible = false;
+					divSearch.Visible = false;
 					divTeamListMessage.Visible = true;
 					divFilterMessage.Visible = false;
 					litMessage.Text = "<i class=\"fa fa-2x fa-exclamation-circle\"></i><hr>Contact a team administrator to see the team list.";
-					LoadTeamList();
+					//LoadTeamList();
 				}
 			}
 			else
@@ -244,11 +296,13 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
 				divSms.Visible = false;
 			}
 
-			LoadEvents();
-			LoadDropdowns();
 			//SearchButton_Click(SearchButton, EventArgs.Empty); // Calls the search function
-			ScriptManager.RegisterStartupScript(this, this.GetType(), "UpdatePanelTrigger", "setTimeout(function() { __doPostBack('" + SearchButton.UniqueID + "', ''); }, 100);", true);
+			if(!hideTeamListFlag)
+			{ 
+				ScriptManager.RegisterStartupScript(this, this.GetType(), "UpdatePanelTrigger", "setTimeout(function() { __doPostBack('" + SearchButton.UniqueID + "', ''); }, 100);", true);
+			}
 		}
+
 	}
 
 	public void LoadTeamList()
@@ -364,106 +418,154 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
         return "Emails sent successfully!";
 
     }
-    [WebMethod]
-    public static string MakeTeamOwner(Guid selectedUser)
-    {
-        string orgId = organizationId;
-        using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
-        {
-            var organization = dc.Organizations.FirstOrDefault(o => o.OrganizationId == new Guid(orgId));
-            Guid oldOwnerId = Guid.Empty;
-            if (organization.OwnerId != null)
-            {
-                oldOwnerId = organization.OwnerId.Value;
-                organization.OwnerId = selectedUser;
-                dc.SubmitChanges();
-                var oldUserOrg = dc.UserOrganizations
-                    .FirstOrDefault(x => x.UserId == oldOwnerId && x.OrganizationId == organization.OrganizationId && x.Status == (int)RequestStatus.Approved);
+	[WebMethod]
+	public static string MakeTeamOwner(Guid selectedUser)
+	{
+		try
+		{
+			string orgId = organizationId;
 
-                var newUserOrg = dc.UserOrganizations
-                 .FirstOrDefault(x => x.UserId == selectedUser && x.OrganizationId == organization.OrganizationId && x.Status == (int)RequestStatus.Approved);
-                var previousOwners = dc.UserOrganizations
-               .Where(x => x.OrganizationId == organization.OrganizationId && x.IsPreviousOwner == true && x.Status == (int)RequestStatus.Approved)
-               .FirstOrDefault();
-                if (previousOwners != null)
-                {
-                    previousOwners.IsPreviousOwner = false;
-                }
+			using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+			{
+				// Fetch the organization
+				var organization = dc.Organizations.FirstOrDefault(o => o.OrganizationId == new Guid(orgId));
+				if (organization == null)
+				{
+					return "Organization not found.";
+				}
 
-                if (oldUserOrg != null)
-                {
-                    oldUserOrg.IsOwner = false;
-                    oldUserOrg.IsPreviousOwner = true;
-                }
+				// Check if the selected user exists in the organization
+				var newUserOrg = dc.UserOrganizations
+					.FirstOrDefault(x => x.UserId == selectedUser 
+					&& x.OrganizationId == organization.OrganizationId 
+					&& (x.Status == (int)RequestStatus.Approved || x.Status == (int)RequestStatus.Pending));
+				if (newUserOrg == null)
+				{
+					return "Selected user is not part of the organization or not approved.";
+				}
 
-                if (newUserOrg != null)
-                {
-                    newUserOrg.IsOwner = true;
-                }
-                dc.SubmitChanges();
-                pevUserId = oldOwnerId;
-                newUserId = selectedUser;
-                SendTeamOwnerChangeEmail(pevUserId, newUserId, new Guid(organizationId));
-            }
-            else
-            {
-                organization.OwnerId = selectedUser;
-                dc.SubmitChanges();
-                var newUserOrg = dc.UserOrganizations
-                .FirstOrDefault(x => x.UserId == selectedUser && x.OrganizationId == organization.OrganizationId && x.Status == (int)RequestStatus.Approved);
-                newUserOrg.IsOwner = true;
-                dc.SubmitChanges();
-            }
+				Guid oldOwnerId = Guid.Empty;
 
-        }
-        return "Team owner updated successfully.";
-    }
-    [WebMethod]
-    public static string RemoveTeamMember(Guid selectedUser)
-    {
-        string orgId = organizationId;
-        using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
-        {
-            var userOrg = dc.UserOrganizations
-                        .FirstOrDefault(uo => uo.OrganizationId == new Guid(orgId) && uo.UserId == selectedUser);
-            var userHistory = dc.UserOrganizationHistories
-        .FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
-            if (userOrg != null)
-            {
-                if (userOrg != null)
-                {
-                    int previousStatus = userOrg.Status;
-                    if (userHistory != null)
-                    {
+				// Handle the case where there is an existing owner
+				if (organization.OwnerId != null)
+				{
+					oldOwnerId = organization.OwnerId.Value;
+					organization.OwnerId = selectedUser;
+					dc.SubmitChanges();
 
-                        userHistory.PreviousStatus = previousStatus;
-                        userHistory.StatusChangedOn = DateTime.Now;
+					// Update the old owner's status
+					var oldUserOrg = dc.UserOrganizations
+						.FirstOrDefault(x => x.UserId == oldOwnerId && x.OrganizationId == organization.OrganizationId && x.Status == (int)RequestStatus.Approved);
+					if (oldUserOrg != null)
+					{
+						oldUserOrg.IsOwner = false;
+						oldUserOrg.IsPreviousOwner = true;
+					}
 
-                    }
-                    else
-                    {
-                        UserOrganizationHistory history = new UserOrganizationHistory
-                        {
-                            UserOrganizationHistoryId = Guid.NewGuid(),
-                            UserOrganizationId = userOrg.UserOrganizationId,
-                            UserId = selectedUser,
-                            PreviousStatus = previousStatus,
-                            StatusChangedOn = DateTime.Now,
-                            DateToReApply = null
-                        };
-                    }
+					// Update the new owner's status
+					newUserOrg.IsOwner = true;
 
+					// Reset any previous owners
+					var previousOwners = dc.UserOrganizations
+						.Where(x => x.OrganizationId == organization.OrganizationId && x.IsPreviousOwner == true && x.Status == (int)RequestStatus.Approved)
+						.FirstOrDefault();
+					if (previousOwners != null)
+					{
+						previousOwners.IsPreviousOwner = false;
+					}
 
-                    userOrg.Status = (int)RequestStatus.RemovedByAdmin;
-                    dc.SubmitChanges();
-                }
-                RemoveTeamMemberId = selectedUser;
-                SendRemoveTeamMemberEmail(RemoveTeamMemberId, new Guid(organizationId));
-            }
-        }
-        return "Team member remove successfully.";
-    }
-    public static void SendRemoveTeamMemberEmail(Guid RemoveTeamMemberId, Guid organizationId)
+					dc.SubmitChanges();
+
+					// Send notification emails
+					pevUserId = oldOwnerId;
+					newUserId = selectedUser;
+					SendTeamOwnerChangeEmail(pevUserId, newUserId, new Guid(organizationId));
+				}
+				else
+				{
+					// If there is no existing owner, set the selected user as the owner
+					organization.OwnerId = selectedUser;
+					dc.SubmitChanges();
+
+					newUserOrg.IsOwner = true;
+					dc.SubmitChanges();
+				}
+			}
+
+			return "Team owner updated successfully.";
+		}
+		catch (Exception ex)
+		{
+			// Log the exception (optional: use a logging framework)
+			return "An error occurred while updating the team owner: " + ex.Message;
+		}
+	}
+
+	[WebMethod]
+	public static string RemoveTeamMember(Guid selectedUser)
+	{
+		try
+		{
+			string orgId = organizationId;
+
+			using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+			{
+				// Fetch the user organization record
+				var userOrg = dc.UserOrganizations
+					.FirstOrDefault(uo => uo.OrganizationId == new Guid(orgId) && uo.UserId == selectedUser);
+
+				if (userOrg == null)
+				{
+					// Return only the message for "not found"
+					return "User not found in the organization.";
+				}
+
+				// Fetch the user organization history
+				var userHistory = dc.UserOrganizationHistories
+					.FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
+
+				// Update the user organization history
+				int previousStatus = (int)userOrg.Status;
+				if (userHistory != null)
+				{
+					userHistory.PreviousStatus = previousStatus;
+					userHistory.StatusChangedOn = DateTime.Now;
+				}
+				else
+				{
+					// Create a new history record if it doesn't exist
+					UserOrganizationHistory history = new UserOrganizationHistory
+					{
+						UserOrganizationHistoryId = Guid.NewGuid(),
+						UserOrganizationId = userOrg.UserOrganizationId,
+						UserId = selectedUser,
+						PreviousStatus = previousStatus,
+						StatusChangedOn = DateTime.Now,
+						DateToReApply = null
+					};
+					dc.UserOrganizationHistories.InsertOnSubmit(history);
+				}
+
+				// Update the user organization status
+				userOrg.Status = (int)RequestStatus.RemovedByAdmin;
+				dc.SubmitChanges();
+
+				// Send notification email
+				RemoveTeamMemberId = selectedUser;
+				SendRemoveTeamMemberEmail(RemoveTeamMemberId, new Guid(organizationId));
+
+				// Return only the success message
+				return "Team member removed successfully.";
+			}
+		}
+		catch (Exception ex)
+		{
+			// Log the exception (optional: use a logging framework)
+			// Return only the error message
+			return "An error occurred while removing the team member: " + ex.Message;
+		}
+	}
+	public static void SendRemoveTeamMemberEmail(Guid RemoveTeamMemberId, Guid organizationId)
     {
         using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
         {
@@ -564,9 +666,10 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
             String loweredEmail = (String)DataBinder.Eval(dataItem.DataItem, "LoweredEmail");
             String phoneNUmber = (String)DataBinder.Eval(dataItem.DataItem, "phoneNUmber");
             String description = (String)DataBinder.Eval(dataItem.DataItem, "Description");
-            V1_UserControls_TeamLogo ucTeamLogo = (V1_UserControls_TeamLogo)e.Item.FindControl("ucUserNameWithBadges");
-            bool receiveSMSNotifications = DataBinder.Eval(dataItem.DataItem, "ReceiveSMSNotifications") != DBNull.Value &&
-                                    (bool)DataBinder.Eval(dataItem.DataItem, "ReceiveSMSNotifications");
+			String filenameResized = (String)DataBinder.Eval(dataItem.DataItem, "FilenameResized");
+			V1_UserControls_TeamLogo ucTeamLogo = (V1_UserControls_TeamLogo)e.Item.FindControl("ucUserNameWithBadges");
+            bool receiveSMSNotifications = DataBinder.Eval(dataItem.DataItem, "ReceiveSMSNotifications") != DBNull.Value 
+				&& (bool)DataBinder.Eval(dataItem.DataItem, "ReceiveSMSNotifications");
 
             object rankObj = DataBinder.Eval(dataItem.DataItem, "RankPosition");
             if (ucTeamLogo != null)
@@ -575,7 +678,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
                 ucTeamLogo.LoadNameWithBadges();
             }
 
-            MembershipUser profileUser = Membership.GetUser(userId);
+			MembershipUser profileUser = Membership.GetUser(userId);
             bool isLockedOut = false;
             HtmlGenericControl divFooter = (HtmlGenericControl)e.Item.FindControl("divFooter");
             Button btnContact = (Button)e.Item.FindControl("btnContact");
@@ -585,7 +688,18 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
             Literal litActiveDate = (Literal)e.Item.FindControl("litActiveDate");
             RadioButtonList rblManageUserStatus = (RadioButtonList)e.Item.FindControl("rblManageUserStatus");
             HtmlGenericControl rankBadge = (HtmlGenericControl)e.Item.FindControl("rankBadge");
-            if (rankObj == DBNull.Value || rankObj == null)
+			HyperLink lbPendingStatus = (HyperLink)e.Item.FindControl("lbPendingStatus");
+			Image imgUserProfilePhoto = (Image)e.Item.FindControl("imgUserProfilePhoto");
+
+			//Get users profile photo
+
+			if(String.IsNullOrEmpty(filenameResized))
+			{
+				filenameResized = "icons8-customer-64.png";
+			}
+			imgUserProfilePhoto.ImageUrl = profilePhotoFolder + filenameResized;
+
+			if (rankObj == DBNull.Value || rankObj == null)
             {
                 rankBadge.Visible = false;
             }
@@ -603,10 +717,18 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
                 DateTime? dateVettingCompleted = (DateTime?)DataBinder.Eval(dataItem.DataItem, "DateVettingCompleted");
                 DateTime? dateVettingStarted = (DateTime?)DataBinder.Eval(dataItem.DataItem, "DateVettingStarted");
                 DateTime? lastActivityDate = (DateTime?)DataBinder.Eval(dataItem.DataItem, "LastLoginDate");
-                divFooter.Visible = true;
+				int? status = (int?)DataBinder.Eval(dataItem.DataItem, "Status");
+
+				divFooter.Visible = true;
                 btnContact.Visible = true;
 
-                if (btnContact.Visible || btnManage.Visible)
+				if(status.HasValue && status == (int)RequestStatus.Pending)
+				{ 
+					lbPendingStatus.Visible = true;
+					lbPendingStatus.NavigateUrl = "/V1/NonProfitAdministration/ReceivedRequests.aspx?organizationId=" + organizationId;
+				}
+
+				if (btnContact.Visible || btnManage.Visible)
                 {
                     h5Container.Style["display"] = "flex";
                 }
@@ -779,21 +901,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
             .Select(i => i.Value)
             .ToList();
     }
-    //private void LoadDropdowns()
-    //{
-    //    using (var dc = new CrowdReliefDBDataContext())
-    //    {
-    //        var skills = dc.Skills.Select(s => new { s.SkillId, s.Name }).ToList();
-    //        ddlSkills.DataTextField = "Name";
-    //        ddlSkills.DataValueField = "SkillId";
-    //        ddlSkills.DataSource = skills;
-    //        ddlSkills.DataBind();
-    //        var resources = dc.Resources.Select(r => new { r.ResourceId, r.Name }).ToList();
-    //        ddlResources.DataTextField = "Name";
-    //        ddlResources.DataValueField = "ResourceId";
-    //        ddlResources.DataSource = resources;
-    //        ddlResources.DataBind();
-    //    }
+  
 
     //}
     private void LoadDropdowns()
@@ -883,8 +991,8 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
     }
     protected void SearchButton_Click(object sender, EventArgs e)
     {
-        if (isTeamMember || isSiteAdministrator || isTeamOwner)
-        {
+        //if (isTeamMember || isSiteAdministrator || isTeamOwner)
+        //{
             string selectedTraining = ddlTraining.SelectedValue;
             int selectedIndex = ddlTraining.SelectedIndex;
 
@@ -895,7 +1003,6 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
             int selectedRadius = 0;
             int radius;
             if (int.TryParse(Request.Form["radiusSlider"], out radius))
-
             {
                 selectedRadius = radius;
             }
@@ -982,7 +1089,7 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
                 rptVolunteers.DataBind();
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "CallMyFunction", "updatePagination();", true);
             }
-        }
+        //}
     }
 
 
@@ -1030,7 +1137,9 @@ internal class PeopleList
     public bool? ReceiveSMSNotifications { get; set; }
     public int TotalCount { get; set; }
     public int? RankPosition { get; set; }
-    public PeopleList(string firstname, DateTime createDate, string description, string loweredEmail, string phoneNumber, string lastname, Guid userId, DateTime? dateVettingCompleted, DateTime? dateVettingStarted, string vettingNotes, bool? vettingActive, bool? vettingComplete, bool? passedVetting, string title, string zelloName, DateTime lastLoginDate, DateTime lastActivityDate, bool? isApproved, bool? receiveSMSNotifications, int? rankPosition)
+	public int? Status { get; set; }
+	public string FilenameResized { get; set;  }
+	public PeopleList(string firstname, DateTime createDate, string description, string loweredEmail, string phoneNumber, string lastname, Guid userId, DateTime? dateVettingCompleted, DateTime? dateVettingStarted, string vettingNotes, bool? vettingActive, bool? vettingComplete, bool? passedVetting, string title, string zelloName, DateTime lastLoginDate, DateTime lastActivityDate, bool? isApproved, bool? receiveSMSNotifications, int? Status, int? rankPosition, string filenameResized)
     {
         Firstname = firstname;
         CreateDate = createDate;
@@ -1052,7 +1161,9 @@ internal class PeopleList
         IsApproved = isApproved;
         ReceiveSMSNotifications = receiveSMSNotifications;
         RankPosition = rankPosition;
-    }
+		FilenameResized = filenameResized;
+
+	}
 
     public PeopleList()
     {
@@ -1081,9 +1192,10 @@ internal class PeopleList
                 IsApproved == other.IsApproved &&
                 // Compare new fields
                 ReceiveSMSNotifications == other.ReceiveSMSNotifications &&
-                RankPosition == other.RankPosition;
+                RankPosition == other.RankPosition &&
+				Status == other.Status &&
+				FilenameResized == other.FilenameResized;
     }
-
 
     public override int GetHashCode()
     {
@@ -1107,6 +1219,8 @@ internal class PeopleList
         hashCode = hashCode * -1521134295 + IsApproved.GetHashCode();
         hashCode = hashCode * -1521134295 + ReceiveSMSNotifications.GetHashCode();
         hashCode = hashCode * -1521134295 + RankPosition.GetHashCode();
-        return hashCode;
+		hashCode = hashCode * -1521134295 + Status.GetHashCode();
+		hashCode = hashCode * -1521134295 + EqualityComparer<string>.Default.GetHashCode(FilenameResized);
+		return hashCode;
     }
 }

@@ -95,7 +95,7 @@ public partial class V1_UserControls_DeploymentList : System.Web.UI.UserControl
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{
@@ -198,7 +198,7 @@ public partial class V1_UserControls_DeploymentList : System.Web.UI.UserControl
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{
@@ -276,7 +276,7 @@ public partial class V1_UserControls_DeploymentList : System.Web.UI.UserControl
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{

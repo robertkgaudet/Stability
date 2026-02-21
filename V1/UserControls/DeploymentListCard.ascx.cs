@@ -42,7 +42,9 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 							  join org in dc.Organizations on oe.OrganizationId equals org.OrganizationId
 							  join s in dc.USStates on oe.StagingStateId equals s.StatesId
 							  join c in dc.Counties on oe.StagingCountyId equals c.CountyId
-							  where uoe.UserId == userId && oe.IsActive == isActive
+							  where uoe.UserId == userId 
+							  && oe.IsActive == isActive 
+							  && ev.IsActive == true
 							  select new { oe.BeginDate, oe.CreatedOn, oe.EndDate, 
 								  State = s.Name, County = c.Name, org.IsVoadMember, 
 								  PortalName = ev.Name,
@@ -57,6 +59,23 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 
 			foreach (var deployment in deployments.ToList())
 			{
+				TimeCalculatorService.TimeCalculationResult result = TimeCalculatorService.TimeCalculator.CalculateTimeSummary(deployment.OrganizationEventId);
+				string statsHtml =
+					"<div class='row text-center' style='margin-top:10px;'>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Volunteers</strong></div>" +
+							"<div>" + result.NumberOfUsers + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Hours</strong></div>" +
+							"<div>" + result.TotalHours.ToString("F2") + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Value</strong></div>" +
+							"<div>$" + result.TotalValue.ToString("N2") + "</div>" +
+						"</div>" +
+					"</div>";
+
 				string rebuildTickLabel = string.Empty;
 				//string volunteersNeeded = CalculateVolunteersNeeded(Guid.Empty, 0, false, disaster.EventId);
 
@@ -83,7 +102,7 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{
@@ -113,6 +132,7 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 														"<div><h4 class=\"font-bold\">" + deployment.DeploymentName + "</h4>" + deployment.County + " " + countyTerm + ", " + deployment.State + "</div>" + Environment.NewLine +
 													"</div>" + Environment.NewLine +
 													"<div class=\"row\"><div class=\"col-xs-8 m-s-n5\"><small>" + dateRange + "</small></div><div class=\"col-xs-4 m-s-n5\"><small>" + deploymentLength + " Days</small></div></div>" + Environment.NewLine +
+													statsHtml + Environment.NewLine +
 												"</div>" + Environment.NewLine +
 											"</div>" + Environment.NewLine +
 											"<div class=\"panel-footer\" style=\"text-align: center;\">" + Environment.NewLine +
@@ -137,19 +157,37 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 							  org.IsActive == true
 							  &&
 							  oe.IsActive == isActive
+							  &&  
+							  ev.IsActive == true
 							  select new { oe.BeginDate, PortalName = ev.Name, oe.EndDate, oe.CreatedOn, State = s.Name, County = c.Name, org.IsVoadMember, org.Logo, oe.VolunteerHourlyRate, org.URLFriendlyName, oe.IsActive, oe.OrganizationEventId, org.OrganizationId, DeploymentName = oe.CampaignName, oe.URLFriendlyCampaignName, OrganizationName = org.Name };
 
 			deploymentCount = deployments.Count();
 
 			foreach (var deployment in deployments.OrderByDescending(d => d.CreatedOn).ToList())
 			{
+
+				TimeCalculatorService.TimeCalculationResult result = TimeCalculatorService.TimeCalculator.CalculateTimeSummary(deployment.OrganizationEventId);
+				string statsHtml =
+					"<div class='row text-center' style='margin-top:10px;'>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Volunteers</strong></div>" +
+							"<div>" + result.NumberOfUsers + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Hours</strong></div>" +
+							"<div>" + result.TotalHours.ToString("F2") + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Value</strong></div>" +
+							"<div>$" + result.TotalValue.ToString("N2") + "</div>" +
+						"</div>" +
+					"</div>";
+
 				string rebuildTickLabel = string.Empty;
 				//string volunteersNeeded = CalculateVolunteersNeeded(Guid.Empty, 0, false, disaster.EventId);
-
 				string beginDate = deployment.BeginDate != null ? Convert.ToDateTime(deployment.BeginDate).ToShortDateString() : string.Empty;
 				string endDate = deployment.EndDate != null ? Convert.ToDateTime(deployment.EndDate).ToShortDateString() : "NA";
 				string portalName = deployment.PortalName;
-
 				TimeSpan deploymentTimeSpan = new TimeSpan();
 				int deploymentLength = 0;
 				if (deployment.BeginDate != null && deployment.EndDate != null)
@@ -164,12 +202,11 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 
 				string dateRange = String.IsNullOrEmpty(beginDate) ? "Dates Unknown" : beginDate + " to " + endDate;
 				dateRange = (dateRange == "NA to NA" ? "Dates Unknown" : dateRange);
-
 				string logo = string.Empty;
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{
@@ -199,6 +236,7 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 														"<div><h4 class=\"font-bold\">" + deployment.DeploymentName + "</h4>" + deployment.County + " " + countyTerm + ", " + deployment.State + "</div>" + Environment.NewLine +
 													"</div>" + Environment.NewLine +
 												"<div class=\"row\"><div class=\"col-xs-8 m-s-n5\"><small>" + dateRange + "</small></div><div class=\"col-xs-4 m-s-n5\"><small>" + deploymentLength + " Days</small></div></div>" + Environment.NewLine +
+												statsHtml + Environment.NewLine +
 												"</div>" + Environment.NewLine +
 											"</div>" + Environment.NewLine +
 											"<div class=\"panel-footer\" style=\"text-align: center;\">" + Environment.NewLine +
@@ -223,12 +261,30 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 							  org.IsActive == true
 							  &&
 							  oe.IsActive == isActive
+							  &&
+							  ev.IsActive == true
 							  select new { oe.BeginDate, PortalName = ev.Name, oe.EndDate, oe.CreatedOn, State = s.Name, County = c.Name, org.IsVoadMember, org.Logo, oe.VolunteerHourlyRate, org.URLFriendlyName, oe.IsActive, oe.OrganizationEventId, org.OrganizationId, DeploymentName = oe.CampaignName, oe.URLFriendlyCampaignName, OrganizationName = org.Name };
 
 			deploymentCount = deployments.Count();
 
 			foreach (var deployment in deployments.OrderByDescending(d => d.CreatedOn).ToList())
 			{
+				TimeCalculatorService.TimeCalculationResult result = TimeCalculatorService.TimeCalculator.CalculateTimeSummary(deployment.OrganizationEventId);
+				string statsHtml =
+					"<div class='row text-center' style='margin-top:10px;'>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Volunteers</strong></div>" +
+							"<div>" + result.NumberOfUsers + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Hours</strong></div>" +
+							"<div>" + result.TotalHours.ToString("F2") + "</div>" +
+						"</div>" +
+						"<div class='col-xs-4'>" +
+							"<div><strong>Total Value</strong></div>" +
+							"<div>$" + result.TotalValue.ToString("N2") + "</div>" +
+						"</div>" +
+					"</div>";
 				//string eventDate = String.Format("{0:Y}", deployment.date);
 
 				string rebuildTickLabel = string.Empty;
@@ -245,7 +301,7 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 
 				if (!String.IsNullOrEmpty(deployment.Logo))
 				{
-					logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+					logo = "/site/Images/Logos/" + deployment.Logo;
 				}
 				else
 				{
@@ -275,6 +331,7 @@ public partial class V1_UserControls_DeploymentListCard : System.Web.UI.UserCont
 														"<div><h4 class=\"font-bold\">" + deployment.DeploymentName + "</h4></div>" + Environment.NewLine +
 													"</div>" + Environment.NewLine +
 												"<div class=\"row\"><div class=\"col-xs-6\"><small>" + deployment.County + " " + countyTerm + ", " + deployment.State + "</small></div><div class=\"col-xs-6\"><small>" + dateRange + "</small></div></div>" + Environment.NewLine +
+												statsHtml + Environment.NewLine +
 												"</div>" + Environment.NewLine +
 											"</div>" + Environment.NewLine +
 											"<div class=\"panel-footer\" style=\"text-align: center;\">" + Environment.NewLine +

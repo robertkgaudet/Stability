@@ -38,7 +38,10 @@ public static class TeamRoleService
 				var org = dc.Organizations.FirstOrDefault(o => o.OrganizationId == organizationId);
 				if (org != null)
 				{
-					teamRoles.OrganizationOwnerUserId = (Guid)org.OwnerId;
+					if(org.OwnerId != null)
+					{ 
+						teamRoles.OrganizationOwnerUserId = (Guid)org.OwnerId;
+					}
 				}
 			}
 

@@ -9,6 +9,8 @@
     <link rel="stylesheet" href="/Homer/vendor/select2-bootstrap/select2-bootstrap.css" />
     <script src="/Homer/vendor/select2-3.5.2/select2.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+		<link rel="stylesheet" href="/Homer/fonts/pe-icon-7-stroke/css/pe-icon-7-stroke.css" />
+		<link rel="stylesheet" href="/Homer/fonts/pe-icon-7-stroke/css/helper.css" />
 
     <script>
 
@@ -17,10 +19,13 @@
             $("#<%=btnSubmit.ClientID%>").attr("disabled", true);
 			<%=preselectedNonProfitJQuery%>
 
-            $("#nonProfit.dropdown-menu li").click(function () {
-                $("#btn-NonProfitDropdown.nonProfit").html($(this).text());
-                $("#<%=hidOrganizationId.ClientID%>").val($(this).attr('id'));
-            });
+			$("#nonProfit.dropdown-menu li a").click(function (e) {
+				e.preventDefault();
+				var $li = $(this).closest("li");
+				$("#btn-NonProfitDropdown.nonProfit").html($(this).text());
+				$("#<%=hidOrganizationId.ClientID%>").val($li.attr('id'));
+			});
+
 
             $(".logo-name").click(function () {
                 document.location.href = "/default.aspx";
@@ -295,6 +300,34 @@
          #btn-NonProfitDropdown i{
             float:right;
          }
+		.circular-mask {
+		  width: 80px; /* Adjust as needed */
+		  height: 80px;
+		  border-radius: 50%;
+		  overflow: hidden;
+		  display: inline-block;
+		}
+		.circular-mask img {
+		  width: 100%;
+		  height: 100%;
+		  object-fit: cover;
+		}
+		.rotate-180 {
+  transform: rotate(180deg);
+  display: inline-block; /* ensures transform applies correctly */
+}
+		.container
+		{
+			padding:0px !important;
+		}
+/*		.col-12, .col-sm-12, .col-md-8, .col-lg-6
+		{
+			padding:0px !important;
+		}*/
+		.panel-body, .member-panel-body
+		{
+			padding:10px !important;
+		}
     </style>
 
 </asp:Content>
@@ -305,25 +338,23 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-12 col-sm-12 col-md-8 col-lg-6">
-                    <div class="middle-box text-center loginscreen animated fadeInDown">
+                    <div id="divStabilityBrand" runat="server" class="middle-box text-center loginscreen animated fadeInDown">
                         <h1 class="loginLogo">
                             <div class="rotating-logo" id="rotatingLogo">
-                                <img src="/V1/Images/pinwheel.png" alt="Stability Logo" />
+                                <img src="/V1/Images/Logo-Placeholder.png" alt="Stability Logo" />
                             </div>
                             <img class="img-responsive" src="/V1/Images/Logo-Horizontal-cs.png" />
                         </h1>
                         <div class="m-t-sm text-center">
-                            <h4>Disaster-Ready Communities
-                            </h4>
-
-                            <p>
-                                Be the lifeline your community needs.
-                            </p>
+                            <h4>Disaster-Ready Communities</h4>
+                            <p>Be the lifeline your community needs.</p>
                         </div>
                     </div>
                     <div class="m-t" role="form">
-                        <h3>Create an Account</h3>
-                        Employees, churches or civic organizations can instantly help after a disaster.
+						<div id="divStabilityRegisterHeader" runat="server">
+							<h3>Create an Account</h3>
+							Employees, churches or civic organizations can instantly help after a disaster.
+						</div>
 						<hr />
                         <div runat="server" id="divError" visible="false">
                             <div class="alert alert-danger">
@@ -334,18 +365,28 @@
                             </div>
                         </div>
                         <div class="row">
+                            <div class="form-group col-lg-12 line-s" runat="server" id="divSelectedOrganization">
+								<h3>
+									<asp:Literal ID="litTeamName" runat="server"></asp:Literal>
+								<asp:Image ID="imgLogo" CssClass="m-r-md circular-mask pull-left" runat="server" />
+									<br />
+									<small>
+										<asp:Literal ID="litTeamDescription" runat="server"></asp:Literal>
+									</small>
+								</h3>
+                            </div>
                             <div class="form-group col-lg-12 line-s" runat="server" id="divChooseNonprofit">
                                 <label>Find Your Team, Club or Group</label>
                                 <br />
                                 <small>Leave empty to create your own.</small>
-                                <div id="div2" class="dropdown m-b-md" runat="server">
+                                <div id="divTeamSelector" class="dropdown m-b-md" runat="server">
                                     <button id="btn-NonProfitDropdown" class="btn btn-outline btn-default nonProfit dropdown-toggle dropdown-volunteer" type="button" data-toggle="dropdown">Select A Team, Club or Group (Optional) <i class="fa fa-sort-down"></i></button>
                                     <ul id="nonProfit" class="dropdown-menu text-center dropdown-volunteer required">
                                         <%=nonProfitDropDown%>
                                     </ul>
                                 </div>
-                                <input type="hidden" id="hidOrganizationId" runat="server" />
                             </div>
+                            <input type="hidden" id="hidOrganizationId" runat="server" />
                             <div class="form-group col-lg-12">
                                 <label>First Name  <span class="text-danger" style="font-size: 2rem; line-height: 1;">*</span></label>
                                 <asp:TextBox ID="txtFirstName" runat="server" CssClass="form-control" required="" placeholder="First Name"></asp:TextBox>
@@ -392,7 +433,13 @@
 								<div class="icheckbox_square-green">
 									<asp:CheckBox CssClass="i-checks m-r-md" Checked="true" ID="chkMessageOptIn" runat="server" />
 								</div>
-								<span class="m-l-sm"> Opt to receive SMS messages for new volunteer opportunities</span>
+								<span class="m-l-sm"> Opt to receive SMS messages for new volunteer opportunities
+									<small>
+										<br />
+										By submitting this form and signing up for texts, you consent to receive text messages (e.g. alerts, updates) from Twilio autodialer. Msg & data rates may apply. Msg frequency varies. Unsubscribe at any time by replying STOP or clicking the unsubscribe link (where available). 
+										<a href="/PrivacyPolicy.aspx" target="_blank">Privacy Policy & Terms</a>.
+									</small>
+								</span>
                             </div>
                         </div>
                         <div class="text-center center-block justify-content-center">

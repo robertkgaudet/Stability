@@ -72,13 +72,26 @@ public partial class V1_Event : BaseOrganizationWebForm
 			_todayVolunteerValue = (Convert.ToInt32(todaysVolunteerHours) * volunteerHourlyRate).ToString("C");
 		}
 
-		//TOTAL volunteer hours
-		var totalVolunteerHours = dc.GetTotalHoursByCause(organizationEventId).First().Column1;
-		if (totalVolunteerHours != null)
+		// TOTAL volunteer hours
+		var result = dc.GetTotalHoursByCause(organizationEventId).FirstOrDefault();
+
+		if (result != null && result.TotalHours.HasValue)
 		{
-			_totalVolunteerHours = totalVolunteerHours;
-			_totalVolunteerValue = (Convert.ToInt32(totalVolunteerHours) * volunteerHourlyRate).ToString("C");
+			int roundedHours = Convert.ToInt32(Math.Floor(result.TotalHours.Value));
+			decimal rate = volunteerHourlyRate; // use directly since it's not nullable
+
+			_totalVolunteerHours = roundedHours.ToString();
+			_totalVolunteerValue = (roundedHours * rate).ToString("C");
 		}
+		else
+		{
+			decimal rate = volunteerHourlyRate;
+
+			_totalVolunteerHours = "0";
+			_totalVolunteerValue = (0 * rate).ToString("C");
+		}
+
+
 
 
 		var totalVolunteers = (from uoe in dc.UserOrganizationEvents
@@ -409,7 +422,7 @@ public partial class V1_Event : BaseOrganizationWebForm
 
 			if (!String.IsNullOrEmpty(deployment.Logo))	
 			{
-				logo = "/Impactoid/Images/Logos/" + deployment.Logo;
+				logo = "/site/Images/Logos/" + deployment.Logo;
 			}
 			else
 			{
@@ -564,15 +577,28 @@ public partial class V1_Event : BaseOrganizationWebForm
 			//	_todayVolunteerValue = (Convert.ToInt32(todaysVolunteerHours) * volunteerRate).ToString("C");
 			//}
 
-			//TOTAL volunteer hours
-			var totalVolunteerHours = dc.GetTotalHoursByCause(organizationEventId).First().Column1;
-			if (totalVolunteerHours != null)
+			// TOTAL volunteer hours
+			var result = dc.GetTotalHoursByCause(organizationEventId).FirstOrDefault();
+
+			if (result != null && result.TotalHours.HasValue)
 			{
-				_totalVolunteerHours = totalVolunteerHours;
-				_totalVolunteerValue = (Convert.ToInt32(totalVolunteerHours) * volunteerRate).ToString("C");
-				litVolunteerValue.Text = _totalVolunteerValue;
+				int roundedHours = Convert.ToInt32(Math.Floor(result.TotalHours.Value));
+
+				_totalVolunteerHours = roundedHours.ToString();
+				_totalVolunteerValue = (roundedHours * volunteerRate).ToString("C");
+
 				litVolunteerHours.Text = _totalVolunteerHours;
+				litVolunteerValue.Text = _totalVolunteerValue;
 			}
+			else
+			{
+				_totalVolunteerHours = "0";
+				_totalVolunteerValue = (0 * volunteerRate).ToString("C");
+
+				litVolunteerHours.Text = _totalVolunteerHours;
+				litVolunteerValue.Text = _totalVolunteerValue;
+			}
+
 
 			//var totalVolunteers = (from uoe in dc.UserOrganizationEvents
 			//					   join t in dc.Timesheets on uoe.UserId equals t.UserId
@@ -584,7 +610,7 @@ public partial class V1_Event : BaseOrganizationWebForm
 
 
 			string urlRoute = "/i/" + urlFriendlyName;
-			string idRoute = "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId.ToString();
+			string idRoute = "/site/Default.aspx?organizationId=" + organizationId.ToString();
 			string impactoidURL = !string.IsNullOrEmpty(urlFriendlyName) ? urlRoute : idRoute;
 
 			hypOrganizationName.Text = organizationName;
@@ -778,7 +804,7 @@ public partial class V1_Event : BaseOrganizationWebForm
 			hypViewActivities.NavigateUrl = "/V1/NonProfit/ActivityDashboard.aspx?organizationId=" + organizationId;
 
 			hypTeamWebsite.Text = "Website";
-			hypTeamWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId;
+			hypTeamWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organizationId;
 
 			hypTeamCalendar.Text = "Calendar";
 			hypTeamCalendar.NavigateUrl = "/V1/NonProfit/TeamAvailabilityCalendar.aspx?organizationId=" + organizationId;

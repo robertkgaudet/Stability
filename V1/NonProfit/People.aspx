@@ -16,8 +16,6 @@
     <link rel="stylesheet" href="/Homer/vendor/summernote/dist/summernote.css" />
     <link rel="stylesheet" href="/Homer/vendor/summernote/dist/summernote-bs3.css" />
     <script src="/Homer/vendor/summernote/dist/summernote.min.js"></script>
-    <link href="../../Homer/vendor/sweetalert/lib/sweet-alert.css" rel="stylesheet" />
-    <script src="../../Homer/vendor/sweetalert/lib/sweet-alert.min.js"></script>
     <!-- Vendor styles -->
     <link rel="stylesheet" href="vendor/fontawesome/css/font-awesome.css" />
     <link rel="stylesheet" href="vendor/metisMenu/dist/metisMenu.css" />
@@ -34,7 +32,6 @@
     <script src="../../Homer/vendor/ladda/dist/spin.min.js"></script>
     <script src="../../Homer/vendor/ladda/dist/ladda.min.js"></script>
     <script src="../../Homer/vendor/ladda/dist/ladda.jquery.min.js"></script>
-    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
     <style>
 		.panel-footer
@@ -188,18 +185,21 @@
             margin-left: -1px; /* Removes unwanted space */
         }
 
+		@keyframes spin {
+		  from { transform: rotate(0deg); }
+		  to { transform: rotate(-360deg); } /* negative for counter-clockwise */
+		}
 
-
-        .custom-spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #ccc;
-            border-top: 4px solid #007bff;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 20px auto;
-            margin-top: 106px;
-        }
+		.custom-spinner {
+			width: 60px;
+			height: 60px;
+			border: 2px solid #ccc;
+			border-top: 2px solid #007bff;
+			border-radius: 50%;
+			animation: spin 1s linear infinite;
+			margin: 20px auto;
+			margin-top: 106px;
+		}
 
         #ContentPlaceHolder1_txtManageVettingNotes {
             margin-left: -9px;
@@ -456,7 +456,8 @@
                         $('#<%= txtManageVettingNotes.ClientID %>').val(response.vettingNotes);
                         $('#<%= cbStabilityVerified.ClientID %>').prop('checked', response.stabilityVerified);
 						$('#<%= cbTeamVerified.ClientID %>').prop('checked', response.showTeamLogo); /*Should say showTeamVerified*/
-                        $('#<%= chkManageTeamAdministrator.ClientID %>').prop('checked', response.makeTeamAdministrator);
+						$('#<%= chkManageTeamAdministrator.ClientID %>').prop('checked', response.makeTeamAdministrator);
+						$('#<%= chkVolunteerCoordinator.ClientID %>').prop('checked', response.makeVolunteerCoordinator);
                         $('#<%= btnRemoveTeamMember.ClientID %>').show();
                         $('#<%= btnteamOwner.ClientID %>').show();
                         $('#<%= btnRemoveTeamMember.ClientID %>')
@@ -531,67 +532,81 @@
                 }
             });
         }
-        function btnMakeTeamOwner() {
-            event.preventDefault();
-            swal({
-                title: 'Are you sure?',
-                text: "Do you want to make this user the team owner?",
-                icon: "success",
-                buttons: ["No", "Yes, make owner!"],
-            }).then(function (willSet) {
-                if (willSet) {
-                    var selectedUser = currentUserId;
+		function MakeUserTeamOwner(event) {
+			event.preventDefault();
 
-                    $.ajax({
-                        type: "POST",
-                        url: "People.aspx/MakeTeamOwner",
-                        data: JSON.stringify({ selectedUser: selectedUser }),
-                        contentType: "application/json; charset=utf-8",
-                        dataType: "json",
-                        success: function (response) {
-                            swal("Success", response.d, "success");
-                            $('#manageMemberModal').modal('hide');
-                        },
-                        error: function (xhr, status, error) {
-                            console.error("Error:", error);
-                            swal("Error", "An error occurred while making the user a team owner.", "error");
-                        }
-                    });
-                }
-            });
-        }
-        function btnMakeTeamRemove() {
-            event.preventDefault();
-            swal({
-                title: 'Are you sure?',
-                text: "Are you sure you want to remove this team member?",
-                icon: "warning",
-                buttons: ["No", "Yes, Remove from team!"],
-                dangerMode: true
-            }).then(function (willSet) {
-                if (willSet) {
-                    var selectedUser = currentUserId;
+			Swal.fire({
+				title: "Are you sure?",
+				text: "Do you want to make this user the team owner?",
+				icon: "question",
+				showCancelButton: true,
+				confirmButtonText: "Yes, make owner!",
+				cancelButtonText: "No",
+				reverseButtons: true
+			}).then((result) => {
+				if (result.isConfirmed) {
+					var selectedUser = currentUserId;
 
-                    $.ajax({
-                        type: "POST",
-                        url: "People.aspx/RemoveTeamMember",
-                        data: JSON.stringify({ selectedUser: selectedUser }),
-                        contentType: "application/json; charset=utf-8",
-                        dataType: "json",
-                        success: function (response) {
-                            debugger;
-                            $("a.Userlink[href*='" + selectedUser + "']").parents('tr').remove();
-                            swal("Success", response.d, "success");
-                            $('#manageMemberModal').modal('hide');
-                        },
-                        error: function (xhr, status, error) {
-                            console.error("Error:", error);
-                            swal("Error", "An error occurred while making the user a team owner.", "error");
-                        }
-                    });
-                }
-            });
-        }
+					$.ajax({
+						type: "POST",
+						url: "People.aspx/MakeTeamOwner",
+						data: JSON.stringify({ selectedUser: selectedUser }),
+						contentType: "application/json; charset=utf-8",
+						dataType: "json",
+						success: function (response) {
+							Swal.fire("Success", response.d, "success");
+							$('#manageMemberModal').modal('hide');
+						},
+						error: function (xhr, status, error) {
+							console.error("Error:", error);
+							Swal.fire("Error", "An error occurred while making the user a team owner.", "error");
+						}
+					});
+				}
+			});
+		}
+
+
+		function RemoveTeamMember(event) {
+			event.preventDefault();
+
+			Swal.fire({
+				title: "Are you sure?",
+				text: "Are you sure you want to remove this team member?",
+				icon: "warning",
+				showCancelButton: true,
+				confirmButtonText: "Yes, Remove from team!",
+				cancelButtonText: "No",
+				confirmButtonColor: "#d33",
+				cancelButtonColor: "#3085d6",
+				reverseButtons: true
+			}).then((result) => {
+				if (result.isConfirmed) {
+					var selectedUser = currentUserId;
+
+					$.ajax({
+						type: "POST",
+						url: "People.aspx/RemoveTeamMember",
+						data: JSON.stringify({ selectedUser: selectedUser }),
+						contentType: "application/json; charset=utf-8",
+						dataType: "json",
+						success: function (response) {
+							// Remove the row from the DOM
+							$("a.Userlink[href*='" + selectedUser + "']").parents('tr').remove();
+
+							Swal.fire("Success", response.d, "success");
+							$('#manageMemberModal').modal('hide');
+						},
+						error: function (xhr, status, error) {
+							console.error("Error:", error);
+							Swal.fire("Error", "An error occurred while removing the team member.", "error");
+						}
+					});
+				}
+			});
+		}
+
+
         function btnManageSaveChanges() {
 
             if (!currentUserId) {
@@ -608,11 +623,14 @@
                 showTeamVerified = false;
             }
             var stabilityVerified = false;
-            var makeTeamAdministrator = false;
-            var isAdmin = document.getElementById('<%= hiddenAdminRole.ClientID %>').value === "1";
+			var makeTeamAdministrator = false;
+			var makeVolunteerCoordinator = false;
+			var isAdmin = document.getElementById('<%= hiddenAdminRole.ClientID %>').value === "1";
+
             //if (isAdmin) {
             stabilityVerified = document.getElementById('<%= cbStabilityVerified.ClientID %>').checked;
-            makeTeamAdministrator = document.getElementById('<%= chkManageTeamAdministrator.ClientID %>').checked;
+			makeTeamAdministrator = document.getElementById('<%= chkManageTeamAdministrator.ClientID %>').checked;
+			makeVolunteerCoordinator = document.getElementById('<%= chkVolunteerCoordinator.ClientID %>').checked;
             //}
 
             var $input = $("input[data-userid='" + currentUserId + "']");
@@ -642,9 +660,9 @@
                 $stabilityLink.hide();
             }
 
-            updateMemberInfo(currentUserId, vettingStatus, vettingNotes, stabilityVerified, showTeamVerified, makeTeamAdministrator);
+            updateMemberInfo(currentUserId, vettingStatus, vettingNotes, stabilityVerified, showTeamVerified, makeTeamAdministrator, makeVolunteerCoordinator);
         }
-        function updateMemberInfo(userId, vettingStatus, vettingNotes, stabilityVerified, showTeamVerified, makeTeamAdministrator) {
+		function updateMemberInfo(userId, vettingStatus, vettingNotes, stabilityVerified, showTeamVerified, makeTeamAdministrator, makeVolunteerCoordinator) {
             var data = {
                 action: "update",
                 userId: userId,
@@ -652,7 +670,8 @@
                 vettingNotes: vettingNotes,
                 stabilityVerified: stabilityVerified,
 				showTeamLogo: showTeamVerified,
-                makeTeamAdministrator: makeTeamAdministrator,
+				makeTeamAdministrator: makeTeamAdministrator,
+				makeVolunteerCoordinator: makeVolunteerCoordinator,
                 organizationId: '<%= Request.QueryString["organizationId"] %>'
 
             };
@@ -677,13 +696,15 @@
                     divErrorMessage.innerHTML += xhr.responseText;
                 }
             });
-        }
+		}
+
         function sendClick(object) {
             message = txtMessage.value;
             teamName = '<%=teamName%>';
             signedInUserFullName = '<%=signedInUserFullName%>';
-            organizationId = '<%=organizationId%>';
-            sendMessage(signedInUserFullName, organizationId, recipientsName, recipientsEmail, teamName, message);
+			organizationId = '<%=organizationId%>';
+			URLFriendlyName = '<%=URLFriendlyName%>';
+			sendMessage(signedInUserFullName, URLFriendlyName, organizationId, recipientsName, recipientsEmail, teamName, message);
         }
 
         function btnClick(object) {
@@ -705,13 +726,13 @@
             messageModelTitle.innerHTML = "This will send " + recipientsName + " an email from the Stability platform.";
             return false;
         }
-        function sendMessage(signedInUserFullName, organizationId, recipientsName, recipientsEmail, teamName, message) {
+		function sendMessage(signedInUserFullName, URLFriendlyName, organizationId, recipientsName, recipientsEmail, teamName, message) {
             $.ajax
                 (
                     {
                         type: "POST",
                         url: "/V1/Handlers/MessageMember.ashx",
-                        data: JSON.stringify({ senderName: signedInUserFullName, organizationId: organizationId, recipientsName: recipientsName, recipientsEmail: recipientsEmail, teamName: teamName, message: message }),
+						data: JSON.stringify({ senderName: signedInUserFullName, URLFriendlyName: URLFriendlyName,  organizationId: organizationId, recipientsName: recipientsName, recipientsEmail: recipientsEmail, teamName: teamName, message: message }),
                         contentType: "application/json; charset=utf-8",
                         dataType: "json",
                         success: function (response) {
@@ -1222,13 +1243,15 @@
     </div>
 
     <asp:ScriptManager runat="server" ID="ScriptManager1" />
-    <div class="panel-body" style="margin-bottom: -27px; padding: 0px;">
+	<div id="divHiddenList" runat="server" class="alert alert-warning text-center" style="margin-bottom: 20px;" visible="false">
+		<asp:Literal ID="litHiddenListMessage" runat="server"></asp:Literal>
+	</div>
+    <div class="panel-body" runat="server" id="divSearch" style="margin-bottom: -27px; padding: 0px;">
         <div class="col-lg-12">
             <div class="row">
                 <div class="hpanel hblue">
                     <div class="panel-tools">
-                        <button class="btn btn-link toggle-search-btn" id="search" type="button" data-toggle="collapse"
-                            data-target="#searchFilters" aria-expanded="false" aria-controls="searchFilters">
+                        <button class="btn btn-link toggle-search-btn" id="search" type="button" data-toggle="collapse" data-target="#searchFilters" aria-expanded="false" aria-controls="searchFilters">
                             <i class="fa fa-chevron-down"></i>
                         </button>
                     </div>
@@ -1373,29 +1396,30 @@
             </div>
             <div class="row">
                 <div class="custom-flex-end">
-                    <button type="button" style="display: none" id="clearSkillResourceId" onclick="clearSkillResource()"
-                        class="btn btn-sm btn-info">
-                        Clear Skills/Resources</button>
+                    <button type="button" style="display: none" id="clearSkillResourceId" onclick="clearSkillResource()" class="btn btn-sm btn-info">Clear Skills/Equipment</button>
                 </div>
             </div>
         </div>
     </div>
-    <asp:CheckBox ID="chkSelectAll" runat="server" CssClass="select-all" Text="Select All"
-        ClientIDMode="Static" />
+    <asp:CheckBox ID="chkSelectAll" runat="server" CssClass="select-all" Text="Select All" ClientIDMode="Static" />
     <asp:UpdatePanel runat="server" ID="updatePeopleList" UpdateMode="Conditional">
         <ContentTemplate>
-            <%--   <div id="loader" style="text-align: center; padding: 20px;">
-        <img src="/path-to-your-loader.gif" alt="Loading..." />
-    </div>--%>
-            <%--  <div  id="loader"  class="spinner-border" role="status">
-  <span class="sr-only">Loading...</span>
-</div>--%>
-            <div id="loader" class="custom-spinner"></div>
+            <img src="/V1/Images/Logo-Placeholder.png" id="loader" class="custom-spinner" runat="server" ClientIDMode="Static" />
             <asp:Panel runat="server" ID="pnlTable">
                 <asp:HiddenField ID="currentPageValue" runat="server" />
                 <asp:HiddenField ID="totalPageValue" runat="server" />
                 <table id="tblVolunteers" class="footable" data-page-size="20" data-filter="#filter">
                     <tbody>
+						<asp:PlaceHolder ID="phTableIsHiddenFromNonAdministrators" runat="server" Visible="false">
+							<tr>
+								<td colspan="1" style="text-align: center; padding: 20px; color: #666;">
+									<div id="divTeamListAlert" runat="server">
+										<asp:Literal ID="litTeamVisibilityMessage" runat="server"></asp:Literal>
+										<asp:HyperLink ID="hypSettings" runat="server" Text="Update Settings"></asp:HyperLink>
+									</div>
+								</td>
+							</tr>
+						</asp:PlaceHolder>
                         <asp:Repeater ID="rptVolunteers" runat="server" OnItemDataBound="rptVolunteers_ItemDataBound">
                             <ItemTemplate>
                                 <tr>
@@ -1404,12 +1428,12 @@
                                             <div class="panel-body">
                                                 <h5 class="m-b-xs" id="h5Container" runat="server" style="align-items: center; justify-content: normal;">
                                                     <input type="checkbox" runat="server" class="select-user" style="margin-top: -2px;"
-                                                        data-userid='<%# Eval("UserID") %>' visible='<%# (Request.QueryString["type"] == "email" || Request.QueryString["type"] == "sms") %>' />
-
-                                                    &nbsp;&nbsp;                              
-
-                                                <uc1:TeamLogo runat="server" ID="ucUserNameWithBadges" />
-                                                     <span class="badge ms-2" id="rankBadge" runat="server" visible="false"></span>
+                                                        data-userid='<%# Eval("UserID") %>' 
+														visible='<%# (Request.QueryString["type"] == "email" || Request.QueryString["type"] == "sms") %>' />
+                                                    &nbsp;&nbsp;
+													<asp:Image ID="imgUserProfilePhoto" CssClass="img-circle img-small pull-left m-r-md" runat="server" />
+													<uc1:TeamLogo runat="server" ID="ucUserNameWithBadges" />
+                                                    <span class="badge ms-2" id="rankBadge" runat="server" visible="false"></span>
                                                 </h5>
 
                                                 <p>
@@ -1425,14 +1449,15 @@
                                             </div>
                                             <div class="panel-footer d-flex justify-content-between align-items-center" id="divFooter" runat="server" visible="false">
                                                 <div class="pull-right">
-                                                    <asp:Button ID="btnManage" runat="server" Text="Edit User Verification Status" CssClass="btn btn-primary manageButton float-end"
+                                                   <asp:Button ID="btnManage" runat="server" Text="Edit User Verification Status" CssClass="btn btn-primary manageButton m-t-sm float-right"
                                                         data-toggle="modal" data-target="#manageMemberModal"
                                                         data-userid='<%# Eval("UserID") %>'
                                                         OnClientClick="setUserId(this); fetchUserData(); return false;"></asp:Button>
-                                                </div>
+													<asp:HyperLink ID="lbPendingStatus" Target="_blank" CssClass="btn btn-small btn-info m-t-sm float-right" runat="server" Text="Pending Adminstrator Approval" Visible="false"></asp:HyperLink>
+                                                 </div>
 
                                                 <div class="text-muted small" style="width: 100%;">
-                                                    <asp:Literal ID="litVettingInfo" runat="server"></asp:Literal>
+													<asp:Literal ID="litVettingInfo" runat="server"></asp:Literal>
 													<i class="fa fa-lock pull-right" style="color:#5E2E91;"> </i><span style="color:#5E2E91;" class="pull-right">Team Administrators Only</span>
                                                 </div>
                                             </div>
@@ -1446,8 +1471,7 @@
                         <tr>
                             <td>
                                 <br />
-                                <%--<asp:Button ID="TriggerSearchButton" runat="server" Text="Trigger Search" OnClientClick="triggerSearch(1); return false;" />--%>
-                                <nav class="navClass" aria-label="Page navigation example">
+                                <nav class="navClass" runat="server" id="navPaging" aria-label="Page navigation example">
                                     <ul class="pagination justify-content-center">
                                         <li class="page-item disabled" id="previousBtn">
                                             <a class="page-link" href="javascript:void(0)" tabindex="-1">Previous</a>
@@ -1541,7 +1565,12 @@
                                     Make Team Administrator
                                 </label>
                             </div>
-
+                            <div class="form-group form-check">
+                                <asp:CheckBox ID="chkVolunteerCoordinator" runat="server" class="form-check-input" />
+                                <label class="form-check-label" for="<%= chkVolunteerCoordinator.ClientID %>">
+                                    Make Volunteer Coordinator
+                                </label>
+                            </div>
                         </div>
                     </asp:PlaceHolder>
                 </div>
@@ -1563,10 +1592,10 @@
                 <div class="modal-footer">
 					<div class="row">
 						<div class="col-sm-8">
-							<button type="button" class="btn btn-success" runat="server" id="btnteamOwner" visible="false" onclick="btnMakeTeamOwner();">
+							<button type="button" class="btn btn-success" runat="server" id="btnteamOwner" visible="false" onclick="MakeUserTeamOwner(event);">
 								Make Team Owner
 							</button>
-							<button type="button" class="btn btn-danger" runat="server" id="btnRemoveTeamMember" visible="false" onclick="btnMakeTeamRemove();">
+							<button type="button" class="btn btn-danger" runat="server" id="btnRemoveTeamMember" visible="false" onclick="RemoveTeamMember(event);">
 								Remove Team Member
 							</button>
 						</div>

@@ -8,7 +8,9 @@ using System.Drawing;
 using System.IdentityModel.Metadata;
 using System.Linq;
 using System.Net.NetworkInformation;
+using System.Security.Cryptography;
 using System.Web;
+using System.Web.Security;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.HtmlControls;
@@ -20,7 +22,6 @@ public partial class V1_Positions : BaseWebForm
 	public string teamName = string.Empty;
 	public string signedInUserFullName	= string.Empty;
 	public string _userId = string.Empty;
-	public string _urlFriendlyName = string.Empty;
 	public string deploymentName = string.Empty;
 	private int collapseCounter = 1;
 	public string googlePlacesId = string.Empty;
@@ -33,20 +34,32 @@ public partial class V1_Positions : BaseWebForm
 		//Make sure the users here are team admins and are the team owner for this team.
 		//Delete the record, or delete the entire record from the participant screen
 
+		CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 		deploymentName = Request.QueryString["deploymentName"];
-		_urlFriendlyName = deploymentName;
 		if (!IsPostBack)
 		{
+			var deployment = (from oe in dc.OrganizationEvents
+								join o in dc.Organizations on oe.OrganizationId	equals o.OrganizationId
+								join ev in dc.Events on oe.EventId equals ev.EventId
+								where oe.URLFriendlyCampaignName == deploymentName
+								select new { oe, o, ev }).SingleOrDefault();
+
+			if(deployment != null)
+			{
+				ucPostionNavigation.OrganizationId = deployment.oe.OrganizationId.ToString();
+				ucPostionNavigation.OrganizationEventId = deployment.oe.OrganizationEventId.ToString();
+				ucPostionNavigation.OrganizationName = deployment.o.Name;
+				ucPostionNavigation.PortalName = deployment.ev.Name;
+				ucPostionNavigation.URLFriendlyName = deployment.oe.URLFriendlyCampaignName;
+			}
 			BindPositionsGrid(deploymentName);
-			//litLink.Text = "<i class=\"fa fa-copy\"></i> Copy A Sharable Link";
-			//litLink.Attributes.Add("onclick", "copyToClipboard('https://www.stability.org/signup/" + deploymentName + "')");
+
 		}
 		this.Master.CoverImageFile = "/profilecover.png";
 
 		if (User.Identity.IsAuthenticated)
 		{
 			_userId = userId.ToString();
-			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 
 			var signedInUserName = (from p in dc.Profiles
 									where p.UserId == userId
@@ -67,13 +80,15 @@ public partial class V1_Positions : BaseWebForm
 			var today = DateTime.Today;
 			var nextWeek = today.AddDays(14);
 
-			var organizationEventPositionDate = (from oepd in dc.OrganizationEventPositions
+			var organizationEventPositionDate = (from oepd in dc.OpenPositions
 												 join oe in dc.OrganizationEvents on oepd.OrganizationEventId equals oe.OrganizationEventId
+												 join ev in dc.Events on oe.EventId equals ev.EventId
 												 join o in dc.Organizations on oe.OrganizationId equals o.OrganizationId
 												 where oe.URLFriendlyCampaignName == deploymentName
 												 && oepd.IsDeleted == false
-												 && oepd.DeploymentDate >= today
-												 && oepd.DeploymentDate <= nextWeek
+												 //&& oepd.DeploymentDate >= today
+												 && oe.IsActive == true
+												 && ev.IsActive == true
 												 select new
 												 {
 													 oepd.DeploymentDate,
@@ -118,8 +133,8 @@ public partial class V1_Positions : BaseWebForm
 
 				if (organizationEventPositionDate.Count() > 0)
 				{ 
-					litPageTitle.InnerText = organizationEventPositionDate.Take(1).SingleOrDefault().CampaignName + " Positions";
-					this.Master.PageName = organizationEventPositionDate.Take(1).SingleOrDefault().CampaignName + " Open Positions";
+					litPageTitle.InnerText = organizationEventPositionDate.Take(1).SingleOrDefault().CampaignName + " Volunteer Openings and Training";
+					this.Master.PageName = organizationEventPositionDate.Take(1).SingleOrDefault().CampaignName + " Volunteer Openings and Training";
 				}
 			}
 		}
@@ -148,7 +163,7 @@ public partial class V1_Positions : BaseWebForm
 			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 			// Fetch the positions
 			var positions = from po in dc.Positions
-				join oep in dc.OrganizationEventPositions on po.PositionId equals oep.PositionId
+				join oep in dc.OpenPositions on po.PositionId equals oep.PositionId
 				join oe in dc.OrganizationEvents on oep.OrganizationEventId equals oe.OrganizationEventId
 				where oe.URLFriendlyCampaignName == deploymentName
 				&& oep.IsDeleted == false
@@ -167,7 +182,8 @@ public partial class V1_Positions : BaseWebForm
 					oep.NumberNeeded,
 					oe.OrganizationEventId,
 					oep.OrganizationEventPositionId,
-					oep.DeploymentDate
+					oep.DeploymentDate,
+					oep.VolunteerHourlyRate
 				};
 
 			if (deploymentDate.HasValue)
@@ -210,6 +226,7 @@ public partial class V1_Positions : BaseWebForm
 		//Get the positions for each date.
 		if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
 		{
+
 			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 			RepeaterItem dataItem = (RepeaterItem)e.Item;
 			Guid organizationEventId = (Guid)DataBinder.Eval(dataItem.DataItem, "OrganizationEventId");
@@ -219,8 +236,12 @@ public partial class V1_Positions : BaseWebForm
 			String description = (string)DataBinder.Eval(dataItem.DataItem, "Description");
 			bool isRemote = (bool)DataBinder.Eval(dataItem.DataItem, "IsRemote");
 			int numberNeeded = (int)DataBinder.Eval(dataItem.DataItem, "NumberNeeded");
+			decimal? volunteerHourlyRate = DataBinder.Eval(dataItem.DataItem, "VolunteerHourlyRate") as decimal?;
 
 			bool alreadyInPosition = false;
+
+			bool isUserIdOwner = IsUserIdOwner(organizationId, userId.ToString());
+			bool isUserTeamAdministrator = IsUserTeamAdministrator(organizationId, userId.ToString());
 
 			//DateTime deploymentDate = DateTime.MinValue;
 			//if (DataBinder.Eval(dataItem.DataItem, "DeploymentDate") != null)
@@ -256,35 +277,37 @@ public partial class V1_Positions : BaseWebForm
 			//hypGetTrained.Text = "Position Description and Training";
 
 			//Check for signups and count.
-			var UserOrganizationEventPositions = (from uoep in dc.UserOrganizationEventPositions
-													join p in dc.Profiles on uoep.UserId equals p.UserId
+			var ClaimedPositions = (from uoep in dc.ClaimedPositions
+												  join p in dc.Profiles on uoep.UserId equals p.UserId
 													join u in dc.aspnet_Memberships on p.UserId equals u.UserId
 													where uoep.OrganizationEventPositionId == organizationEventPositionId
 													select new { uoep, p, u.Email }).Distinct().OrderBy(o => o.uoep.CreatedOn).ToList();
 
-			int userSelectedPositionCount = numberNeeded - UserOrganizationEventPositions.Count();
+			int userSelectedPositionCount = numberNeeded - ClaimedPositions.Count();
 			string participants = string.Empty;
-			foreach(var UserOrganizationEventPosition in UserOrganizationEventPositions)
+			foreach(var ClaimedPosition in ClaimedPositions)
 			{
-				Guid thisUserId = UserOrganizationEventPosition.p.UserId;
+				Guid thisUserId = ClaimedPosition.p.UserId;
 
 				if(thisUserId == userId)
 				{
 					alreadyInPosition = true;
 				}
 
+
+
 				//Set this user info to this position and date.
-				char firstName = UserOrganizationEventPosition.p.Firstname[0];
-				char lastName = UserOrganizationEventPosition.p.Lastname[0];
-				string email = UserOrganizationEventPosition.Email;
+				char firstName = ClaimedPosition.p.Firstname[0];
+				char lastName = ClaimedPosition.p.Lastname[0];
+				string email = ClaimedPosition.Email;
 				//onclick=\"window.location.href='/V1/Member/Default.aspx?userid=" + thisUserId + "'\"
-				if(User.IsInRole("administrator"))
+				if(User.IsInRole("administrator") || isUserIdOwner || isUserTeamAdministrator)
 				{
-					participants += "<span onclick=\"return btnClick(this);\" data-toggle=\"modal\" data-target=\"#messageMemberModal\" data-email=\"" + email + "\" data-name=\"" + UserOrganizationEventPosition.p.Firstname + " " + UserOrganizationEventPosition.p.Lastname + "\" class=\"circle\" data-placement=\"top\" title=\"" + UserOrganizationEventPosition.p.Firstname + " " + UserOrganizationEventPosition.p.Lastname + "\">" + firstName + lastName + "</span>";
+					participants += "<span onclick=\"return btnClick(this);\" data-toggle=\"modal\" data-target=\"#messageMemberModal\" data-email=\"" + email + "\" data-name=\"" + ClaimedPosition.p.Firstname + " " + ClaimedPosition.p.Lastname + "\" class=\"circle\" data-placement=\"top\" title=\"" + ClaimedPosition.p.Firstname + " " + ClaimedPosition.p.Lastname + "\">" + firstName + lastName + "</span>";
 				}
 				else
 				{
-					participants += "<span onclick=\"window.location.href='/V1/Member/Default.aspx?userid=" + thisUserId + "'\" class=\"circle\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"" + UserOrganizationEventPosition.p.Firstname + " " + UserOrganizationEventPosition.p.Lastname + "\">" + firstName + lastName + "</span>";
+					participants += "<span onclick=\"window.location.href='/V1/Member/Default.aspx?userid=" + thisUserId + "'\" class=\"circle\" data-toggle=\"tooltip\" data-placement=\"top\" title=\"" + ClaimedPosition.p.Firstname + " " + ClaimedPosition.p.Lastname + "\">" + firstName + lastName + "</span>";
 				}
 			}
 
@@ -328,14 +351,18 @@ public partial class V1_Positions : BaseWebForm
 			lblTime.Text = time;
 			//--------- END GET THE TIME INFO --------------
 
-
-
-
-
-
-
 			string details = description;
 			//litPostionDetails.Text = (isRemote ? "Remote: YES - This can be a remote position." : "Remote: NO - Requires on site work.") + "<Br>Description: " + details;
+			if (User.IsInRole("administrator") || isUserIdOwner || isUserTeamAdministrator)
+			{
+				// Format the rate if it has a value, otherwise use "N/A"
+				string rateText = volunteerHourlyRate.HasValue
+				? string.Format(" (${0:0.00}) <span class='small'>*rate visible to admins only</span>", volunteerHourlyRate.Value)
+				: " (Rate N/A) <span class='small'>*rate visible to admins only</span>";
+
+				// Append the rate text to the position name
+				position += rateText;
+			}
 			lblPosition.Text = position;
 			if (userSelectedPositionCount == 0)
 			{
@@ -347,7 +374,7 @@ public partial class V1_Positions : BaseWebForm
 				if (User.Identity.IsAuthenticated)
 				{
 					//Delete feature.
-					if (User.IsInRole("administrator"))
+					if (User.IsInRole("administrator") || isUserIdOwner || isUserTeamAdministrator)
 					{
 						btnDeleteSpot.CssClass = "btn btn-danger delete-btn";
 						btnDeleteSpot.Text = "Delete Spot";
@@ -361,7 +388,7 @@ public partial class V1_Positions : BaseWebForm
 				if (User.Identity.IsAuthenticated)
 				{
 					//Delete feature.
-					if(User.IsInRole("administrator"))
+					if(User.IsInRole("administrator") || isUserIdOwner || isUserTeamAdministrator)
 					{
 						btnDeleteSpot.CssClass = "btn btn-danger delete-btn";
 						btnDeleteSpot.Text = "Delete Spot";
@@ -383,6 +410,7 @@ public partial class V1_Positions : BaseWebForm
 						btnSignUp.CssClass = "btn btn-success insert-btn";
 						btnSignUp.Text = "Claim Spot";
 						btnSignUp.Attributes.Add("data-value", organizationEventPositionId.ToString());
+						btnSignUp.Attributes.Add("data-organization-event-id", organizationEventId.ToString());
 					}
 				}
 				else
@@ -392,7 +420,7 @@ public partial class V1_Positions : BaseWebForm
 					hypSignIn.Visible = true;
 					hypSignIn.CssClass = "btn btn-info";
 					hypSignIn.Text = "Claim Spot";
-					hypSignIn.NavigateUrl = "/SignIn/V1/Login.aspx?ReturnUrl=/signup/" + _urlFriendlyName;
+					hypSignIn.NavigateUrl = "/SignIn/V1/Login.aspx?ReturnUrl=/signup/" + deploymentName;
 				}
 			}
 		}
@@ -451,7 +479,7 @@ public partial class V1_Positions : BaseWebForm
 		using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
 		{
 			//Get all of the users in the position and delete the records.
-			var userOrganizationEventPositions = from oep in dc.UserOrganizationEventPositions
+			var userOrganizationEventPositions = from oep in dc.ClaimedPositions
 												 where oep.OrganizationEventPositionId == new Guid(organizationEventPositionId)
 												 select oep;
 
@@ -463,20 +491,20 @@ public partial class V1_Positions : BaseWebForm
 			// Submit changes to apply the updates to the database
 			dc.SubmitChanges();
 
-			var organizationEventPosition = (from oep in dc.OrganizationEventPositions
+			var openPositions = (from oep in dc.OpenPositions
 											where oep.OrganizationEventPositionId == new Guid(organizationEventPositionId)
 											select oep).SingleOrDefault();
 
 			// Submit the changes to the database
-			organizationEventPosition.IsDeleted = true;
+			openPositions.IsDeleted = true;
 			dc.SubmitChanges();
 		}
 
-		return "Spot has been deketed.";
+		return "Spot has been deleted.";
 	}
 
 	[WebMethod]
-	public static string InsertUserOrganizationEventPosition(string organizationEventPositionId, string userId)
+	public static string InsertUserOrganizationEventPosition(string organizationEventPositionId, string organizationEventId, string userId, string organizationId)
 	{
 		// Generate a new GUID for UserOrganizationEventPositionId
 		Guid userOrganizationEventPositionId = Guid.NewGuid();
@@ -493,8 +521,10 @@ public partial class V1_Positions : BaseWebForm
 		// Using LINQ to SQL to insert the record
 		using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
 		{
-			UserOrganizationEventPosition newRecord = new UserOrganizationEventPosition
+			ClaimedPosition newRecord = new ClaimedPosition
 			{
+				OrganizationId = new Guid(organizationId),
+				OrganizationEventId = new Guid(organizationEventId),
 				UserOrganizationEventPositionId = userOrganizationEventPositionId,
 				OrganizationEventPositionDateId = null, // Set to null
 				OrganizationEventPositionId = new Guid(organizationEventPositionId),
@@ -504,7 +534,7 @@ public partial class V1_Positions : BaseWebForm
 			};
 
 			// Insert the new record
-			dc.UserOrganizationEventPositions.InsertOnSubmit(newRecord);
+			dc.ClaimedPositions.InsertOnSubmit(newRecord);
 
 			// Submit the changes to the database
 			dc.SubmitChanges();

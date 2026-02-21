@@ -35,7 +35,7 @@ public partial class V1_NonProfit_Deployments : BaseWebForm
         string squareLogo = "/V1/Images/Logo-Placeholder.png";
 		if (!String.IsNullOrEmpty(organization.Logo))
 		{
-			logo = "/Impactoid/Images/Logos/" + organization.Logo;
+			logo = "/site/Images/Logos/" + organization.Logo;
 		}
 		else
 		{
@@ -44,7 +44,7 @@ public partial class V1_NonProfit_Deployments : BaseWebForm
 		}
 		 if (!string.IsNullOrEmpty(organization.LogoSquare))
     {
-        string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+        string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
         string physicalPath_square = Server.MapPath(virtualPath_square);
 
         if (System.IO.File.Exists(physicalPath_square))

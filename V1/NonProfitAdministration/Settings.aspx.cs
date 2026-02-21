@@ -36,7 +36,7 @@ public partial class V1_NonProfit_Settings : BaseWebForm
 		CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 		var organization = (from o in dc.Organizations
 							where o.OrganizationId == new Guid(organizationId)
-							select new { o.Name, o.LogoSquare, o.RespondToTickets, o.HideTeamList, o.Description, o.Logo, o.CoverImage, o.URLFriendlyName,o.EnableTeamMemberVerification }).SingleOrDefault();
+							select new { o.Name, o.ProxyWebsiteURL, o.LogoSquare, o.IsWebsiteActive, o.RespondToTickets, o.HideTeamList, o.Description, o.Logo, o.CoverImage, o.URLFriendlyName,o.EnableTeamMemberVerification }).SingleOrDefault();
 
         string squareLogo = "/V1/Images/Logo-Placeholder.png";
         if (organization != null)
@@ -52,7 +52,7 @@ public partial class V1_NonProfit_Settings : BaseWebForm
 
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -84,6 +84,11 @@ public partial class V1_NonProfit_Settings : BaseWebForm
 		//ucTeamHeader.TeamSquareLogo = squareLogo;
 		if (User.Identity.IsAuthenticated == true)
 		{
+			if(User.IsInRole("Administrator"))
+			{
+				divWebsite.Visible = true;
+			}
+
 			var userOrganizationOwner = (from uo in dc.UserOrganizations
 										 join o in dc.Organizations on uo.OrganizationId equals o.OrganizationId
 										 where o.OwnerId == new Guid(Membership.GetUser().ProviderUserKey.ToString()) && (uo.Status== (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending)
@@ -106,12 +111,19 @@ public partial class V1_NonProfit_Settings : BaseWebForm
 
 		if (!IsPostBack)
 		{
+			bool isWebsiteActive = organization.IsWebsiteActive != null ? (bool)organization.IsWebsiteActive : false;
+			string proxyWebsiteURL = organization.ProxyWebsiteURL;
 			bool respondToTickets = organization.RespondToTickets != null ? (bool)organization.RespondToTickets : false;
 			bool hideTeamList = organization.HideTeamList != null ? (bool)organization.HideTeamList : false;
 			bool teamMemberVerification = organization.EnableTeamMemberVerification != null ? (bool)organization.EnableTeamMemberVerification : false;
 			chkEnableTicketing.Checked = respondToTickets;
 			chkHideTeamList.Checked = hideTeamList;
 			chkEnableTeamVerification.Checked = teamMemberVerification;
+			if (User.IsInRole("Administrator"))
+			{
+				chkWebsite.Checked = isWebsiteActive;
+				txtProxyWebsiteURL.Value = proxyWebsiteURL;
+			}
 		}
 		else
 		{
@@ -124,6 +136,12 @@ public partial class V1_NonProfit_Settings : BaseWebForm
 		var organization = (from o in dc.Organizations
 							where o.OrganizationId == new Guid(organizationId)
 							select o).SingleOrDefault();
+
+		if (User.IsInRole("Administrator"))
+		{
+			organization.IsWebsiteActive = chkWebsite.Checked;
+			organization.ProxyWebsiteURL = txtProxyWebsiteURL.Value;
+		}
 		organization.RespondToTickets = chkEnableTicketing.Checked;
 		organization.HideTeamList = chkHideTeamList.Checked;
 		organization.EnableTeamMemberVerification = chkEnableTeamVerification.Checked;

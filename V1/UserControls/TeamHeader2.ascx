@@ -1,6 +1,7 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeFile="TeamHeader2.ascx.cs" Inherits="V1_UserControls_TeamHeader2" %>
 <%@ Register Src="~/V1/UserControls/TeamNavigation.ascx" TagPrefix="uc1" TagName="TeamNavigation" %>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <%--SECTION: Begin Header Styles--%>
 <style>
     .divCover {
@@ -84,20 +85,23 @@
         margin-bottom: 5px !important;
     }
 
-    .member-panel-body {
-        border-radius: 10px !important;
-        margin-bottom: 0px !important;
-    }
+.member-panel-body {
+    border-top-left-radius: 0px !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-left-radius: 10px !important;
+    border-bottom-right-radius: 10px !important;
+    margin-bottom: 0px !important;
+}
     /* Custom gutter class for rows */
     .row.no-gutter {
         margin-left: 0;
         margin-right: 0;
     }
 
-        .row.no-gutter [class*="col-"] {
-            padding-left: 1px; /* Reduced gutter padding */
-            padding-right: 1px;
-        }
+    .row.no-gutter [class*="col-"] {
+        padding-left: 1px; /* Reduced gutter padding */
+        padding-right: 1px;
+    }
 
     #desktopNavigation {
         display: block;
@@ -172,21 +176,76 @@
 		color:darkslategrey;
 		font-weight:600;
 	}
+.logo-container {
+    width: 60px; /* Match the image width */
+    height: 60px; /* Match the image height */
+    padding: 0; /* Remove padding */
+    margin: 7px; /* Remove margin */
+    border: 1px solid #ddd; /* Optional: Keep the border */
+    border-radius: 12px; /* Optional: Keep the rounded corners */
+    background-color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    overflow: hidden; /* Ensure the image does not overflow */
+}
+
+.logo-container img {
+    width: 100%; /* Ensure the image fills the container */
+    height: 100%; /* Ensure the image fills the container */
+    object-fit: cover; /* Maintain aspect ratio and cover the container */
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.logo-container img:hover {
+    filter: grayscale(0%) brightness(1.1);
+}
+	.logo-container:hover {
+		box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+	}
+
+	/* Middle image larger and overlapping */
+	.logo-container img.middle-logo {
+		transform: scale(2.25);
+		z-index: 1;
+		position: relative;
+	}
+	.vcenter-wrapper {
+		display: table;
+		height: 100%;
+		width: 100%;
+	}
+
+.vcenter-cell {
+  display: table-cell;
+  vertical-align: middle;
+  text-align: center; /* For horizontal centering */
+}
+
+	.alertActionPanel:hover {
+    background-color: darkseagreen;
+    cursor: pointer;
+	color:white;
+}
 </style>
 <%--SECTION: End Header Styles--%>
 
 <script>
     $(document).ready(function () {
 
+		$('.partnerApproval').click(function () {
+			window.location.href = "/V1/NonProfit/TeamPartners.aspx?organizationId=<%=_organizationId%>"; // Change to your desired URL
+		});
+
         $('.faIdBadgeClick').click(function () {
             window.location.href = "/IDCard";
             return false;
         });
 
-        $("body").tooltip({ selector: '[data-toggle=tooltip]' });
-	});
+		$("body").tooltip({ selector: '[data-toggle=tooltip]' });
 
-    $(document).ready(function () {
         var totalAdmins = parseInt($('#<%= hfTeamAdminCount.ClientID %>').val()) || 0;
         if (totalAdmins === 0) {
             $('#teamAdminTitle').hide(); 
@@ -194,9 +253,8 @@
             $('#teamAdminTitle').text('Team Administrator').show();
         } else {
             $('#teamAdminTitle').text('Team Administrators').show();
-        }
-    });
-   $(document).ready(function () {
+		}
+
        $(document).on("click", "#btnSendRequest", function (e) {
            e.preventDefault();
            var receiverUserIdString = $(this).data("userid");
@@ -238,60 +296,77 @@
                 <div id="divCover" class="divCover"></div>
                 <div class="hpanel">
                     <div class="panel-body member-panel-body">
-                        <div class="memberImageContainer col-xs-3 col-md-4">
+                        <div class="memberImageContainer">
                             <asp:Image runat="server" ID="imgTeamLogo" class="memberPhoto" />
-                            <a href="/V1/Profile/ProfilePhotoUpload.aspx?userId=" class="camera-icon" title="Edit"
-                                runat="server" id="linkCamera" visible="false"><i class="fa fa-camera"></i></a>
+                            <a href="/V1/Profile/ProfilePhotoUpload.aspx?userId=" class="camera-icon" title="Edit" runat="server" id="linkCamera" visible="false"><i class="fa fa-camera"></i></a>
                         </div>
                         <div class="row memberDetail">
                             <div class="col-xs-12 col-lg-12">
-                                <div style="margin-top: 10px; width: 100%; display: flex; align-items: center;">
-									<div class="row">
-										<div class="col-lg-9">
-											<span style="color: darkslategrey; font-size: 20px; font-weight: 800; margin-right: 10px;">
-												<asp:Literal ID="litTitle" runat="server"></asp:Literal>
-											</span>
-										</div>
-										<div class="col-lg-3">
-											<span class="badge badge-primary" id="isprimaryteam" runat="server" visible="false">Your Primary Team</span>
-										</div>
+								<div class="row">
+									<div class="col-lg-9">
+										<div style="color:darkslategrey; font-size: 20px; font-weight: 800; margin-right: 10px;"><asp:Literal ID="litTitle" runat="server"></asp:Literal></div>
+										<asp:HyperLink ID="hypParentOrganization" runat="server" Visible="false"></asp:HyperLink>
 									</div>
-                                </div>
+									<div class="col-lg-3">
+										<span class="badge badge-primary" id="isprimaryteam" runat="server" visible="false">Your Primary Team</span>
+									</div>
+								</div>
                                 <p style="font-size: 16px;">
                                     <asp:Literal ID="litMemberDescription" runat="server"></asp:Literal>
                                 </p>
-								<div> 
-									<button 
-										class="btn toggle-admin-btn" 
-										type="button" 
-										data-toggle="collapse" 
-										data-target="#adminPanels" 
-										aria-expanded="false" 
-										aria-controls="adminPanels">
-										<i class="fa fa-chevron-down"></i> View Team Administrators
-									</button>
+								<div class="row">
+									<div class="col-sm-12 col-lg-8">
+										<div>
+											<b runat="server" id="lblPartners" visible="false">Partners</b>
+											<div class="row no-gutter">
+												<asp:Repeater ID="PartnerLogosRepeater" runat="server">
+													<ItemTemplate>
+														<div class="col-2 col-sm-1 text-center logo-container">
+															<a data-toggle="tooltip" 
+																title="<%# DataBinder.Eval(Container.DataItem, "Name") %>" 
+																href="/team/<%# DataBinder.Eval(Container.DataItem, "URLFriendlyName") %>">
+																<img src='<%# DataBinder.Eval(Container.DataItem, "LogoSquare") %>' alt="Partner Logo"/>
+															</a>
+														</div>
+													</ItemTemplate>
+												</asp:Repeater>
+											</div>
+										</div>
+									</div>
+									<div class="col-sm-12 col-lg-4" style="height: 80px;"> <!-- Set a height -->
+									  <div class="vcenter-wrapper">
+										<div class="vcenter-cell">
+										  <button 
+											class="btn toggle-admin-btn" 
+											type="button" 
+											data-toggle="collapse" 
+											data-target="#adminPanels" 
+											aria-expanded="false" 
+											aria-controls="adminPanels">
+											<i class="fa fa-chevron-down"></i> View Team Administrators
+										  </button>
+										</div>
+									  </div>
+									</div>
 								</div>
 								<div id="adminPanels" class="collapse m-t-lg">
 									<asp:Literal ID="ltTeamAdministrators" runat="server"></asp:Literal>
 								</div>
                             </div>
-                            <div class="col-xs-12 col-lg-4 project-info">
-                                <asp:Literal ID="litChapterLabel" Text="Chapter of " runat="server" Visible="false"></asp:Literal>
-                                <asp:HyperLink ID="hypParentOrganization" runat="server" Visible="false"></asp:HyperLink>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-
+			<div id="divPartnerAlert" visible="false" runat="server" class="alert alert-success text-center alertActionPanel partnerApproval m-md">
+				<h5><b>
+					<asp:Literal ID="litPartnerApprovalMessage" runat="server"></asp:Literal>
+				    </b></h5>
+			</div>
             <div id="mobileNavigation">
                 <uc1:TeamNavigation runat="server" ID="ucTeamNavigation" />
             </div>
             <div class="hpanel">
                 <div class="panel-body member-panel-body <%=_streamClass%>">
-                    <h4>
-                        <asp:Literal ID="litPageName" runat="server"></asp:Literal>
-                    </h4>
 
 
         

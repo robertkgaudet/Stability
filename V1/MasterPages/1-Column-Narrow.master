@@ -15,31 +15,52 @@
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-		<title>Stability - Disaster-Ready Communities</title>
+		<title id="title" runat="server">Stability - Disaster-Ready Communities</title>
 		<meta charset="UTF-8">
 		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<meta name="description" content="Turn your friends and family into an impactful disaster relief team to help your community.">
+
+		<meta name="description"				id="description" runat="server" content="Turn your friends and family into an impactful disaster relief team to help your community." />
 		<meta name="keywords" content="Cajun Navy, Ground Force, Ground Force Humanitarian Aid, Cajun Navy Ground Force, CajunNavy, Stability, Disaster Relief, Disaster, Disaster Response, Hurricane, Tornado, Flood, Wildfire, Heatwave">
-		<meta name="author" content="Rob Gaudet, President, Stability">
-
-		<meta property="og:image" content="http://www.Stability.org/V1/images/MSTEAM.png" />
-		<meta property="og:title" content="Stability - Disaster-Ready Communities" />
-		<meta property="og:description" content="Turn your friends and family into an impactful disaster relief team to help your community." />
-
-		<meta property="og:url" content="http://www.Stability.org/Default.aspx" />
+		<meta name="author" content="Rob Gaudet, President, Stability" >
+		
+		<meta property="og:image:type"			id="fbImageType" runat="server" />
+		
+		<meta property="og:site_name"			id="fbSite_name" runat="server"/>
+		<meta property="og:url"					id="fbURL" runat="server" content="http://www.Stability.org/Default.aspx" />
+		<meta property="og:image"				id="fbImage" runat="server" content="http://www.Stability.org/V1/images/MSTEAM.png"/>
+		<meta property="og:title"				id="fbTitle" runat="server" content="Stability - Disaster-Ready Communities"/>
+		<meta property="og:description"			id="fbDescription" content="Turn your friends and family into an impactful disaster relief team to help your community." />
 
 		<!-- Mobile Specific Meta -->
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
 		
 		<!-- Favicons -->
-		<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon.png">
+		
+		<!-- Apple Touch Icons -->
+		<meta name="apple-mobile-web-app-title" content="Stability">
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+		<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+
+		<!-- Favicons -->
 		<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 		<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+		<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+		<link rel="icon" type="image/png" sizes="192x192" href="/android-chrome-192x192.png">
+		<link rel="icon" type="image/png" sizes="512x512" href="/android-chrome-512x512.png">
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+		<link rel="shortcut icon" href="/favicon.ico">
+
+		<!-- PWA Manifest -->
 		<link rel="manifest" href="/site.webmanifest">
-		<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-		<meta name="msapplication-TileColor" content="#da532c">
-		<meta name="theme-color" content="#b16565">
+		<link rel="manifest" href="/manifest.json">
+
+		<!-- Theme Colors -->
+		<meta name="msapplication-TileColor" content="#5d2e91">
+		<meta name="theme-color" content="#5d2e91">
+
+		<!-- END Favicons -->
+
 
 		<!-- Mainly scripts -->
 		<link rel="stylesheet" href="/Homer/vendor/fontawesome/css/font-awesome.css" />
@@ -80,7 +101,7 @@
 
 			.divCover {
 				width: 100%;
-				background-image: url('<%=_coverImage%>'); /* Path to your image */
+				background-image: url('<%=_coverImageFile%>'); /* Path to your image */
 				background-size: cover; /* Scale the image to cover the entire div */
 				background-position: center; /* Center the image */
 				background-repeat: no-repeat; /* Prevent the image from repeating */

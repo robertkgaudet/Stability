@@ -2,7 +2,7 @@
 
 	<style type="text/css">
 			.grid-item								{width:250px; margin-top: 20px;}
-			.panel-body.deploymentPanel				{background-color:#f8f8f8; color:#808080; height:180px; border-top-right-radius:10px !important; border-top-left-radius:10px !important;}
+			.panel-body.deploymentPanel				{background-color:#f8f8f8; color:#808080; height:230px; border-top-right-radius:10px !important; border-top-left-radius:10px !important;}
 			.panel-body.deploymentPanel:hover		{cursor:pointer; background-color:#5E2E91; color:white;}
 			.panel-footer							{ background-color:#f8f8f8; border-bottom-right-radius:10px; border-bottom-left-radius:10px;}
 			.panel-footer:hover						{cursor:pointer; background-color:#5E2E91; color:white;}

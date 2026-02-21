@@ -40,7 +40,8 @@
 												<asp:Repeater ID="dlPositions" runat="server" OnItemDataBound="dlPositions_ItemDataBound">
 													<ItemTemplate>
 														<tr>
-															<td><asp:HyperLink ID="hypPositionId" Target="_blank" runat="server"></asp:HyperLink></td>
+															<td><asp:HyperLink ID="hypPosition" Target="_blank" runat="server"></asp:HyperLink></td>
+															<td> <asp:Label ID="lblRate" runat="server"></asp:Label> </td>
 															<td><asp:HyperLink ID="hypGetTrained" Target="_blank" runat="server"></asp:HyperLink> <i class="fa fa-book"></i></td>
 														</tr>
 													</ItemTemplate>

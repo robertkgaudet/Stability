@@ -36,13 +36,13 @@ public class GetLatitudeLongitude : IHttpHandler, IReadOnlySessionState
 		bool? duplicate = false;
 		string addressId = string.Empty;
 
+		CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 		if(GetLatitudeLongitudeFromGoogle(address, out latitude, out longitude, out message, out isPartialMatch, out street_number, out street, out city, out state, out country, out postal_code, out county, out googlePlaceId, out formattedAddress))
 		{
 
 			//Check database for duplicate address.
 			//If it doesn't exist add it.
 
-			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 
 			var duplicateAddress = from a in dc.Addresses
 								   where a.GooglePlaceId == googlePlaceId
@@ -53,10 +53,11 @@ public class GetLatitudeLongitude : IHttpHandler, IReadOnlySessionState
 				//Address already exists.
 				duplicate = true;
 				addressId = duplicateAddress.Take(1).SingleOrDefault().AddressId.ToString();
+
 			}
 			else
 			{
-				//Add it.
+				//Add it to the db.
 				duplicate = false;
 				Guid AddressId = Guid.NewGuid();
 				Address newAddress = new Address();
@@ -79,36 +80,48 @@ public class GetLatitudeLongitude : IHttpHandler, IReadOnlySessionState
 				dc.Addresses.InsertOnSubmit(newAddress);
 				dc.SubmitChanges();
 				addressId = AddressId.ToString();
-
-				var rebuildStatus = (from rb in dc.RebuildStatus
-									 where rb.Status == "House"
-									 select new { rb.RebuildStatusId }).SingleOrDefault();
-
-				var HomeRelationshipOwnRentType = (from rb in dc.RebuildStatus
-												   where rb.Status == "Home Owner"
-												   select new { rb.RebuildStatusId }).SingleOrDefault();
-
-				var profile = (from p in dc.Profiles
-							   where p.UserId == Guid.Parse(userId)
-							   select new { p.ProfileId }).SingleOrDefault();
-
-				//Add Address ID to Survivor Profile.
-				ProfileAddress profileAddress = new ProfileAddress();
-				profileAddress.AddressId = AddressId;
-				profileAddress.HasFloodInsurance = false;
-				profileAddress.HasHomeownersInsurance = false;
-				profileAddress.ProfileAddressId = Guid.NewGuid();
-				profileAddress.ProfileId = profile.ProfileId;
-				profileAddress.HomeTypeId = rebuildStatus.RebuildStatusId;
-				profileAddress.HomeRelationshipOwnRentTypeId = HomeRelationshipOwnRentType.RebuildStatusId;
-				dc.ProfileAddresses.InsertOnSubmit(profileAddress);
-				dc.SubmitChanges();
 			}
 			results = isPartialMatch  + "|" + latitude + "|" + longitude + "|" + street_number + "|" + street  + "|" + city  + "|" + state  + "|" + country  + "|" + postal_code  + "|" + county  + "|" + googlePlaceId  + "|" + formattedAddress + "|" + duplicate + "|" + addressId;
 		}
 		else
 		{
 			results = " Error retrieving Google Maps API information from " + address + " Error:" + message;
+		}
+
+		//Does this address and profile already have a record, add it if not.
+		var profile = (from p in dc.Profiles
+					   where p.UserId == Guid.Parse(userId)
+					   select new { p.ProfileId }).SingleOrDefault();
+
+		var profileAddressCheck = from pa in dc.ProfileAddresses
+								  where pa.ProfileId == profile.ProfileId
+								  && pa.AddressId == new Guid(addressId)
+								  select pa;
+
+		if(profileAddressCheck.Count() == 0)
+		{ 
+			//Record does not exist.
+			//Add to the users profile.
+			var rebuildStatus = (from rb in dc.RebuildStatus
+								 where rb.Status == "House"
+								 select new { rb.RebuildStatusId }).SingleOrDefault();
+
+			var HomeRelationshipOwnRentType = (from rb in dc.RebuildStatus
+											   where rb.Status == "Home Owner"
+											   select new { rb.RebuildStatusId }).SingleOrDefault();
+
+
+			//Add Address ID to Survivor Profile.
+			ProfileAddress profileAddress = new ProfileAddress();
+			profileAddress.ProfileAddressId = Guid.NewGuid();
+			profileAddress.AddressId = new Guid(addressId);
+			profileAddress.HasFloodInsurance = false;
+			profileAddress.HasHomeownersInsurance = false;
+			profileAddress.ProfileId = profile.ProfileId;
+			profileAddress.HomeTypeId = rebuildStatus.RebuildStatusId;
+			profileAddress.HomeRelationshipOwnRentTypeId = HomeRelationshipOwnRentType.RebuildStatusId;
+			dc.ProfileAddresses.InsertOnSubmit(profileAddress);
+			dc.SubmitChanges();
 		}
 
 		context.Response.ContentType = "text/plain";

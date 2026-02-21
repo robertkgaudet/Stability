@@ -18,6 +18,7 @@ public class CitySearchHandler : IHttpHandler
         {
             var cities = (from c in db.Cities
                           join s in db.USStates on c.Code equals s.Code
+						  orderby c.City1, s.Name
                           select new
                           {
                               City = c.City1,
@@ -26,9 +27,9 @@ public class CitySearchHandler : IHttpHandler
                           }).ToList(); // pull into memory
 
             // Normalize query
-            string cleaned = new string(query.Where(c => char.IsLetterOrDigit(c) || char.IsWhiteSpace(c)).ToArray());
-            string normalized = ReplaceIgnoreCase(cleaned, "Saint", "St").Trim().ToLower();
-            var words = normalized.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string cleaned		= new string(query.Where(c => char.IsLetterOrDigit(c) || char.IsWhiteSpace(c)).ToArray());
+            string normalized	= ReplaceIgnoreCase(cleaned, "Saint", "St").Trim().ToLower();
+            var words			= normalized.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
 
 			var results = cities
 				.Select(x =>
@@ -66,9 +67,8 @@ public class CitySearchHandler : IHttpHandler
 				.Where(x => x.score >= 0)
 				.OrderByDescending(x => x.score)
 				.ThenBy(x => x.city)
-				.Take(10)
+				.Take(100)
 				.ToList();
-
 
             var serializer = new JavaScriptSerializer();
             context.Response.Write(serializer.Serialize(results));

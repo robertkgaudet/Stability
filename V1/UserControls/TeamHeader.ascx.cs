@@ -37,9 +37,9 @@ public partial class V1_UserControls_TeamHeader : System.Web.UI.UserControl
 						   where o.OrganizationId == new Guid(_organizationId)
 						   select new { o.CoverImage }).SingleOrDefault();
 
-		hypTeamWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + _organizationId;
+		hypTeamWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + _organizationId;
 		hypTeamWebsite.Text = " Open Team Website";
-		hypWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + _organizationId;
+		hypWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + _organizationId;
 		_coverImage = causePhotoFolder + "/coverplaceholder.png";
 		if (!string.IsNullOrEmpty(organization.CoverImage ))
 		{ 

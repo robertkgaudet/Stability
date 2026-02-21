@@ -32,17 +32,23 @@ public partial class V1_NonProfitAdministration_AddEditTeamRole : BaseWebForm
 								select p).SingleOrDefault();
 
 				txtPositionDescription.Text = Server.HtmlDecode(position.Description);
+				txtVolunteerHourValue.Value = position.VolunteerHourlyRatePlaceholder.HasValue ? position.VolunteerHourlyRatePlaceholder.Value.ToString("0.00") : "";
 				txtPositionName.Text = position.Name;
 				txtPositionSummary.Text = Server.HtmlDecode(position.PositionSummary);
 				txtRoleChecklist.Text = Server.HtmlDecode(position.CheckListText);
-				chkSharedPosition.Checked = (bool)position.IsShared;
-				chkIsDeactivated.Checked = (bool)position.IsDeleted;
-
-				if ((bool)position.IsShared)
+				bool sharedPosition = false;
+				if (position.IsShared != null)
 				{
-					//Prevents shared positions from being unshared.
-					chkSharedPosition.Disabled = true;
+					sharedPosition = (bool)position.IsShared;
 				}
+				chkSharedPosition.Checked = sharedPosition;
+
+				bool isDeactivated = false;
+				if (position.IsDeleted != null)
+				{
+					isDeactivated = (bool)position.IsDeleted;
+				}
+				chkIsDeactivated.Checked = isDeactivated;
 
 				//Training form elements
 				chkRequiresCertification.Checked = (bool)position.RequiresCertification;
@@ -208,6 +214,7 @@ public partial class V1_NonProfitAdministration_AddEditTeamRole : BaseWebForm
 			if(teamPostions != null)
 			{
 				teamPostions.Description			= positionDescription;
+				teamPostions.VolunteerHourlyRatePlaceholder = String.IsNullOrEmpty(txtVolunteerHourValue.Value) ? (decimal?)null : Convert.ToDecimal(txtVolunteerHourValue.Value);	
 				teamPostions.PositionSummary		= positionSummary;
 				teamPostions.CheckListText			= positionChecklist;
 				teamPostions.Name					= positionName;
@@ -231,6 +238,7 @@ public partial class V1_NonProfitAdministration_AddEditTeamRole : BaseWebForm
 			//ADD
 			positionId = Guid.NewGuid().ToString();
 			Position position = new Position();
+			position.VolunteerHourlyRatePlaceholder = String.IsNullOrEmpty(txtVolunteerHourValue.Value) ? (decimal?)null : Convert.ToDecimal(txtVolunteerHourValue.Value);
 			position.PositionId = new Guid(positionId);
 			position.OrganizationId = new Guid(organizationId);
 			position.Description = positionDescription;

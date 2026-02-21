@@ -8,8 +8,10 @@ using System.Collections.Specialized;
 using System.Web.Routing;
 using Twilio.TwiML.Voice;
 using System.Web.Services;
+using System.Security.Cryptography;
+using Twilio.Rest.Api.V2010.Account.Usage.Record;
 
-public partial class V1_Register : System.Web.UI.Page
+public partial class V1_Register : BaseWebForm
 {
 	public string disasterDropDown = string.Empty;
 	public string nonProfitDropDown = string.Empty;
@@ -17,21 +19,85 @@ public partial class V1_Register : System.Web.UI.Page
 	public string preselectedNonProfitJQuery = string.Empty;
 	public string eventId = string.Empty;
 	public string organizationId = string.Empty;
+	string urlFriendlyName = string.Empty;
 
 	protected void Page_Load(object sender, EventArgs e)
 	{
 		if (User.Identity.IsAuthenticated)
 		{
-			Response.Redirect("/V1/Profile/CommunityLandingPage.aspx");
-		}
+			string urlRedirect = "/V1/NonProfit/TeamList.aspx?team=false";
+			Organization usersPrimaryOrganization = GetUsersPrimaryOrganization(userId);
 
-		eventId = Request.QueryString["eventId"];
-		organizationId = Request.QueryString["organizationId"];
+			if (usersPrimaryOrganization != null)
+			{
+				//Does the team have a deployment the user can join.
+				urlRedirect = "/Team/" + usersPrimaryOrganization.URLFriendlyName;
+			}
+
+			Response.Redirect(urlRedirect);
+		}
 
 		if (!IsPostBack)
 		{
-			//LoadDisasters();
-			LoadNonProfits(organizationId, eventId);
+			eventId = Request.QueryString["eventId"]; 
+			urlFriendlyName = Request.QueryString["urlFriendlyName"];
+			organizationId = Request.QueryString["organizationId"];
+
+			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
+			if (!String.IsNullOrEmpty(urlFriendlyName))
+			{
+				//Get and set the org id.
+				var organizationIdCheck = (from o in dc.Organizations
+										   where o.URLFriendlyName == urlFriendlyName
+										   select new { o.OrganizationId }).SingleOrDefault();
+
+				if(organizationIdCheck != null)
+				{
+					organizationId = organizationIdCheck.OrganizationId.ToString();
+				}
+			}
+
+			if(!String.IsNullOrEmpty(organizationId))
+			{
+				//Get and set the org id.
+				var organization = (from o in dc.Organizations
+										   where o.OrganizationId == new Guid(organizationId)
+										   select new { o.LogoSquare, o.Name, o.Description, o.Website }).SingleOrDefault();
+
+				if(organization != null)
+				{
+					if (!String.IsNullOrEmpty(organization.LogoSquare))
+					{
+						imgLogo.ImageUrl = "/site/Images/Logos/" + organization.LogoSquare;
+					}
+					else
+					{
+						imgLogo.ImageUrl = "/V1/Images/Logo-Placeholder.png";
+					}
+					string organizationWebsite = string.Empty;
+					if(!String.IsNullOrEmpty(organization.Website))
+					{
+						organizationWebsite = "<br/><a href='/w/" + urlFriendlyName + "' target='_blank'>More About This Organization <i class='pe-7s-back pe-rotate-90'></i></a> ";
+					}
+					litTeamName.Text = "Join " + organization.Name;
+					litTeamDescription.Text = organization.Description + organizationWebsite;
+					divStabilityBrand.Visible = false;
+					divStabilityRegisterHeader.Visible = false;
+				}
+
+				//Hide the dropdown selector and pre-load the hidden field with the id of the selected team.
+				divChooseNonprofit.Visible = false;
+				divSelectedOrganization.Visible = true;
+				hidOrganizationId.Value = organizationId;
+			}
+			else
+			{
+				//LoadDisasters();
+				divChooseNonprofit.Visible = true;
+				divSelectedOrganization.Visible = false;
+				LoadNonProfits(organizationId, eventId);
+			}
+
 			string memberType = Request.QueryString["type"];
 
 			if (!String.IsNullOrEmpty(memberType))
@@ -52,29 +118,6 @@ public partial class V1_Register : System.Web.UI.Page
 		}
 	}
 
-	protected void Redirect()
-	{
-		string urlRedirect = "/V1/Profile/CommunityLandingPage.aspx";
-		if (Roles.IsUserInRole("survivor"))
-		{
-			urlRedirect = "/V1/DisasterList.aspx?userType=survivor";
-		}
-		if (Roles.IsUserInRole("nonprofitadministrator"))
-		{
-			urlRedirect = "/V1/DisasterList.aspx?userType=nonprofit";
-		}
-		if (Roles.IsUserInRole("business") || Roles.IsUserInRole("contractor"))
-		{
-			urlRedirect = "/V1/DisasterList.aspx?userType=business";
-		}
-		if (Roles.IsUserInRole("helper") || Roles.IsUserInRole("volunteer"))
-		{
-			urlRedirect = "/V1/DisasterList.aspx?userType=helper";
-		}
-
-		Response.Redirect(urlRedirect);
-	}
-
 	protected void btnSubmit_Click(object sender, EventArgs e)
 	{
 		MembershipCreateStatus status;
@@ -93,6 +136,8 @@ public partial class V1_Register : System.Web.UI.Page
 		string organizationId = hidOrganizationId.Value;
 
 		MembershipUser newUser = Membership.CreateUser(username, password, email, passwordQuestion, passwordAnswer, true, out status);
+		// Log the user into the site
+		FormsAuthentication.SetAuthCookie(username, true);
 
 		if (newUser == null)
 		{
@@ -102,17 +147,25 @@ public partial class V1_Register : System.Web.UI.Page
 		else
 		{
 			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
-			//Send to the add a team page.
-			//urlRedirect = "/V1/Member/Default.aspx"; // " / V1/Administration/TeamName.aspx?userActionModal=false";
+
+			//Set the default team name and URL friendly name to GFHA
+			string TeamName = "Ground Force Humanitarian Aid";
+			string SquareLogo = "/V1/Images/Logo-Placeholder.png";
+			string UrlFriendlyName = "GroundForce";
+			string TeamOwnerName = "Rob Gaudet";
+			string TeamOwnerEmail = "robgaudet@stability.org";
+
+			urlRedirect = "/V1/Profile/EditSkills.aspx?register=true";
 
 			if (!String.IsNullOrEmpty(organizationId))
 			{
-				//user is already associated with a team, go ahead and send them to that team.
+				//Add user to org they selected.
 				UserOrganization userOrganization = new UserOrganization();
 				userOrganization.UserOrganizationId = Guid.NewGuid();
 				userOrganization.UserId = new Guid(newUser.ProviderUserKey.ToString());
 				userOrganization.OrganizationId = new Guid(organizationId);
 				userOrganization.ShowTeamLogo = false;
+				userOrganization.IsVolunteerCoordinator = false;
 				userOrganization.TeamVerifiedDate = null;
 				userOrganization.IsPrimary = true;
 				userOrganization.IsPreviousOwner = false;
@@ -121,12 +174,22 @@ public partial class V1_Register : System.Web.UI.Page
                 userOrganization.Status = (int)RequestStatus.Pending;
                 dc.UserOrganizations.InsertOnSubmit(userOrganization);
 				dc.SubmitChanges();
-				urlRedirect = "/V1/Profile/EditSkills.aspx?register=true";
+
+				var organization = (from o in dc.Organizations
+									join p in dc.Profiles on o.OwnerId equals p.UserId
+									where o.OrganizationId == new Guid(organizationId)
+									select new { TeamName = o.Name, SquareLogo = o.LogoSquare, o.URLFriendlyName, TeamOwnerName = p.Firstname + " " + p.Lastname }).SingleOrDefault();
+
+				if(organization != null)
+				{
+					SquareLogo = !String.IsNullOrEmpty(organization.SquareLogo) ? "/site/Images/Logos/" + organization.SquareLogo : SquareLogo;
+					TeamName  = organization.TeamName;
+					UrlFriendlyName = organization.URLFriendlyName;
+					TeamOwnerName = organization.TeamOwnerName;
+				}
 			}
-			else
-			{
-				urlRedirect = "/V1/Profile/EditSkills.aspx?register=true";
-			}
+
+			//Donation information.
 			if (Request.QueryString["transactionId"] != null)
 			{
 				string transactionId = Request.QueryString["transactionId"].ToString();
@@ -140,8 +203,8 @@ public partial class V1_Register : System.Web.UI.Page
 					donationDetail.UserId = new Guid(newUser.ProviderUserKey.ToString());
 					dc.SubmitChanges();
 				}
-
 			}
+
 			string role = Request.QueryString["role"];
 			if (!string.IsNullOrEmpty(role) && role.ToLower() == "donor")
 			{
@@ -154,11 +217,11 @@ public partial class V1_Register : System.Web.UI.Page
 				Roles.AddUserToRole(username, "Member");
 			}
 
-			Guid newUserId = Guid.NewGuid();
+			Guid profileId = Guid.NewGuid();
 			//Create a profile for this user.
 			Profile userProfile = new Profile();
 			userProfile.UserId = new Guid(newUser.ProviderUserKey.ToString());
-			userProfile.ProfileId = newUserId;
+			userProfile.ProfileId = profileId;
 			userProfile.Firstname = firstName;
 			userProfile.Lastname = lastName;
 			userProfile.PhoneNumber = phoneNumber;
@@ -172,24 +235,121 @@ public partial class V1_Register : System.Web.UI.Page
 			dc.Profiles.InsertOnSubmit(userProfile);
 			dc.SubmitChanges();
 
+			if(!String.IsNullOrEmpty(organizationId))
+			{
+				SquareLogo = "https://www.stability.org" + SquareLogo;
 
-			ListDictionary ldEmailBodyReplacements = new ListDictionary();
-			ldEmailBodyReplacements.Add("<% RecipientsName %>", firstName);
+				//On team, send email with team information.
+				ListDictionary ldEmailBodyReplacements = new ListDictionary();
+				ldEmailBodyReplacements.Add("<% RecipientsName %>", firstName + " " + lastName);
+				ldEmailBodyReplacements.Add("<% TeamName %>", TeamName);
+				ldEmailBodyReplacements.Add("<% UrlFriendlyName %>", UrlFriendlyName);
+				ldEmailBodyReplacements.Add("<% TeamOwnerName %>", TeamOwnerName);
+				ldEmailBodyReplacements.Add("<% organizationId %>", organizationId);
+				ldEmailBodyReplacements.Add("<% TeamLogo %>", SquareLogo);
 
-			string error = string.Empty;
-			Tools.SendEmail(
-			string.Empty,
-			"Welcome to Stability",
-			ldEmailBodyReplacements,
-			email,
-			firstName,
-			string.Empty,
-			string.Empty,
-			"~\\EmailTemplates\\NewUser.html",
-			out error);
+				string error = string.Empty;
+				Tools.SendEmail(
+				string.Empty,
+				"Welcome to Stability",
+				ldEmailBodyReplacements,
+				email,
+				firstName,
+				string.Empty,
+				string.Empty,
+				"~\\EmailTemplates\\NewUserOnTeam.html",
+				out error);
 
-			// Log the user into the site
-			FormsAuthentication.SetAuthCookie(username, true);
+				// Fetch all relevant users for the organization
+				var volunteerCoordinators = from uo in dc.UserOrganizations
+							 join o in dc.Organizations on uo.OrganizationId equals o.OrganizationId
+							 join am in dc.aspnet_Memberships on uo.UserId equals am.UserId
+							 join p in dc.Profiles on uo.UserId equals p.UserId
+							 where uo.OrganizationId == new Guid(organizationId) && (uo.IsVolunteerCoordinator == true) // Include team owner and volunteer coordinators
+							 select new
+							 {
+								 EmailAddress = am.Email,
+								 TeamName = o.Name
+							 };
+
+				var teamOwner = (from uo in dc.UserOrganizations
+									join am in dc.aspnet_Memberships on uo.UserId equals am.UserId
+									join p in dc.Profiles on uo.UserId equals p.UserId
+									where uo.OrganizationId == new Guid(organizationId) && (uo.IsOwner == true) // Include team owner and volunteer coordinators
+									select new
+									{
+										EmailAddress = am.Email,
+										FirstName = p.Firstname,
+										TeamOwnerName = (uo.IsOwner ? p.Firstname + " " + p.Lastname : null), // Only set TeamOwnerName for the owner
+										TeamOwnerEmail = (uo.IsOwner ? am.Email : null), // Only set TeamOwnerName email for the owner
+										UserId = uo.UserId,
+										IsOwner = uo.IsOwner, // Flag to identify the owner
+										IsVolunteerCoordinator = uo.IsVolunteerCoordinator // Flag for volunteer coordinators
+									}).Take(1).SingleOrDefault();
+
+				if(teamOwner != null)
+				{ 
+					TeamOwnerEmail = teamOwner.TeamOwnerEmail; // Team owner's email
+					TeamOwnerName = teamOwner.TeamOwnerName ?? "Team Owner"; // Default value if result is null
+				}
+				// Build the CC email object
+				string ccEmails = string.Join(",", volunteerCoordinators.Select(r => r.EmailAddress));
+
+				ListDictionary ldCCEmailBodyReplacements = new ListDictionary();
+				ldCCEmailBodyReplacements.Add("<% NewMembersName %>", firstName + " " + lastName); // New member's name
+
+				// Ensure result is not null or empty before accessing properties
+				var volunteerCoordinatorResults = volunteerCoordinators.FirstOrDefault();
+				if (volunteerCoordinatorResults != null)
+				{
+					TeamName = volunteerCoordinatorResults.TeamName ?? "Your Team"; // Default value if result is null
+					ldCCEmailBodyReplacements.Add("<% TeamName %>", volunteerCoordinatorResults.TeamName); // Team name
+					ldCCEmailBodyReplacements.Add("<% TeamOwnerName %>", teamOwner != null ? teamOwner.TeamOwnerName ?? string.Empty : "Team Owner"); // Team owner's name
+				}
+				else
+				{
+					ldCCEmailBodyReplacements.Add("<% TeamName %>", TeamName); // Default value if result is null
+					ldCCEmailBodyReplacements.Add("<% TeamOwnerName %>", TeamOwnerName); // Default value if result is null
+				}
+
+				// Replace the null propagating operator with a traditional null check
+				ldCCEmailBodyReplacements.Add("<% UserId %>", newUser != null && newUser.ProviderUserKey != null ? newUser.ProviderUserKey.ToString() : string.Empty); // New user's ID
+				error = string.Empty;
+				Tools.SendEmail(
+					TeamOwnerName + ", A New Member Named " + firstName + " " + lastName + " Has Joined " + TeamName,
+					TeamOwnerName + ", A New Member Named " + firstName + " " + lastName + " Has Joined " + TeamName,
+					ldCCEmailBodyReplacements,
+					TeamOwnerEmail, // All recipients' emails as CC
+					TeamOwnerName, // No primary recipient
+					"Stability - Disaster Ready Communities",
+					"support@stability.org",
+					"~\\EmailTemplates\\NewUserCCOwner.html",
+					out error,
+					"robgaudet@stability.org",
+					ccEmails);
+
+			}
+			else
+			{
+				//Not on team, send email without team information.
+				//On team, send email with team information.
+				ListDictionary ldEmailBodyReplacements = new ListDictionary();
+				ldEmailBodyReplacements.Add("<% RecipientsName %>", firstName + " " + lastName);
+
+				string error = string.Empty;
+				Tools.SendEmail(
+				string.Empty,
+				"Welcome to Stability",
+				ldEmailBodyReplacements,
+				email,
+				firstName,
+				string.Empty,
+				string.Empty,
+				"~\\EmailTemplates\\NewUserNoTeam.html",
+				out error,
+				"robgaudet@stability.org");
+			}
+
 			Response.Redirect(urlRedirect);
 		}
 	}

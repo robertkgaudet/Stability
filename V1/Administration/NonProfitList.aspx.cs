@@ -38,9 +38,9 @@ public partial class Administration_NonProfitList : System.Web.UI.Page
 			String cityState = (String)DataBinder.Eval(dataItem.DataItem, "City") + ", " + (String)DataBinder.Eval(dataItem.DataItem, "State");
 			String purposeMission = (String)DataBinder.Eval(dataItem.DataItem, "PurposeMission");
 			String URLFriendlyName = (String)DataBinder.Eval(dataItem.DataItem, "URLFriendlyName");
-			string url = !String.IsNullOrEmpty(URLFriendlyName) ? "/Impactoid/CommunityPage.aspx?organizationName=" + URLFriendlyName : "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId;
+			string url = !String.IsNullOrEmpty(URLFriendlyName) ? "/site/Default.aspx?organizationName=" + URLFriendlyName : "/site/Default.aspx?organizationId=" + organizationId;
 			//hypImpactoidWebsite.NavigateUrl = url;
-			//hypImpactoidWebsite.Text = "Impactoid Website";
+			//hypImpactoidWebsite.Text = "site Website";
 			litPointOfContactName.Text  = pointOfContactName;
 			hypPhoneNumber.Text         = pointOfContactPhoneNumber;
 			hypPhoneNumber.NavigateUrl	= "tel:" + pointOfContactPhoneNumber;

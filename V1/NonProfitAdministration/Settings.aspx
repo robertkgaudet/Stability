@@ -13,6 +13,21 @@
             });
         });
     </script>
+	<style>
+		.pay-only-feature {
+    background-color: #f8f9fa; /* Light grey background */
+    border: 2px dashed #6c757d; /* Dashed border with medium grey color */
+    border-radius: 5px; /* Optional: Rounded corners */
+    padding: 10px; /* Add some padding for spacing */
+    margin-bottom: 15px; /* Add spacing below the feature */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* Optional: Subtle shadow for emphasis */
+}
+
+.pay-only-feature:hover {
+    background-color: #e2e6ea; /* Slightly darker grey on hover */
+    border-color: #5a6268; /* Darker grey border on hover */
+}
+	</style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
 
@@ -30,7 +45,22 @@
                 <hr />
                 Update Complete
             </div>
-
+			
+			<div class="col-sm-12 m-t-md pay-only-feature" runat="server" id="divWebsite" visible="false">
+				<div>
+					<label>
+						<input runat="server" type="checkbox" id="chkWebsite" class="i-checks">
+						Turn on Website Feature (This is an Upgrade Feature By The Site Administrator Only)
+					</label>
+						
+                    <div class="form-group">
+                        <label class="col-sm-3 control-label">Proxy Website URL</label>
+                        <div class="col-sm-6">
+                            <input type="text" runat="server" id="txtProxyWebsiteURL" class="form-control" placeholder="URL for Proxy Website">
+                        </div>
+                    </div>
+				</div>
+			</div>
             <div class="col-sm-12 m-t-md">
                 <div>
 					<asp:LinkButton ID="btnPaymentConfig" runat="server" Text="Edit Donation Settings" OnClick="btnPaymentConfig_Click"/>

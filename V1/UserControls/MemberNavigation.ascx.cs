@@ -37,9 +37,6 @@ public partial class V1_UserControls_MemberNavigation : System.Web.UI.UserContro
 		hypDeployments.Attributes["data-toggle"] = "tooltip";
 		hypDeployments.Attributes["title"] = "Find volunteer opportunities";
 
-		hypConnections.Attributes["data-toggle"] = "tooltip";
-		hypConnections.Attributes["title"] = "Connect with other users";
-
 		hypPositions.Attributes["data-toggle"] = "tooltip";
 		hypPositions.Attributes["title"] = "View my volunteer schedule";
 

@@ -42,8 +42,8 @@ public partial class V1_NonProfitAdministration_Participants : BaseWebForm
 
 			ucPostionNavigation.URLFriendlyName = organization.oe.URLFriendlyCampaignName;
 
-			var participants = from t0 in dc.OrganizationEventPositions
-							   join t1 in dc.UserOrganizationEventPositions on t0.OrganizationEventPositionId equals t1.OrganizationEventPositionId
+			var participants = from t0 in dc.OpenPositions
+							   join t1 in dc.ClaimedPositions on t0.OrganizationEventPositionId equals t1.OrganizationEventPositionId
 							   join t2 in dc.Profiles on t1.UserId equals t2.UserId
 							   join t3 in dc.aspnet_Memberships on t2.UserId equals t3.UserId
 							   where t0.OrganizationEventId == new Guid(organizationEventId)
@@ -120,8 +120,8 @@ public partial class V1_NonProfitAdministration_Participants : BaseWebForm
 		//CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 		using (var dc = new CrowdReliefDBDataContext()) // Replace with your actual DataContext
 		{
-			var results = (from ep in dc.UserOrganizationEventPositions
-							join op in dc.OrganizationEventPositions on ep.OrganizationEventPositionId equals op.OrganizationEventPositionId
+			var results = (from ep in dc.ClaimedPositions
+						   join op in dc.OpenPositions on ep.OrganizationEventPositionId equals op.OrganizationEventPositionId
 							join pr in dc.Profiles on ep.UserId equals pr.UserId
 							join am in dc.aspnet_Memberships on pr.UserId equals am.UserId
 							where op.OrganizationEventId == new Guid(organizationEventId)

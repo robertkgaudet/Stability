@@ -21,7 +21,7 @@
 								<div class="row" style="padding:0px 10px;">
 									<div class="col">
 										<div class="m-b-sm m-l-sm pull-right" style="background-color:white; display:inline-block; padding:2px; border:solid 1px #ccc;">
-											<img id="imgLogo" src="/Impactoid/Images/Logos/c28e8fbc-77fa-47f7-8ba2-f225ce4137f3.png" width="60px" />
+											<img id="imgLogo" src="/site/Images/Logos/c28e8fbc-77fa-47f7-8ba2-f225ce4137f3.png" width="60px" />
 										</div>
 									</div>
 									<div class="col">

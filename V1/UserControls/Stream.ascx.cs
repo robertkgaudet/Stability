@@ -141,7 +141,7 @@ public partial class V1_UserControls_Stream : System.Web.UI.UserControl
                     orderby p.CreatedOn descending
                     select new { p.CreatedBy, p.PostId, p.PostTypeId, p.URLImage, p.URLTitle, p.URLDescription, p.SharedURL, p.CreatedOn, p.Message, pr.UserId, fullname = pr.Firstname + " " + pr.Lastname, ReactionTypeId = prec != null ? prec.ReactionTypeId : new Guid() };
 
-        rptPosts.DataSource = posts;
+        rptPosts.DataSource = posts.Distinct();
         rptPosts.DataBind();
     }
 

@@ -30,6 +30,7 @@
 		border-top-right-radius: 0px !important;
 		border-top-left-radius: 0px !important;
 		margin-bottom: 0px !important;
+		background-color:ivory !important;
 	}
 	/* Custom gutter class for rows */
 	.row.no-gutter

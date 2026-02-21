@@ -96,17 +96,57 @@ i{
 			divErrorMessage.hidden = true;
 
 			// Attach click event to all buttons with class 'insert-btn'
-			$('.insert-btn').on('click', function () {
-				// Get the organizationEventPositionId from the button's data-value attribute
-				var organizationEventPositionId = $(this).data('value');
+			//$('.insert-btn').on('click', function () {
+			//	// Get the organizationEventPositionId from the button's data-value attribute
+			//	var organizationEventPositionId = $(this).data('value');
 
-				// Call the AJAX function
-				insertPositionRecord(organizationEventPositionId);
-				$(this).prop('disabled', true);
-				$(this).removeClass('btn-success');
-				$(this).addClass('btn-default');
-				$(this).prop('value', 'Spot Claimed');
-				return false;
+			//	// Call the AJAX function
+			//	insertPositionRecord(organizationEventPositionId);
+			//	$(this).prop('disabled', true);
+			//	$(this).removeClass('btn-success');
+			//	$(this).addClass('btn-default');
+			//	$(this).prop('value', 'Spot Claimed');
+			//	return false;
+			//});
+
+
+			$('.insert-btn').on('click', function (e) {
+				e.preventDefault(); // Prevent the default action
+
+				var $thisButton = $(this); // Store the button reference
+				var organizationEventPositionId = $thisButton.data('value');
+				var organizationEventId = $thisButton.data('organization-event-id'); // Retrieve data-organization-event-id
+
+				// SweetAlert 1.x confirmation
+				swal({
+					title: 'Are you sure?',
+					text: 'Do you want to claim this spot? By claiming this spot, you are committing to an important role that others are counting on. Please ensure you can follow through and show up as scheduled.',
+					type: 'warning',
+					showCancelButton: true,
+					confirmButtonColor: '#3085d6',
+					cancelButtonColor: '#d33',
+					confirmButtonText: 'Yes, claim it!',
+					cancelButtonText: 'No, cancel',
+					closeOnConfirm: false, // Keep dialog open until confirmation action completes
+					closeOnCancel: true
+				}, function (isConfirm) {
+					if (isConfirm) {
+						// Call the AJAX function if confirmed
+						insertPositionRecord(organizationEventPositionId, organizationEventId);
+
+						// Disable the button and update its appearance
+						$thisButton.prop('disabled', true);
+						$thisButton.removeClass('btn-success');
+						$thisButton.addClass('btn-default');
+						$thisButton.prop('value', 'Spot Claimed');
+
+						// Show success message
+						swal('Claimed!', 'The spot has been claimed.', 'success');
+					} else {
+						// Optional: Show cancellation message
+						swal('Cancelled', 'The spot was not claimed.', 'error');
+					}
+				});
 			});
 
 			$('.delete-btn').on('click', function (e) {
@@ -258,11 +298,11 @@ i{
 			});
 		}
 
-		function insertPositionRecord(organizationEventPositionId) {
+		function insertPositionRecord(organizationEventPositionId, organizationEventId) {
 			$.ajax({
 				type: "POST",
 				url: "/V1/Positions.aspx/InsertUserOrganizationEventPosition",
-				data: JSON.stringify({ organizationEventPositionId: organizationEventPositionId, userId: '<%=_userId%>' }),
+				data: JSON.stringify({ organizationEventPositionId: organizationEventPositionId, organizationEventId: organizationEventId, userId: '<%=_userId%>', organizationId: '<%=organizationId%>' }),
 				contentType: "application/json; charset=utf-8",
 				dataType: "json",
 				success: function (response) {
@@ -399,13 +439,3 @@ i{
 
 </script>
 </asp:Content>
-
-<%--<asp:Content ID="Content3" ContentPlaceHolderID="ContentPlaceHolder2" Runat="Server">
-	<div class="text-center" style="margin-bottom:10px;">
-		<asp:HyperLink ID="hypBack" runat="server" text="Back to Deployment"></asp:HyperLink>
-	</div>
-	<br />
-	<div id="divAddHome" class="alert alert-success text-center" style="margin-bottom:10px;">
-		<asp:HyperLink ID="litLink" runat="server"></asp:HyperLink>
-	</div>
-</asp:Content>--%>

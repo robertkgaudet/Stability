@@ -1,9 +1,12 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/V1/MasterPages/Homer.master" AutoEventWireup="true" CodeFile="ActivityDashboard.aspx.cs" Inherits="V1_NonProfit_ActivityDashboard" %>
 <%@ Register Src="~/V1/UserControls/TeamHeader2.ascx" TagPrefix="uc1" TagName="TeamHeader" %>
 <%@ Register Src="~/V1/UserControls/TeamFooter2.ascx" TagPrefix="uc1" TagName="TeamFooter" %>
+<%@ Register Src="~/V1/UserControls/ActivityDashboard.ascx" TagPrefix="uc1" TagName="ActivityDashboard" %>
+<%@ Register Src="~/V1/UserControls/SpinningLogo.ascx" TagPrefix="uc1" TagName="SpinningLogo" %>
 <%@ MasterType VirtualPath="~/V1/MasterPages/Homer.master"%>
 
-<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">	<meta name="viewport" content="width=device-width, initial-scale=1">	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">	<script type="text/javascript">
+<asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="/homer/vendor/fooTable/css/footable.core.min.css" />	<script type="text/javascript">
 
 		$(document).ready(function () {
 			$('.table').footable({
@@ -16,441 +19,107 @@
 		});	
 </script>
 
-
-
-	<style>
-.calendar-container {
-  display: flex;
-  flex-direction: row;
-  align-items: flex-start;
-  width: 100%;
-}
-
-.chart {
-  display: grid;
-  grid-template-rows: repeat(7, 1fr);
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 2px;
-  width: 100%;
-  max-width: 100%;
-}
-
-@media (max-width: 768px) and (pointer: coarse) {
-  .chart {
-    display: grid;
-    grid-template-rows: repeat(7, 1fr);
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);  /* Resize columns to fit */
-    gap: 2px;
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .day {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-  }
-
-  .calendar-container {
-    width: 100%;
-    overflow: hidden;
-  }
-}
-
-
-.day {
-  background-color: #eee;
-  position: relative;
-  aspect-ratio: 1 / 1;
-  cursor: pointer;
-  transition: background 0.2s ease;
-}
-
-.day:hover {
-  background-color: #5E2E91 !important;
-}
-
-.level-1 { background-color: #c6e48b; }
-.level-2 { background-color: #7bc96f; }
-.level-3 { background-color: #239a3b; }
-.level-4 { background-color: #196127; }
-
-.past-day {
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(60, 60, 60, 0.3),
-    rgba(60, 60, 60, 0.3) 2px,
-    transparent 2px,
-    transparent 4px
-  ) !important;
-}
-
-.today {
-  background-color: #fff !important;
-  position: relative;
-}
-
-.today-pinwheel {
-	width: 16px;
-	height: 16px;
-	z-index: 1000;
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	pointer-events: none;
-	animation: spin-reverse 20s linear infinite; /* Slow spin: 12 seconds per rotation */
-}
-
-@keyframes spin-reverse {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(-360deg); }
-}
-
-.availability-count {
-  color: #fff;
-  font-size: 12px;
-  font-weight: bold;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-
-.months {
-  display: flex;
-  gap: 10px;
-  font-size: 12px;
-  margin: 10px 0;
-}
-
-.months span {
-  width: 48px;
-  text-align: center;
-}
-
-.weekdays div {
-  font-size: 10px;
-}
-
-.chart-wrapper-outer {
-  width: 100%;
-}
-
-.chart-labels-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 4px;
-}
-
-.chart-label-start {
-  text-align: left;
-  font-size: 13px;
-  color: #555;
-  margin: 6px 4px;
-}
-
-.chart-label-end {
-  text-align: right;
-  font-size: 13px;
-  color: #555;
-  margin: 6px 4px;
-}
-
-    </style>
-
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 	
 				<uc1:TeamHeader runat="server" ID="ucTeamHeader" />
-					
-				<h2>Daily Situation Reports
-					<br /><small style="font-size:14px;">Choose a cell for the report you want to view.</small>
-				</h2>
-				<div class="chart-wrapper-outer">
-					<div class="block right-align">
-						<div class="chart-labels-row pull-left">
-							<div class="chart-label-start" id="chart-start-date"></div>
-						</div>
-					
-						<button id="load-previous" type="button" class="btn btn-sm btn-secondary pull-right" style="margin-bottom: 10px;">
-						  ⬅️ Prior Year
-						</button>
-						<button id="back-to-current" type="button" class="btn btn-sm btn-secondary pull-right m-r-sm" style="margin-bottom: 10px; display: none;">
-						  🔄 Back
-						</button>
-					</div>
-					<div class="chart" id="activity-chart"></div>
+				<uc1:ActivityDashboard runat="server" ID="ucActivityDashboard" />
 
-					<div class="chart-label-end" id="chart-end-date"></div>
-				</div>
-
-<script type="text/javascript">
-
-	const urlFriendlyName = (() => {
-		const qsValue = new URLSearchParams(window.location.search).get('urlfriendlyName');
-		if (qsValue) return qsValue;
-
-		const pathParts = window.location.pathname.split('/');
-		const teamIndex = pathParts.findIndex(p =>
-			p.toLowerCase() === 'team' || p.toLowerCase() === 'v1' || p.toLowerCase() === 'nonprofit'
-		);
-
-		if (teamIndex !== -1 && pathParts.length > teamIndex + 1) {
-			return pathParts[teamIndex + 1];
-		}
-
-		return 'GroundForceHumanitarianAid'; // fallback default
-	})();
-
-	var availability = <%= AvailabilityByDateJson %>; // JSON from server
-
-	const chart = document.getElementById('activity-chart');
-	const today = new Date();
-	today.setHours(0, 0, 0, 0);
-
-	const urlParams = new URLSearchParams(window.location.search);
-	const startParam = urlParams.get('start');
-
-	let startDate;
-	let totalDays;
-
-	if (window.innerWidth < 768) {
-		if (startParam) {
-			startDate = new Date(startParam);
-		} else {
-			startDate = new Date(today);
-			startDate.setDate(today.getDate() - 7);
-		}
-		totalDays = 161;
-	} else {
-		if (startParam) {
-			startDate = new Date(startParam);
-		} else {
-			startDate = new Date(today);
-			startDate.setMonth(today.getMonth() - 1);
-		}
-		totalDays = 371;
-	}
-
-
-
-	// 🟨 Add this global reference for click handler
-	const initialStartDate = new Date(startDate);
-
-	document.addEventListener("DOMContentLoaded", function () {
-		const backToCurrentBtn = document.getElementById('back-to-current');
-		const loadPrevBtn = document.getElementById('load-previous');
-
-		// Always pull the latest start param here
-		const urlParams = new URLSearchParams(window.location.search);
-		const startParam = urlParams.get('start');
-
-		if (startParam) {
-			backToCurrentBtn.style.display = 'inline-block';
-		}
-
-		loadPrevBtn.addEventListener('click', () => {
-			let baseDate = startParam ? new Date(startParam) : new Date();
-			baseDate.setHours(0, 0, 0, 0);
-
-			if (!startParam) {
-				baseDate.setMonth(baseDate.getMonth() - 1); // fallback if no param
-			}
-
-			baseDate.setDate(baseDate.getDate() - 371);
-			const iso = baseDate.toISOString().split('T')[0];
-
-			const newUrl = `/V1/NonProfit/ActivityDashboard.aspx?urlfriendlyName=${encodeURIComponent(urlFriendlyName)}&start=${iso}`;
-
-			// Force full reload to avoid caching issues on mobile
-			window.location.replace(newUrl);
-		});
-
-		backToCurrentBtn.addEventListener('click', () => {
-			window.location.href = `/V1/NonProfit/ActivityDashboard.aspx?urlfriendlyName=${encodeURIComponent(urlFriendlyName)}`;
-		});
-
-	});
-
-
-
-
-	renderChart();
-
-	// Add start/end labels
-	const formatLabel = date => date.toLocaleDateString(undefined, {
-		month: 'short', day: 'numeric', year: 'numeric'
-	});
-
-	document.getElementById('chart-start-date').textContent = 'From: ' + formatLabel(startDate);
-
-	const endDate = new Date(startDate);
-	endDate.setDate(startDate.getDate() + totalDays - 1);
-	document.getElementById('chart-end-date').textContent = 'To: ' + formatLabel(endDate);
-
-	$(document).ready(() => {
-		
-		$('[data-toggle="tooltip"]').tooltip();
-	});
-
-	function renderChart() {
-		chart.innerHTML = '';
-
-		for (let i = 0; i < totalDays; i++) {
-			const date = new Date(startDate);
-			date.setDate(startDate.getDate() + i);
-
-			const iso = date.toISOString().split('T')[0];
-			const count = availability[iso] || 0;
-
-			const day = document.createElement('div');
-			day.className = 'day';
-			day.setAttribute('data-date', iso);
-
-			if (count > 0) {
-				let levelClass = '';
-				if (count <= 2) levelClass = 'level-1';
-				else if (count <= 7) levelClass = 'level-2';
-				else if (count <= 11) levelClass = 'level-3';
-				else levelClass = 'level-4';
-				day.classList.add(levelClass);
-			}
-
-			const cellDate = new Date(date);
-			cellDate.setHours(0, 0, 0, 0);
-
-			if (cellDate.getTime() === today.getTime()) {
-				day.classList.add('today');
-
-				const img = document.createElement('img');
-				img.src = '/V1/Images/pinwheel.png';
-				img.alt = 'Today';
-				img.className = 'today-pinwheel';
-				day.appendChild(img);
-			} else if (cellDate < today) {
-				day.classList.add('past-day');
-			} else if (count > 0) {
-				const countLabel = document.createElement('span');
-				countLabel.className = 'availability-count';
-				countLabel.textContent = count;
-				day.appendChild(countLabel);
-			}
-
-			const formattedDate = date.toLocaleDateString(undefined, {
-				year: 'numeric', month: 'long', day: 'numeric'
-			});
-
-			const tooltipText = (count > 0)
-				? `${formattedDate} – ${count} team members available`
-				: `${formattedDate} – no availability data`;
-
-			day.setAttribute('title', tooltipText);
-			day.setAttribute('data-toggle', 'tooltip');
-
-			day.addEventListener('click', () => {
-				window.location.href = `/SituationReport/${encodeURIComponent(urlFriendlyName)}/${iso}`;
-			});
-
-			chart.appendChild(day);
-		}
-
-		// Update start/end labels
-		const formatLabel = date => date.toLocaleDateString(undefined, {
-			month: 'short', day: 'numeric', year: 'numeric'
-		});
-
-		document.getElementById('chart-start-date').textContent = 'From: ' + formatLabel(startDate);
-
-		const endDate = new Date(startDate);
-		endDate.setDate(startDate.getDate() + totalDays - 1);
-		document.getElementById('chart-end-date').textContent = 'To: ' + formatLabel(endDate);
-
-		$('[data-toggle="tooltip"]').tooltip(); // reinit tooltips
-	}
-
-</script>
-
-
-
-
-
-
-
-						<div class="m-t-md">
+					<div class="m-t-md">
 						<div class="animate-panel">
 							<div class="row">
-								<div class="col-xs-6 col-md-3">
-									<div class="hpanel">
-										<div class="panel-body">
-											<div class="stats-title pull-left">
-												<h4>Active Deployments</h4>
-											</div>
-											<div class="stats-icon pull-right">
-												<i class="fa fa-street-view fa-4x text-success"></i>
-											</div>
-											<div class="m-t-xl">
-												<h1 class="text-success"><asp:Label id="lblCauseCount" runat="server"></asp:Label></h1>
-												<small>
-													Deployments are the first step to helping your community. <strong>Team members engage</strong> and all activity happen when you are deployed.
-												</small>
+								<div class="col-xs-12 col-sm-6">
+									<div class="panel-header hbuilt" style="background-color:#ededed;">
+										<asp:Image ID="imgCard" runat="server" Width="20" /> <%=_teamName%>
+									</div>
+									<br />
+									<div class="row">
+										<div class="col-xs-6 col-md-6">
+											<div class="hpanel">
+												<div class="panel-body">
+													<div class="stats-title pull-left">
+														<h4>Active Deployments</h4>
+													</div>
+													<div class="stats-icon pull-right">
+														<i class="fa fa-street-view fa-4x text-success"></i>
+													</div>
+													<div class="m-t-xl">
+														<h1 class="text-success"><asp:Label id="lblCauseCount" runat="server"></asp:Label></h1>
+														<small>
+															Deployments are the first step to helping your community. <strong>Team members engage</strong> and all activity happen when you are deployed.
+														</small>
+														<asp:HyperLink ID="hypNewDeployment" CssClass="btn btn-block btn-success m-t-lg btn-sm" Visible="false" runat="server" Text="Add A Deployment"></asp:HyperLink>
+													</div>
+												</div>
 											</div>
 										</div>
-									</div>
-								</div>
-								<div class="col-xs-6 col-sm-3">
-									<div class="hpanel stats">
-										<div class="panel-body h-200">
-											<div class="stats-title pull-left">
-												<h4>Team Members</h4>
-											</div>
-											<div class="stats-icon pull-right">
-												<i class="fa fa-id-badge text-success fa-4x"></i>
-											</div>
-											<div class="clearfix"></div>
-											<div class="flot-chart">
-												<div class="flot-chart-content" id="flot-team-chart"></div>
-											</div>
-											<div class="m-t-xs">
-												<div class="row">
-													<div class="col-xs-12">
-														<small class="stat-label">Team Member Count</small>
-														<h4><asp:Label id="lblTeamCount" runat="server"></asp:Label></h4>
+										<div class="col-xs-6 col-md-6">
+											<div class="hpanel stats">
+												<div class="panel-body h-200">
+													<div class="stats-title pull-left">
+														<h4>Team Members</h4>
+													</div>
+													<div class="stats-icon pull-right">
+														<i class="fa fa-id-badge text-success fa-4x"></i>
+													</div>
+													<div class="clearfix"></div>
+													<div class="flot-chart">
+														<div class="flot-chart-content" id="flot-team-chart"></div>
+													</div>
+													<div class="m-t-xs">
+														<div class="row">
+															<div class="col-xs-12">
+																<small class="stat-label">Team Member Count</small>
+																<h4><asp:Label id="lblTeamCount" runat="server"></asp:Label></h4>
+															</div>
+														</div>
 													</div>
 												</div>
 											</div>
 										</div>
 									</div>
+									<div class="col-xs-12 text-right no-padding">
+										<small class="muted">
+											Impact tracked by Stability.org <uc1:SpinningLogo ID="SpinningLogo4" runat="server" LogoSizeCssClass="logo-30" /><asp:Literal ID="Literal3" runat="server"></asp:Literal>
+										</small>
+									</div>
 								</div>
 								<div class="col-xs-12 col-sm-6">
 									<div class="hpanel stats">
-										<div class="panel-body h-200 list">
-											<div class="stats-title pull-left">
-												<h4>Team Hours and Impact</h4>
-											</div>
-											<div class="stats-icon pull-right">
-												<i class="fa fa-bolt text-success fa-4x"></i>
-											</div>
-											<div class="m-t-xl">
+										<div class="panel-header hbuilt" style="background-color:#ededed;">
+											<asp:Image ID="imgLogo" runat="server" Width="20" /> <%=_teamName%>
+										</div>
+										<div class="panel-body p-sm">
+											<h3 class="m-0">Lifetime Team Impact</h3>
+											<div>
+												<div class="stats-icon pull-right">
+													<i class="fa fa-bolt text-success fa-4x"></i>
+												</div>
 												<span class="font-bold no-margins">
-													Why Track Time?
+													Why Track Time and Impact?
 												</span>
-												<br/>
 												<small>
 													It's important to track every minute of donated time because your time can help your local community to be reimbursed for public projects by FEMA.
 													<b>The more qualified time you donate, the more your community can earn.</b>
 												</small>
 											</div>
 											<div class="row m-t-sm">
-												<div class="col-lg-6">
-													<h3 class="no-margins font-extra-bold text-success"><asp:Label id="lblHours" runat="server"></asp:Label></h3>
+												<div class="col-lg-6 m-b-lg">
+													<h3 class="no-margins font-extra-bold text-success"><asp:Label id="lblContributingMembers" runat="server"></asp:Label> MEMBERS</h3>
+													<div class="font-bold"> <i class="fa fa-level-up text-success"></i> CONTRIBUTED TIME</div>
+												</div>
+												<div class="col-lg-6 m-b-lg">
+													<h3 class="no-margins font-extra-bold text-success m-b-lg"><asp:Label id="lblHours" runat="server"></asp:Label></h3>
 													<div class="font-bold"> <i class="fa fa-level-up text-success"></i> HOURS WORKED</div>
 												</div>
-												<div class="col-lg-6">
-													<h3 class="no-margins font-extra-bold text-success"><asp:Label id="lblOffset" runat="server"></asp:Label></h3>
-													<div class="font-bold">$ POTENTIAL OFFSET <i class="fa fa-level-up text-success"></i></div>
+												<div class="col-lg-6 m-b-lg">
+													<h3 class="no-margins font-extra-bold text-success m-b-lg"><asp:Label id="lblOffset" runat="server"></asp:Label></h3>
+													<div class="font-bold"><i class="fa fa-level-up text-success"></i> POTENTIAL OFFSET</div>
+												</div>
+												 <div class="col-xs-12 text-right no-padding">
+													<small class="muted">
+														Impact tracked by Stability.org <uc1:SpinningLogo ID="SpinningLogo1" runat="server" LogoSizeCssClass="logo-30" /><asp:Literal ID="litNewCount" runat="server"></asp:Literal>
+													</small>
 												</div>
 											</div>
 										</div>
@@ -458,39 +127,7 @@
 								</div>
 							</div>
 							<div class="row">
-								<div class="col-xs-12 col-sm-12 col-md-6">
-									<div class="hpanel">
-										<div class="panel-body">
-											<div class="table-responsive">
-												<table class="table table-striped">
-													<thead>
-														<tr>
-															<th>All Deployments</th>
-															<th data-name="BeginDate">Begin</th>
-															<th data-name="EndDate">End</th>
-															<th>Days</th>
-														</tr>
-													</thead>
-													<tbody>
-														<asp:Repeater ID="rptActiveCampaigns" runat="server" OnItemDataBound="rptActiveCampaigns_ItemDataBound">
-															<ItemTemplate>
-																<tr>
-																	<td>
-																		<span class="text-success"><asp:HyperLink CssClass="text-muted" ID="hypCauseName" runat="server"></asp:HyperLink></span>
-																	</td>
-																	<td runat="server" id="tdBeginDate"><asp:label CssClass="text-muted" ID="lblBeginDate" runat="server"></asp:label></td>
-																	<td runat="server" id="tdEndDate"><asp:label CssClass="text-muted" ID="lblEndDate" runat="server"></asp:label></td>
-																	<td><asp:label CssClass="text-muted" ID="lblDeploymentLength" runat="server"></asp:label></td>
-																</tr>
-															</ItemTemplate>
-														</asp:Repeater>
-													</tbody>
-												</table>
-											</div>
-										</div>
-									</div>
-								</div>
-								<div class="col-xs-12 col-sm-12 col-md-6">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
 									<div class="hpanel stats">
 										<div class="panel-body h-200 list">
 											<div class="stats-title pull-left">
@@ -515,7 +152,12 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-xs-12 col-sm-12 col-md-6">
+							</div>
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+									<div class="panel-header hbuilt" style="background-color:#ededed;">
+										<asp:Image ID="imgDeployedCommunities" runat="server" Width="20" /> <%=_teamName%>
+									</div>
 									<div class="hpanel stats">
 										<div class="panel-body h-200 list">
 											<div class="stats-title pull-left">
@@ -531,6 +173,60 @@
 												<br/>
 												<small>
 													<asp:Literal ID="litStatesCounties" runat="server"></asp:Literal>
+												</small>
+											</div>
+											<div class="col-xs-12 text-right no-padding">
+												<small class="muted">
+													Impact tracked by Stability.org <uc1:SpinningLogo ID="SpinningLogo2" runat="server" LogoSizeCssClass="logo-30" /><asp:Literal ID="Literal1" runat="server"></asp:Literal>
+												</small>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-12">
+									<div class="panel-header hbuilt" style="background-color:#ededed;">
+										<asp:Image ID="imgDeploymentsLogo" runat="server" Width="20" /> <%=_teamName%>
+									</div>
+									<div class="hpanel">
+										<div class="panel-body no-padding">
+											<div class="table-responsive">
+												<input type="text" class="form-control input-sm m-b-md" id="filter" placeholder="Search in table">
+												<table class="footable table table-striped toggle-arrow-tiny" data-filter=#filter>
+													<thead>
+														<tr>
+															<th data-toggle="true">Hours</th>
+															<th>$ Offset</th>
+															<th>Deployment</th>
+															<th data-hide="phone,tablet">Team Members With Recorded Time</th>
+															<th data-hide="phone,tablet">Days With Recorded Time</th>
+															<th data-hide="phone,tablet">Days Deployed</th>
+															<th data-hide="phone,tablet" data-name="BeginDate">Begin</th>
+															<th data-hide="phone,tablet" data-name="EndDate">End</th>
+														</tr>
+													</thead>
+													<tbody>
+														<asp:Repeater ID="rptActiveCampaigns" runat="server" OnItemDataBound="rptActiveCampaigns_ItemDataBound">
+															<ItemTemplate>
+																<tr>
+																	<td runat="server" id="td1"><asp:label CssClass="text-muted" ID="lblHours" runat="server"></asp:label></td>
+																	<td runat="server" id="td3"><asp:label CssClass="text-muted" ID="lblOffset" runat="server"></asp:label></td>
+																	<td><span class="text-success"><asp:HyperLink CssClass="text-muted" ID="hypCauseName" runat="server"></asp:HyperLink></span></td>
+																	<td runat="server" id="td2"><asp:label CssClass="text-muted" ID="lblNumbers" runat="server"></asp:label></td>
+																	<td runat="server" id="td4"><asp:label CssClass="text-muted" ID="lblDays" runat="server"></asp:label></td>
+																	<td><asp:label CssClass="text-muted" ID="lblDeploymentLength" runat="server"></asp:label></td>
+																	<td runat="server" id="tdBeginDate"><asp:label CssClass="text-muted" ID="lblBeginDate" runat="server"></asp:label></td>
+																	<td runat="server" id="tdEndDate"><asp:label CssClass="text-muted" ID="lblEndDate" runat="server"></asp:label></td>
+																</tr>
+															</ItemTemplate>
+														</asp:Repeater>
+													</tbody>
+												</table>
+											</div>
+											<div class="col-xs-12 text-right no-padding">
+												<small class="muted">
+													Impact tracked by Stability.org <uc1:SpinningLogo ID="SpinningLogo3" runat="server" LogoSizeCssClass="logo-30" /><asp:Literal ID="Literal2" runat="server"></asp:Literal>
 												</small>
 											</div>
 										</div>
@@ -549,6 +245,7 @@
 	<script src="/Homer/scripts/charts.js"></script>
 	<script src="/Homer/vendor/chartjs/Chart.min.js"></script>
 	<script src="/Homer/vendor/sparkline/index.js"></script>
+	<script src="/Homer/vendor/fooTable/dist/footable.all.min.js"></script>
 
 	<script>
 		$(document).ready(function () {

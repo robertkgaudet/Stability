@@ -200,19 +200,19 @@
                     var locationTypeDdl = '';
                     var locationTypeIds = [];                    
                     var statusDdl = '';
-                    var statusIds = [];
+					var statusIds = [];
                     //Create the list 
                     // Iterate through each feature in the GeoJSON data
-                    features.forEach(function (feature) {
+					features.forEach(function (feature) {
+
                         // Get properties with fallbacks
-                        const address = feature.getProperty('Address') || 'Address not available';
-                        const icon = feature.getProperty('icon')
-                            ? '<img src="' + feature.getProperty('icon') + '" class="pull-left" style="width:35px; margin-right:10px;">'
-                            : '';
+						const address = feature.getProperty('Address') || 'Address not available';
+                        const icon = feature.getProperty('icon') ? '<img src="' + feature.getProperty('icon') + '" class="pull-left" style="width:35px; margin-right:10px;">' : '';
 
                         // FIXED: Always use LocationName/LocationType (your data structure)
-                        const campaignName = feature.getProperty('LocationName') || 'Location name not available';
-                        const organizationName = feature.getProperty('LocationType') || 'Type not specified';
+						const campaignName = feature.getProperty('CampaignName') || 'Campaign Unknown';
+						const organizationName = feature.getProperty('OrganizationName') || 'Organization Unknown';
+                        const locationType = feature.getProperty('LocationType') || 'Type not specified';
                         const label1 = "Location Type";
 
                         // FIXED: Only show contact if data exists
@@ -235,7 +235,6 @@
                                 locationTypeIds.push(ltId);
                                 locationTypeDdl += "<li id='" + ltId + "'><a href='#'>" + ltName + "</a></li>";
                             }
-
                         }
                         if (lsId != '' && lsName != '') {
                             if (!statusIds.includes(lsId)) {
@@ -243,7 +242,8 @@
                                 statusDdl += "<li id='" + lsId + "'><a href='#'>" + lsName + "</a></li>";
                             }
 
-                        }
+						}
+
                         const coordinates = feature.getGeometry().get();  // Get coordinates (Google Maps LatLng object)
 
                         // Create a list item for each feature
@@ -251,7 +251,7 @@
                         listItem.className = 'list-item';
                         listItem.innerHTML = ` ${icon}
                         <h4>${campaignName}</h4>
-                        <p><strong>${label1}</strong> ${organizationName}</p>
+                        <p><strong>${label1}</strong> ${locationType}</p>
                         <p><strong>Address:</strong> ${address}</p>
                         ${contact}
                     `;
@@ -262,7 +262,8 @@
                             map.setCenter(coordinates);
                             map.setZoom(15);
                         });
-                    });
+					});
+
                     if (ddlChange) {                       
 
                         $('#ddlLocationType').empty();
@@ -397,7 +398,7 @@
                 }
             });           
         });
-    </script>
+	</script>
     <script src="https://maps.googleapis.com/maps/api/js?key=<%=mapApiKey%>"></script>
     <style>
         /* Set the size of the div element that contains the map */

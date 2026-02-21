@@ -54,7 +54,7 @@ public partial class V1_NonProfit_Program : BaseWebForm
 
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -130,7 +130,7 @@ public partial class V1_NonProfit_Program : BaseWebForm
 		litRemoteWork.Text = program.IsRemoteOnly ? "Remote work requred." : "No remote work.";
 		litRequiresDeployment.Text = program.IsDeploymentRequired ? "Requires deployment." : "Deployment not required.";
 		litRequiresTraining.Text = program.IsTrainingRequired ? "Specialized training is required." : "Training not required.";
-		imgLogo.ImageUrl = "/Impactoid/Images/Logos/" + program.Logo;
+		imgLogo.ImageUrl = "/site/Images/Logos/" + program.Logo;
 
 		if (User.IsInRole("Administrator") || isOwner)
 		{
@@ -196,7 +196,7 @@ public partial class V1_NonProfit_Program : BaseWebForm
 			litRemoteWork.Text = isRemoteOnly ? "Remote work requred." : "No remote work.";
 			litRequiresDeployment.Text = isDeploymentRequired ? "Requires deployment." : "Deployment not required.";
 			litRequiresTraining.Text = isTrainingRequired ? "Specialized training is required." : "Training not required.";
-			imgLogo.ImageUrl = "/Impactoid/Images/Logos/" + logo;
+			imgLogo.ImageUrl = "/site/Images/Logos/" + logo;
 
 			if (User.IsInRole("Administrator"))
 			{

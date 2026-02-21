@@ -66,10 +66,6 @@
       <Association Name="aspnet_User_EventPost" Member="EventPosts" ThisKey="UserId" OtherKey="UserId" Type="EventPost" />
       <Association Name="aspnet_User_ArticleComment" Member="ArticleComments" ThisKey="UserId" OtherKey="UserId" Type="ArticleComment" />
       <Association Name="aspnet_User_ArticlePhoto" Member="ArticlePhotos" ThisKey="UserId" OtherKey="CreatedBy" Type="ArticlePhoto" />
-      <Association Name="aspnet_User_UserHousing" Member="UserHousings" ThisKey="UserId" OtherKey="UserId" Type="UserHousing" />
-      <Association Name="aspnet_User_UserHousing1" Member="UserHousings1" ThisKey="UserId" OtherKey="CreatedBy" Type="UserHousing" />
-      <Association Name="aspnet_User_UserQualifier" Member="UserQualifiers" ThisKey="UserId" OtherKey="UserId" Type="UserQualifier" />
-      <Association Name="aspnet_User_UserSliderTick" Member="UserSliderTicks" ThisKey="UserId" OtherKey="UserId" Type="UserSliderTick" />
       <Association Name="aspnet_User_BasicNeedsCaseNote" Member="BasicNeedsCaseNotes" ThisKey="UserId" OtherKey="UserId" Type="BasicNeedsCaseNote" />
       <Association Name="aspnet_User_BusinessUser" Member="BusinessUsers" ThisKey="UserId" OtherKey="UserId" Type="BusinessUser" />
       <Association Name="aspnet_User_BusinessPhoto" Member="BusinessPhotos" ThisKey="UserId" OtherKey="UserId" Type="BusinessPhoto" />
@@ -85,20 +81,13 @@
       <Association Name="aspnet_User_ItemSubTypePerson1" Member="ItemSubTypePersons1" ThisKey="UserId" OtherKey="UserId" Type="ItemSubTypePerson" />
       <Association Name="aspnet_User_ItemSubTypePersonSurvey" Member="ItemSubTypePersonSurveys" ThisKey="UserId" OtherKey="UserId" Type="ItemSubTypePersonSurvey" />
       <Association Name="aspnet_User_ItemSubTypePersonSurvey1" Member="ItemSubTypePersonSurveys1" ThisKey="UserId" OtherKey="CreatedBy" Type="ItemSubTypePersonSurvey" />
-      <Association Name="aspnet_User_UserBasicNeed" Member="UserBasicNeeds" ThisKey="UserId" OtherKey="UserId" Type="UserBasicNeed" />
       <Association Name="aspnet_User_UserOrganizationProgram" Member="UserOrganizationPrograms" ThisKey="UserId" OtherKey="UserId" Type="UserOrganizationProgram" />
-      <Association Name="aspnet_User_Timesheet" Member="Timesheets" ThisKey="UserId" OtherKey="UserId" Type="Timesheet" />
       <Association Name="aspnet_User_UserOrganizationEvent" Member="UserOrganizationEvents" ThisKey="UserId" OtherKey="UserId" Type="UserOrganizationEvent" />
       <Association Name="aspnet_User_FEMAAssistanceGrant" Member="FEMAAssistanceGrants" ThisKey="UserId" OtherKey="CreatedBy" Type="FEMAAssistanceGrant" />
-      <Association Name="aspnet_User_UserEvent" Member="UserEvents" ThisKey="UserId" OtherKey="UserId" Type="UserEvent" />
       <Association Name="aspnet_User_UserResource" Member="UserResources" ThisKey="UserId" OtherKey="UserId" Type="UserResource" />
       <Association Name="aspnet_User_UserAvailableDate" Member="UserAvailableDates" ThisKey="UserId" OtherKey="UserId" Type="UserAvailableDate" />
       <Association Name="aspnet_User_PostImage" Member="PostImages" ThisKey="UserId" OtherKey="CreatedBy" Type="PostImage" />
-      <Association Name="aspnet_User_UserUser" Member="UserUsers" ThisKey="UserId" OtherKey="AcceptingUserId" Type="UserUser" />
-      <Association Name="aspnet_User_UserOrganizationEventPosition" Member="UserOrganizationEventPositions" ThisKey="UserId" OtherKey="UserId" Type="UserOrganizationEventPosition" />
       <Association Name="aspnet_User_OrganizationEventPositionDate" Member="OrganizationEventPositionDates" ThisKey="UserId" OtherKey="CreatedBy" Type="OrganizationEventPositionDate" />
-      <Association Name="aspnet_User_OrganizationEventPosition" Member="OrganizationEventPositions" ThisKey="UserId" OtherKey="CreatedBy" Type="OrganizationEventPosition" />
-      <Association Name="aspnet_User_OrganizationEventPosition1" Member="OrganizationEventPositions1" ThisKey="UserId" OtherKey="UpdatedBy" Type="OrganizationEventPosition" />
       <Association Name="aspnet_User_Event" Member="Events" ThisKey="UserId" OtherKey="CreatedBy" Type="Event" />
       <Association Name="aspnet_User_TicketProperty" Member="TicketProperties" ThisKey="UserId" OtherKey="UserId" Type="TicketProperty" />
       <Association Name="aspnet_User_TicketProperty1" Member="TicketProperties1" ThisKey="UserId" OtherKey="CreatedBy" Type="TicketProperty" />
@@ -110,14 +99,28 @@
       <Association Name="aspnet_User_PostTaggedUser1" Member="PostTaggedUsers1" ThisKey="UserId" OtherKey="CreatedBy" Type="PostTaggedUser" />
       <Association Name="aspnet_User_ProfilePhoto" Member="ProfilePhotos" ThisKey="UserId" OtherKey="UserId" Type="ProfilePhoto" />
       <Association Name="aspnet_User_Post" Member="Posts" ThisKey="UserId" OtherKey="CreatedBy" Type="Post" />
-      <Association Name="aspnet_User_Organization" Member="Organizations" ThisKey="UserId" OtherKey="CreatedBy" Type="Organization" />
-      <Association Name="aspnet_User_Organization1" Member="Organizations1" ThisKey="UserId" OtherKey="OwnerId" Type="Organization" />
       <Association Name="aspnet_User_Profile" Member="Profiles" ThisKey="UserId" OtherKey="UserId" Type="Profile" />
       <Association Name="aspnet_User_UserOrganizationInvite" Member="UserOrganizationInvites" ThisKey="UserId" OtherKey="CreatedBy" Type="UserOrganizationInvite" />
       <Association Name="aspnet_User_UserOrganizationInvite1" Member="UserOrganizationInvites1" ThisKey="UserId" OtherKey="UserId" Type="UserOrganizationInvite" />
       <Association Name="aspnet_User_UserOrganizationHistory" Member="UserOrganizationHistories" ThisKey="UserId" OtherKey="UserId" Type="UserOrganizationHistory" />
-      <Association Name="aspnet_User_UserOrganization" Member="UserOrganizations" ThisKey="UserId" OtherKey="UserId" Type="UserOrganization" />
       <Association Name="aspnet_User_OrganizationUserRanking" Member="OrganizationUserRankings" ThisKey="UserId" OtherKey="UserId" Type="OrganizationUserRanking" />
+      <Association Name="aspnet_User_HelpHelpStatus" Member="HelpHelpStatus" ThisKey="UserId" OtherKey="CreatedBy" Type="HelpHelpStatus" />
+      <Association Name="aspnet_User_UserHousing" Member="UserHousings" ThisKey="UserId" OtherKey="UserId" Type="UserHousing" />
+      <Association Name="aspnet_User_UserHousing1" Member="UserHousings1" ThisKey="UserId" OtherKey="CreatedBy" Type="UserHousing" />
+      <Association Name="aspnet_User_UserQualifier" Member="UserQualifiers" ThisKey="UserId" OtherKey="UserId" Type="UserQualifier" />
+      <Association Name="aspnet_User_UserUser" Member="UserUsers" ThisKey="UserId" OtherKey="AcceptingUserId" Type="UserUser" />
+      <Association Name="aspnet_User_UserEvent" Member="UserEvents" ThisKey="UserId" OtherKey="UserId" Type="UserEvent" />
+      <Association Name="aspnet_User_UserSliderTick" Member="UserSliderTicks" ThisKey="UserId" OtherKey="UserId" Type="UserSliderTick" />
+      <Association Name="aspnet_User_UserBasicNeed" Member="UserBasicNeeds" ThisKey="UserId" OtherKey="UserId" Type="UserBasicNeed" />
+      <Association Name="aspnet_User_WaiverUser" Member="WaiverUsers" ThisKey="UserId" OtherKey="UserId" Type="WaiverUser" />
+      <Association Name="aspnet_User_Help" Member="Helps" ThisKey="UserId" OtherKey="UserId" Type="Help" />
+      <Association Name="aspnet_User_UserOrganization" Member="UserOrganizations" ThisKey="UserId" OtherKey="UserId" Type="UserOrganization" />
+      <Association Name="aspnet_User_ClaimedPosition" Member="ClaimedPositions" ThisKey="UserId" OtherKey="UserId" Type="ClaimedPosition" />
+      <Association Name="aspnet_User_Organization" Member="Organizations" ThisKey="UserId" OtherKey="CreatedBy" Type="Organization" />
+      <Association Name="aspnet_User_Organization1" Member="Organizations1" ThisKey="UserId" OtherKey="OwnerId" Type="Organization" />
+      <Association Name="aspnet_User_Timesheet" Member="Timesheets" ThisKey="UserId" OtherKey="UserId" Type="Timesheet" />
+      <Association Name="aspnet_User_OrganizationEventPosition" Member="OrganizationEventPositions" ThisKey="UserId" OtherKey="CreatedBy" Type="OpenPosition" />
+      <Association Name="aspnet_User_OrganizationEventPosition1" Member="OpenPositions" ThisKey="UserId" OtherKey="UpdatedBy" Type="OpenPosition" />
       <Association Name="StreamDonation_aspnet_User" Member="StreamDonation" Storage="_Donation" ThisKey="UserId" OtherKey="UserId" Type="StreamDonation" IsForeignKey="true" />
       <Association Name="UserDonation_aspnet_User" Member="UserDonation" ThisKey="UserId" OtherKey="DonorId" Type="UserDonation" IsForeignKey="true" />
       <Association Name="UserDonation_aspnet_User1" Member="UserDonation1" ThisKey="UserId" OtherKey="RecipientId" Type="UserDonation" IsForeignKey="true" />
@@ -131,11 +134,11 @@
       <Column Name="StatusType" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="RebuildStatus_RebuildRebuildStatus" Member="RebuildRebuildStatus" ThisKey="RebuildStatusId" OtherKey="RebuildStatusId" Type="RebuildRebuildStatus" />
       <Association Name="RebuildStatus_RebuildQualifier" Member="RebuildQualifiers" ThisKey="RebuildStatusId" OtherKey="QualifierId" Type="RebuildQualifier" />
-      <Association Name="RebuildStatus_UserQualifier" Member="UserQualifiers" ThisKey="RebuildStatusId" OtherKey="QualifierId" Type="UserQualifier" />
-      <Association Name="RebuildStatus_UserBasicNeed" Member="UserBasicNeeds" ThisKey="RebuildStatusId" OtherKey="RebuildStatusId" Type="UserBasicNeed" />
       <Association Name="RebuildStatus_ProfileAddress" Member="ProfileAddresses" ThisKey="RebuildStatusId" OtherKey="HomeTypeId" Type="ProfileAddress" />
       <Association Name="RebuildStatus_TicketProperty" Member="TicketProperties" ThisKey="RebuildStatusId" OtherKey="ResidenceTypeId" Type="TicketProperty" />
       <Association Name="RebuildStatus_TicketProperty1" Member="TicketProperties1" ThisKey="RebuildStatusId" OtherKey="LanguageId" Type="TicketProperty" />
+      <Association Name="RebuildStatus_UserQualifier" Member="UserQualifiers" ThisKey="RebuildStatusId" OtherKey="QualifierId" Type="UserQualifier" />
+      <Association Name="RebuildStatus_UserBasicNeed" Member="UserBasicNeeds" ThisKey="RebuildStatusId" OtherKey="RebuildStatusId" Type="UserBasicNeed" />
     </Type>
   </Table>
   <Table Name="dbo.RebuildSurvey" Member="RebuildSurveys">
@@ -304,9 +307,9 @@
       <Column Name="Lable" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
       <Column Name="Description" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
-      <Association Name="SliderTick_UserSliderTick" Member="UserSliderTicks" ThisKey="SliderTickId" OtherKey="SliderTickId" Type="UserSliderTick" />
       <Association Name="SliderTick_Product" Member="Products" ThisKey="SliderTickId" OtherKey="RebuildStageId" Type="Product" />
       <Association Name="SliderTick_ItemRecoveryStage" Member="ItemRecoveryStages" ThisKey="SliderTickId" OtherKey="RecoveryStageId" Type="ItemRecoveryStage" />
+      <Association Name="SliderTick_UserSliderTick" Member="UserSliderTicks" ThisKey="SliderTickId" OtherKey="SliderTickId" Type="UserSliderTick" />
       <Association Name="Slider_SliderTick" Member="Slider" ThisKey="SliderId" OtherKey="SliderId" Type="Slider" IsForeignKey="true" />
     </Type>
   </Table>
@@ -413,42 +416,6 @@
       <Column Name="UserUserRelationshipId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
       <Column Name="RelationshipType" Type="System.String" DbType="NChar(10) NOT NULL" CanBeNull="false" />
       <Association Name="UserUserRelationship_UserUser" Member="UserUsers" ThisKey="UserUserRelationshipId" OtherKey="UserUserRelationshipId" Type="UserUser" />
-    </Type>
-  </Table>
-  <Table Name="dbo.UserHousing" Member="UserHousings">
-    <Type Name="UserHousing">
-      <Column Name="UserHousingId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="HousingId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Association Name="aspnet_User_UserHousing" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="aspnet_User_UserHousing1" Member="aspnet_User1" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="Housing_UserHousing" Member="Housing" ThisKey="HousingId" OtherKey="HousingId" Type="Housing" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.UserQualifier" Member="UserQualifiers">
-    <Type Name="UserQualifier">
-      <Column Name="UserQualifierId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="QualifierId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Association Name="aspnet_User_UserQualifier" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="RebuildStatus_UserQualifier" Member="RebuildStatus" ThisKey="QualifierId" OtherKey="RebuildStatusId" Type="RebuildStatus" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.UserSliderTick" Member="UserSliderTicks">
-    <Type Name="UserSliderTick">
-      <Column Name="UserSliderTickId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="SliderId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="SurvivorId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="RebuildId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="SliderTickId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Association Name="UserSliderTick_UserSliderTick" Member="UserSliderTick2" ThisKey="UserSliderTickId" OtherKey="UserSliderTickId" Type="UserSliderTick" Cardinality="One" />
-      <Association Name="aspnet_User_UserSliderTick" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="SliderTick_UserSliderTick" Member="SliderTick" ThisKey="SliderTickId" OtherKey="SliderTickId" Type="SliderTick" IsForeignKey="true" />
-      <Association Name="UserSliderTick_UserSliderTick" Member="UserSliderTick1" ThisKey="UserSliderTickId" OtherKey="UserSliderTickId" Type="UserSliderTick" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.Article" Member="Articles">
@@ -1117,15 +1084,6 @@
       <Association Name="UserDonation_aspnet_User1" Member="aspnet_Users1" ThisKey="RecipientId" OtherKey="UserId" Type="aspnet_User" Cardinality="One" />
     </Type>
   </Table>
-  <Table Name="dbo.UserBasicNeed" Member="UserBasicNeeds">
-    <Type Name="UserBasicNeed">
-      <Column Name="UserBasicNeedId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="RebuildStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Association Name="aspnet_User_UserBasicNeed" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="RebuildStatus_UserBasicNeed" Member="RebuildStatus" ThisKey="RebuildStatusId" OtherKey="RebuildStatusId" Type="RebuildStatus" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.ProfileAddress" Member="ProfileAddresses">
     <Type Name="ProfileAddress">
       <Column Name="ProfileAddressId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -1198,6 +1156,7 @@
       <Association Name="County_EmergencyManagment" Member="EmergencyManagments" ThisKey="CountyId" OtherKey="CountyId" Type="EmergencyManagment" />
       <Association Name="County_EventCounty" Member="EventCounties" ThisKey="CountyId" OtherKey="CountyId" Type="EventCounty" />
       <Association Name="County_FEMAAssistanceGrant" Member="FEMAAssistanceGrants" ThisKey="CountyId" OtherKey="CountyId" Type="FEMAAssistanceGrant" />
+      <Association Name="County_OrganizationLocation" Member="OrganizationLocations" ThisKey="CountyId" OtherKey="CountyId" Type="OrganizationLocation" />
       <Association Name="County_OrganizationEvent" Member="OrganizationEvents" ThisKey="CountyId" OtherKey="StagingCountyId" Type="OrganizationEvent" />
     </Type>
   </Table>
@@ -1234,27 +1193,6 @@
       <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
       <Association Name="USState_EventState" Member="USState" ThisKey="StatesId" OtherKey="StatesId" Type="USState" IsForeignKey="true" />
       <Association Name="Event_EventState" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Timesheet" Member="Timesheets">
-    <Type Name="Timesheet">
-      <Column Name="TimesheetId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="UserOrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="TaskTypeId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="WorkCompleted" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="TimeIn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="TimeOut" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="Error" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="EditedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="EditedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Association Name="Timesheet_SurveyTimesheet" Member="SurveyTimesheets" ThisKey="TimesheetId" OtherKey="TimesheetId" Type="SurveyTimesheet" />
-      <Association Name="aspnet_User_Timesheet" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="TaskType_Timesheet" Member="TaskType" ThisKey="TaskTypeId" OtherKey="TaskTypeId" Type="TaskType" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.UserOrganizationEvent" Member="UserOrganizationEvents">
@@ -1305,18 +1243,6 @@
       <Association Name="OrganizationEvent_OrganizationEventPhoto" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.UserEvent" Member="UserEvents">
-    <Type Name="UserEvent">
-      <Column Name="UserEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="IsVictim" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Association Name="aspnet_User_UserEvent" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="Event_UserEvent" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.Resource" Member="Resources">
     <Type Name="Resource">
       <Column Name="ResourceId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -1347,9 +1273,9 @@
       <Column Name="[Order]" Member="Order" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="Program_OrganizationProgram" Member="OrganizationPrograms" ThisKey="ProgramId" OtherKey="ProgramId" Type="OrganizationProgram" />
       <Association Name="Program_OrganizationEventProgram" Member="OrganizationEventPrograms" ThisKey="ProgramId" OtherKey="ProgramId" Type="OrganizationEventProgram" />
-      <Association Name="Program_OrganizationEventPosition" Member="OrganizationEventPositions" ThisKey="ProgramId" OtherKey="ProgramId" Type="OrganizationEventPosition" />
       <Association Name="Program_ProgramPosition" Member="ProgramPositions" ThisKey="ProgramId" OtherKey="ProgramId" Type="ProgramPosition" />
       <Association Name="Program_ProgramVideoLink" Member="ProgramVideoLinks" ThisKey="ProgramId" OtherKey="ProgramId" Type="ProgramVideoLink" />
+      <Association Name="Program_OrganizationEventPosition" Member="OpenPositions" ThisKey="ProgramId" OtherKey="ProgramId" Type="OpenPosition" />
     </Type>
   </Table>
   <Table Name="dbo.OrganizationEventProgram" Member="OrganizationEventPrograms">
@@ -1397,22 +1323,6 @@
       <Association Name="Post_PostImage" Member="Post" ThisKey="PostId" OtherKey="PostId" Type="Post" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.UserUser" Member="UserUsers">
-    <Type Name="UserUser">
-      <Column Name="UserUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserUserRelationshipId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="UserUserStatusId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="RequestingUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="AcceptingUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="RequestedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="AcceptedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="RemovedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Association Name="aspnet_User_UserUser" Member="aspnet_User" ThisKey="AcceptingUserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="UserUserRelationship_UserUser" Member="UserUserRelationship" ThisKey="UserUserRelationshipId" OtherKey="UserUserRelationshipId" Type="UserUserRelationship" IsForeignKey="true" />
-      <Association Name="UserUserStatus_UserUser" Member="UserUserStatus" ThisKey="UserUserStatusId" OtherKey="UserUserStatusId" Type="UserUserStatus" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.UserUserStatus" Member="UserUserStatus">
     <Type Name="UserUserStatus">
       <Column Name="UserUserStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -1428,20 +1338,6 @@
       <Column Name="IsDisaster" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
     </Type>
   </Table>
-  <Table Name="dbo.UserOrganizationEventPosition" Member="UserOrganizationEventPositions">
-    <Type Name="UserOrganizationEventPosition">
-      <Column Name="UserOrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="OrganizationEventPositionDateId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="OrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Association Name="aspnet_User_UserOrganizationEventPosition" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="OrganizationEventPositionDate_UserOrganizationEventPosition" Member="OrganizationEventPositionDate" ThisKey="OrganizationEventPositionDateId" OtherKey="OrganizationEventPositionDateId" Type="OrganizationEventPositionDate" IsForeignKey="true" />
-      <Association Name="OrganizationEventPosition_UserOrganizationEventPosition" Member="OrganizationEventPosition" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="OrganizationEventPosition" IsForeignKey="true" />
-      <Association Name="OrganizationEventPosition_UserOrganizationEventPosition1" Member="OrganizationEventPosition1" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="OrganizationEventPosition" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.OrganizationEventPositionDate" Member="OrganizationEventPositionDates">
     <Type Name="OrganizationEventPositionDate">
       <Column Name="OrganizationEventPositionDateId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -1450,83 +1346,9 @@
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Association Name="OrganizationEventPositionDate_UserOrganizationEventPosition" Member="UserOrganizationEventPositions" ThisKey="OrganizationEventPositionDateId" OtherKey="OrganizationEventPositionDateId" Type="UserOrganizationEventPosition" />
+      <Association Name="OrganizationEventPositionDate_ClaimedPosition" Member="ClaimedPositions" ThisKey="OrganizationEventPositionDateId" OtherKey="OrganizationEventPositionDateId" Type="ClaimedPosition" />
       <Association Name="aspnet_User_OrganizationEventPositionDate" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
       <Association Name="OrganizationEvent_OrganizationEventPositionDate" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.OrganizationEventPosition" Member="OrganizationEventPositions">
-    <Type Name="OrganizationEventPosition">
-      <Column Name="OrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="DeploymentDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="ProgramId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="PositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="NumberNeeded" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="ArrivalTime" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
-      <Column Name="DepartureTime" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
-      <Column Name="HasDate" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="IsRemote" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="UpdatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="UpdatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Association Name="OrganizationEventPosition_UserOrganizationEventPosition" Member="UserOrganizationEventPositions" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="UserOrganizationEventPosition" />
-      <Association Name="OrganizationEventPosition_UserOrganizationEventPosition1" Member="UserOrganizationEventPositions1" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="UserOrganizationEventPosition" />
-      <Association Name="aspnet_User_OrganizationEventPosition" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="aspnet_User_OrganizationEventPosition1" Member="aspnet_User1" ThisKey="UpdatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="Program_OrganizationEventPosition" Member="Program" ThisKey="ProgramId" OtherKey="ProgramId" Type="Program" IsForeignKey="true" />
-      <Association Name="OrganizationEvent_OrganizationEventPosition" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
-      <Association Name="Position_OrganizationEventPosition" Member="Position" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.OrganizationEvent" Member="OrganizationEvents">
-    <Type Name="OrganizationEvent">
-      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="ProgramId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="AddressId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="Email" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="Website" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="BeginDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="EndDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="PointOfContactName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="PointOfContactUserId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="VolunteerHourlyRate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
-      <Column Name="StagingAddress" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="StagingCity" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="StagingCountyId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="StagingStateId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="StagingZipCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="StagingCountry" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="ZelloChannel" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="Createdby" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="IsVoadMember" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="MissionPurpose" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="FacebookGroup" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="FacebookPage" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="DonationURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="VolunteerURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="HelpURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="AcceptsVolunteers" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="VolunteerInstructions" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="LogoFileName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="URLFriendlyCampaignName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
-      <Column Name="CampaignName" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="BlogURL" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
-      <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Association Name="OrganizationEvent_UserOrganizationEvent" Member="UserOrganizationEvents" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="UserOrganizationEvent" />
-      <Association Name="OrganizationEvent_OrganizationEventPhoto" Member="OrganizationEventPhotos" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventPhoto" />
-      <Association Name="OrganizationEvent_OrganizationEventProgram" Member="OrganizationEventPrograms" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventProgram" />
-      <Association Name="OrganizationEvent_OrganizationEventPositionDate" Member="OrganizationEventPositionDates" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventPositionDate" />
-      <Association Name="OrganizationEvent_OrganizationEventPosition" Member="OrganizationEventPositions" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventPosition" />
-      <Association Name="County_OrganizationEvent" Member="County" ThisKey="StagingCountyId" OtherKey="CountyId" Type="County" IsForeignKey="true" />
-      <Association Name="Event_OrganizationEvent" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
-      <Association Name="Organization_OrganizationEvent" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.LocationProfile" Member="LocationProfiles">
@@ -1628,10 +1450,11 @@
       <Association Name="Event_LocationProfileEvent" Member="LocationProfileEvents" ThisKey="EventId" OtherKey="EventId" Type="LocationProfileEvent" />
       <Association Name="Event_EventCounty" Member="EventCounties" ThisKey="EventId" OtherKey="EventId" Type="EventCounty" />
       <Association Name="Event_EventState" Member="EventStates" ThisKey="EventId" OtherKey="EventId" Type="EventState" />
-      <Association Name="Event_UserEvent" Member="UserEvents" ThisKey="EventId" OtherKey="EventId" Type="UserEvent" />
-      <Association Name="Event_OrganizationEvent" Member="OrganizationEvents" ThisKey="EventId" OtherKey="EventId" Type="OrganizationEvent" />
       <Association Name="Event_TicketProperty" Member="TicketProperties" ThisKey="EventId" OtherKey="EventId" Type="TicketProperty" />
       <Association Name="Event_Post" Member="Posts" ThisKey="EventId" OtherKey="EventId" Type="Post" />
+      <Association Name="Event_UserEvent" Member="UserEvents" ThisKey="EventId" OtherKey="EventId" Type="UserEvent" />
+      <Association Name="Event_Help" Member="Helps" ThisKey="EventId" OtherKey="EventId" Type="Help" />
+      <Association Name="Event_OrganizationEvent" Member="OrganizationEvents" ThisKey="EventId" OtherKey="EventId" Type="OrganizationEvent" />
       <Association Name="aspnet_User_Event" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
     </Type>
   </Table>
@@ -1694,34 +1517,6 @@
       <Association Name="aspnet_User_OrganizationCase" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.Position" Member="Positions">
-    <Type Name="Position">
-      <Column Name="PositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Name" Type="System.String" DbType="VarChar(1000) NOT NULL" CanBeNull="false" />
-      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="TrainingText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="CheckListText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="PositionSummary" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
-      <Column Name="JobDescriptionText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="VideoTrainingURL" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
-      <Column Name="DeploymentStatus" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="IsRemote" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsShared" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="RequiresTraining" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="RequiresDeployment" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="RequiresCertification" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="SupervisorPositionId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Association Name="Position_OrganizationEventPosition" Member="OrganizationEventPositions" ThisKey="PositionId" OtherKey="PositionId" Type="OrganizationEventPosition" />
-      <Association Name="Position_Position" Member="Position2" ThisKey="PositionId" OtherKey="PositionId" Type="Position" Cardinality="One" />
-      <Association Name="Position_ProgramPosition" Member="ProgramPositions" ThisKey="PositionId" OtherKey="PositionId" Type="ProgramPosition" />
-      <Association Name="Position_Position" Member="Position1" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
-      <Association Name="Organization_Position" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.ProgramPosition" Member="ProgramPositions">
     <Type Name="ProgramPosition">
       <Column Name="ProgramPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -1730,8 +1525,8 @@
       <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
       <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Association Name="Position_ProgramPosition" Member="Position" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
       <Association Name="Program_ProgramPosition" Member="Program" ThisKey="ProgramId" OtherKey="ProgramId" Type="Program" IsForeignKey="true" />
+      <Association Name="Position_ProgramPosition" Member="Position" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="dbo.ProgramVideoLink" Member="ProgramVideoLinks">
@@ -1743,18 +1538,6 @@
       <Column Name="ViewCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Association Name="Program_ProgramVideoLink" Member="Program" ThisKey="ProgramId" OtherKey="ProgramId" Type="Program" IsForeignKey="true" />
       <Association Name="VideoLink_ProgramVideoLink" Member="VideoLink" ThisKey="VideoLinkId" OtherKey="VideoLinkId" Type="VideoLink" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.VideoLink" Member="VideoLinks">
-    <Type Name="VideoLink">
-      <Column Name="VideoLinkId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="URL" Type="System.String" DbType="VarChar(5000) NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="ViewCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Column Name="Title" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
-      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Association Name="VideoLink_ProgramVideoLink" Member="ProgramVideoLinks" ThisKey="VideoLinkId" OtherKey="VideoLinkId" Type="ProgramVideoLink" />
     </Type>
   </Table>
   <Table Name="dbo.PaymentConfiguration" Member="PaymentConfigurations">
@@ -1914,72 +1697,6 @@
       <Association Name="PostType_Post" Member="PostType" ThisKey="PostTypeId" OtherKey="PostTypeId" Type="PostType" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.Organization" Member="Organizations">
-    <Type Name="Organization">
-      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
-      <Column Name="URLFriendlyName" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="PurposeMission" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
-      <Column Name="History" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
-      <Column Name="VolunteerInstructions" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
-      <Column Name="WhoWeHelp" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
-      <Column Name="ProgramsOverview" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
-      <Column Name="AFewWordsAboutUs" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
-      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
-      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="OwnerId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="Address" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="State" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="Zip" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
-      <Column Name="Country" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="PrimaryPhone" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="SecondaryPhone" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
-      <Column Name="ParentOrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="Logo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="LogoSquare" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="FacebookURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="FacebookGroupURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="TwitterURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="InstagramURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="YouTubeURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="TikTokURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="[501c3Status]" Member="_501c3Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsVoadMember" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="PointOfContactName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
-      <Column Name="PointOfContactUserId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
-      <Column Name="PointOfContactEmail" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="PointOfContactPhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="Website" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="PublicPhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="PublicEmail" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="YearFounded" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
-      <Column Name="CoverImage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="EIN" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
-      <Column Name="BlogURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="DonationURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="VolunteerURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="HelpURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
-      <Column Name="IsWebsiteActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="RespondToTickets" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="HideTeamList" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="EnableTeamMemberVerification" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Association Name="Organization_OrganizationRebuild" Member="OrganizationRebuilds" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationRebuild" />
-      <Association Name="Organization_OrganizationProgram" Member="OrganizationPrograms" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationProgram" />
-      <Association Name="Organization_OrganizationEvent" Member="OrganizationEvents" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationEvent" />
-      <Association Name="Organization_Position" Member="Positions" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Position" />
-      <Association Name="Organization_PaymentConfiguration" Member="PaymentConfigurations" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="PaymentConfiguration" />
-      <Association Name="Organization_UserOrganizationInvite" Member="UserOrganizationInvites" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="UserOrganizationInvite" />
-      <Association Name="Organization_EmailTemplate" Member="EmailTemplates" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="EmailTemplate" />
-      <Association Name="Organization_UserOrganization" Member="UserOrganizations" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="UserOrganization" />
-      <Association Name="Organization_OrganizationUserRanking" Member="OrganizationUserRankings" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationUserRanking" />
-      <Association Name="Organization_OrganizationRankingConfig" Member="OrganizationRankingConfigs" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationRankingConfig" />
-      <Association Name="aspnet_User_Organization" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="aspnet_User_Organization1" Member="aspnet_User1" ThisKey="OwnerId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.City" Member="Cities">
     <Type Name="City">
       <Column Name="CityId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -2134,23 +1851,6 @@
       <Association Name="UserOrganization_UserOrganizationHistory" Member="UserOrganization" ThisKey="UserOrganizationId" OtherKey="UserOrganizationId" Type="UserOrganization" IsForeignKey="true" />
     </Type>
   </Table>
-  <Table Name="dbo.UserOrganization" Member="UserOrganizations">
-    <Type Name="UserOrganization">
-      <Column Name="UserOrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
-      <Column Name="ShowTeamLogo" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="TeamVerifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
-      <Column Name="IsPrimary" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsPreviousOwner" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="IsTeamAdministrator" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="IsOwner" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
-      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Association Name="UserOrganization_UserOrganizationHistory" Member="UserOrganizationHistories" ThisKey="UserOrganizationId" OtherKey="UserOrganizationId" Type="UserOrganizationHistory" />
-      <Association Name="aspnet_User_UserOrganization" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
-      <Association Name="Organization_UserOrganization" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
-    </Type>
-  </Table>
   <Table Name="dbo.OrganizationUserRanking" Member="OrganizationUserRankings">
     <Type Name="OrganizationUserRanking">
       <Column Name="OrganizationUserRankingId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
@@ -2206,6 +1906,500 @@
       <Association Name="Organization_OrganizationRankingConfig" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
     </Type>
   </Table>
+  <Table Name="dbo.HelpHelpStatus" Member="HelpHelpStatus">
+    <Type Name="HelpHelpStatus">
+      <Column Name="HelpHelpStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HelpStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Association Name="aspnet_User_HelpHelpStatus" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="HelpStatus_HelpHelpStatus" Member="HelpStatus" ThisKey="HelpStatusId" OtherKey="HelpStatusId" Type="HelpStatus" IsForeignKey="true" />
+      <Association Name="Help_HelpHelpStatus" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HelpStatus" Member="HelpStatus">
+    <Type Name="HelpStatus">
+      <Column Name="HelpStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Rank" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="HelpStatus_HelpHelpStatus" Member="HelpHelpStatus" ThisKey="HelpStatusId" OtherKey="HelpStatusId" Type="HelpHelpStatus" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HelpTask" Member="HelpTasks">
+    <Type Name="HelpTask">
+      <Column Name="HelpTaskId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="TaskId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Association Name="Help_HelpTask" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationHelp" Member="OrganizationHelps">
+    <Type Name="OrganizationHelp">
+      <Column Name="OrganizationHelpId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Association Name="Help_OrganizationHelp" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+      <Association Name="Organization_OrganizationHelp" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserHousing" Member="UserHousings">
+    <Type Name="UserHousing">
+      <Column Name="UserHousingId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HousingId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="aspnet_User_UserHousing" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="aspnet_User_UserHousing1" Member="aspnet_User1" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="Housing_UserHousing" Member="Housing" ThisKey="HousingId" OtherKey="HousingId" Type="Housing" IsForeignKey="true" />
+      <Association Name="Help_UserHousing" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserQualifier" Member="UserQualifiers">
+    <Type Name="UserQualifier">
+      <Column Name="UserQualifierId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="QualifierId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="aspnet_User_UserQualifier" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="RebuildStatus_UserQualifier" Member="RebuildStatus" ThisKey="QualifierId" OtherKey="RebuildStatusId" Type="RebuildStatus" IsForeignKey="true" />
+      <Association Name="Help_UserQualifier" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserUser" Member="UserUsers">
+    <Type Name="UserUser">
+      <Column Name="UserUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserUserRelationshipId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="RequestingUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UserUserStatusId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="AcceptingUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RequestedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="AcceptedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RemovedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="UserUserStatus_UserUser" Member="UserUserStatus" ThisKey="UserUserStatusId" OtherKey="UserUserStatusId" Type="UserUserStatus" IsForeignKey="true" />
+      <Association Name="aspnet_User_UserUser" Member="aspnet_User" ThisKey="AcceptingUserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="UserUserRelationship_UserUser" Member="UserUserRelationship" ThisKey="UserUserRelationshipId" OtherKey="UserUserRelationshipId" Type="UserUserRelationship" IsForeignKey="true" />
+      <Association Name="Help_UserUser" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserEvent" Member="UserEvents">
+    <Type Name="UserEvent">
+      <Column Name="UserEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="IsVictim" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="aspnet_User_UserEvent" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="Event_UserEvent" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
+      <Association Name="Help_UserEvent" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserSliderTick" Member="UserSliderTicks">
+    <Type Name="UserSliderTick">
+      <Column Name="UserSliderTickId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="SliderId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="SliderTickId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="RebuildId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="SurvivorId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="aspnet_User_UserSliderTick" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="SliderTick_UserSliderTick" Member="SliderTick" ThisKey="SliderTickId" OtherKey="SliderTickId" Type="SliderTick" IsForeignKey="true" />
+      <Association Name="Help_UserSliderTick" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserBasicNeed" Member="UserBasicNeeds">
+    <Type Name="UserBasicNeed">
+      <Column Name="UserBasicNeedId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RebuildStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="aspnet_User_UserBasicNeed" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="RebuildStatus_UserBasicNeed" Member="RebuildStatus" ThisKey="RebuildStatusId" OtherKey="RebuildStatusId" Type="RebuildStatus" IsForeignKey="true" />
+      <Association Name="Help_UserBasicNeed" Member="Help" ThisKey="HelpId" OtherKey="HelpId" Type="Help" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.WaiverUser" Member="WaiverUsers">
+    <Type Name="WaiverUser">
+      <Column Name="WaiverUserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="WaiverId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="aspnet_User_WaiverUser" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="Waiver_WaiverUser" Member="Waiver" ThisKey="WaiverId" OtherKey="WaiverId" Type="Waiver" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Waiver" Member="Waivers">
+    <Type Name="Waiver">
+      <Column Name="WaiverId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="VarChar(2000) NOT NULL" CanBeNull="false" />
+      <Column Name="Body" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Association Name="Waiver_WaiverUser" Member="WaiverUsers" ThisKey="WaiverId" OtherKey="WaiverId" Type="WaiverUser" />
+      <Association Name="Organization_Waiver" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Help" Member="Helps">
+    <Type Name="Help">
+      <Column Name="HelpId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="HelpNumber" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="IsUrgent" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="IsPublic" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="UpdatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="UpdatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Help_HelpHelpStatus" Member="HelpHelpStatus" ThisKey="HelpId" OtherKey="HelpId" Type="HelpHelpStatus" />
+      <Association Name="Help_HelpTask" Member="HelpTasks" ThisKey="HelpId" OtherKey="HelpId" Type="HelpTask" />
+      <Association Name="Help_OrganizationHelp" Member="OrganizationHelps" ThisKey="HelpId" OtherKey="HelpId" Type="OrganizationHelp" />
+      <Association Name="Help_UserHousing" Member="UserHousings" ThisKey="HelpId" OtherKey="HelpId" Type="UserHousing" />
+      <Association Name="Help_UserQualifier" Member="UserQualifiers" ThisKey="HelpId" OtherKey="HelpId" Type="UserQualifier" />
+      <Association Name="Help_UserUser" Member="UserUsers" ThisKey="HelpId" OtherKey="HelpId" Type="UserUser" />
+      <Association Name="Help_UserEvent" Member="UserEvents" ThisKey="HelpId" OtherKey="HelpId" Type="UserEvent" />
+      <Association Name="Help_UserSliderTick" Member="UserSliderTicks" ThisKey="HelpId" OtherKey="HelpId" Type="UserSliderTick" />
+      <Association Name="Help_UserBasicNeed" Member="UserBasicNeeds" ThisKey="HelpId" OtherKey="HelpId" Type="UserBasicNeed" />
+      <Association Name="aspnet_User_Help" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="Event_Help" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationOrganizationStatus" Member="OrganizationOrganizationStatus">
+    <Type Name="OrganizationOrganizationStatus">
+      <Column Name="OrganizationOrganizationStatusId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Status" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Association Name="OrganizationOrganizationStatus_OrganizationOrganization" Member="OrganizationOrganizations" ThisKey="OrganizationOrganizationStatusId" OtherKey="OrganizationOrganizationStatusId" Type="OrganizationOrganization" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationOrganization" Member="OrganizationOrganizations">
+    <Type Name="OrganizationOrganization">
+      <Column Name="OrganizationOrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="RequestingOrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="AcceptingOrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationOrganizationStatusId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="RequestedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="AcceptedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RemovedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsDonatedResourceShare" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="OrganizationOrganizationStatus_OrganizationOrganization" Member="OrganizationOrganizationStatus" ThisKey="OrganizationOrganizationStatusId" OtherKey="OrganizationOrganizationStatusId" Type="OrganizationOrganizationStatus" IsForeignKey="true" />
+      <Association Name="Organization_OrganizationOrganization" Member="Organization" ThisKey="RequestingOrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+      <Association Name="Organization_OrganizationOrganization1" Member="Organization1" ThisKey="AcceptingOrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationLocation" Member="OrganizationLocations">
+    <Type Name="OrganizationLocation">
+      <Column Name="OrganizationLocationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CountyId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="County_OrganizationLocation" Member="County" ThisKey="CountyId" OtherKey="CountyId" Type="County" IsForeignKey="true" />
+      <Association Name="Organization_OrganizationLocation" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserOrganization" Member="UserOrganizations">
+    <Type Name="UserOrganization">
+      <Column Name="UserOrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="ShowTeamLogo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="TeamVerifiedDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsPrimary" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsEnabled" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsPreviousOwner" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsTeamAdministrator" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsVolunteerCoordinator" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsOwner" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="UserOrganization_UserOrganizationHistory" Member="UserOrganizationHistories" ThisKey="UserOrganizationId" OtherKey="UserOrganizationId" Type="UserOrganizationHistory" />
+      <Association Name="aspnet_User_UserOrganization" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="Organization_UserOrganization" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.VideoLink" Member="VideoLinks">
+    <Type Name="VideoLink">
+      <Column Name="VideoLinkId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="VideoTypeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="URL" Type="System.String" DbType="VarChar(5000) NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ViewCount" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Association Name="VideoLink_ProgramVideoLink" Member="ProgramVideoLinks" ThisKey="VideoLinkId" OtherKey="VideoLinkId" Type="ProgramVideoLink" />
+      <Association Name="Organization_VideoLink" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationEventType" Member="OrganizationEventTypes">
+    <Type Name="OrganizationEventType">
+      <Column Name="OrganizationEventTypeId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(1500)" CanBeNull="true" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="EventScope" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="IsDefault" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsReimburseable" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="OrganizationEventType_OrganizationEvent" Member="OrganizationEvents" ThisKey="OrganizationEventTypeId" OtherKey="OrganizationEventTypeId" Type="OrganizationEvent" />
+      <Association Name="Organization_OrganizationEventType" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationEvent" Member="OrganizationEvents">
+    <Type Name="OrganizationEvent">
+      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationEventTypeId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="EventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="AddressId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="ProgramId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Website" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="BeginDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EndDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="PointOfContactName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PointOfContactUserId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="VolunteerHourlyRate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="StagingAddress" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="StagingCity" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StagingCountyId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="StagingStateId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="StagingZipCode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="StagingCountry" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="ZelloChannel" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Createdby" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="IsVoadMember" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="MissionPurpose" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="FacebookGroup" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="FacebookPage" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="DonationURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="VolunteerURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="HelpURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="AcceptsVolunteers" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="VolunteerInstructions" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="LogoFileName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="URLFriendlyCampaignName" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="CampaignName" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="BlogURL" Type="System.String" DbType="VarChar(1000)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="OrganizationEvent_UserOrganizationEvent" Member="UserOrganizationEvents" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="UserOrganizationEvent" />
+      <Association Name="OrganizationEvent_OrganizationEventPhoto" Member="OrganizationEventPhotos" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventPhoto" />
+      <Association Name="OrganizationEvent_OrganizationEventProgram" Member="OrganizationEventPrograms" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventProgram" />
+      <Association Name="OrganizationEvent_OrganizationEventPositionDate" Member="OrganizationEventPositionDates" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEventPositionDate" />
+      <Association Name="OrganizationEvent_ClaimedPosition" Member="ClaimedPositions" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="ClaimedPosition" />
+      <Association Name="OrganizationEvent_Timesheet" Member="Timesheets" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="Timesheet" />
+      <Association Name="OrganizationEvent_OrganizationEventPosition" Member="OpenPositions" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OpenPosition" />
+      <Association Name="County_OrganizationEvent" Member="County" ThisKey="StagingCountyId" OtherKey="CountyId" Type="County" IsForeignKey="true" />
+      <Association Name="Event_OrganizationEvent" Member="Event" ThisKey="EventId" OtherKey="EventId" Type="Event" IsForeignKey="true" />
+      <Association Name="OrganizationEventType_OrganizationEvent" Member="OrganizationEventType" ThisKey="OrganizationEventTypeId" OtherKey="OrganizationEventTypeId" Type="OrganizationEventType" IsForeignKey="true" />
+      <Association Name="Organization_OrganizationEvent" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.UserOrganizationEventPosition" Member="ClaimedPositions">
+    <Type Name="ClaimedPosition">
+      <Column Name="UserOrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationEventPositionDateId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="OrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="ClaimedPosition_ClaimedPosition" Member="ClaimedPosition1" ThisKey="UserOrganizationEventPositionId" OtherKey="UserOrganizationEventPositionId" Type="ClaimedPosition" Cardinality="One" />
+      <Association Name="ClaimedPosition_Timesheet" Member="Timesheets" ThisKey="UserOrganizationEventPositionId" OtherKey="UserOrganizationEventPositionId" Type="Timesheet" />
+      <Association Name="aspnet_User_ClaimedPosition" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="OrganizationEvent_ClaimedPosition" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
+      <Association Name="OrganizationEventPositionDate_ClaimedPosition" Member="OrganizationEventPositionDate" ThisKey="OrganizationEventPositionDateId" OtherKey="OrganizationEventPositionDateId" Type="OrganizationEventPositionDate" IsForeignKey="true" />
+      <Association Name="ClaimedPosition_ClaimedPosition" Member="UserOrganizationEventPosition1" ThisKey="UserOrganizationEventPositionId" OtherKey="UserOrganizationEventPositionId" Type="ClaimedPosition" IsForeignKey="true" />
+      <Association Name="Organization_ClaimedPosition" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+      <Association Name="OrganizationEventPosition_ClaimedPosition" Member="OpenPosition" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="OpenPosition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Organization" Member="Organizations">
+    <Type Name="Organization">
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(500) NOT NULL" CanBeNull="false" />
+      <Column Name="URLFriendlyName" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PurposeMission" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="History" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
+      <Column Name="VolunteerInstructions" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
+      <Column Name="WhoWeHelp" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
+      <Column Name="ProgramsOverview" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
+      <Column Name="AFewWordsAboutUs" Type="System.String" DbType="VarChar(350)" CanBeNull="true" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OwnerId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="City" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="State" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Zip" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="Country" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PrimaryPhone" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="SecondaryPhone" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="ParentOrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Logo" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="LogoSquare" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="FacebookURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="FacebookGroupURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="TwitterURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="InstagramURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="YouTubeURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="TikTokURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="[501c3Status]" Member="_501c3Status" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsVoadMember" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="PointOfContactName" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="PointOfContactUserId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="PointOfContactEmail" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="PointOfContactPhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Website" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="ProxyWebsiteURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="PublicPhoneNumber" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="PublicEmail" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="YearFounded" Type="System.String" DbType="VarChar(4)" CanBeNull="true" />
+      <Column Name="CoverImage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="EIN" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="BlogURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="DonationURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="VolunteerURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="HelpURL" Type="System.String" DbType="VarChar(500)" CanBeNull="true" />
+      <Column Name="IsWebsiteActive" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="RespondToTickets" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="HideTeamList" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ShowTeamLogo" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="EnableTeamMemberVerification" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Association Name="Organization_OrganizationRebuild" Member="OrganizationRebuilds" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationRebuild" />
+      <Association Name="Organization_OrganizationProgram" Member="OrganizationPrograms" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationProgram" />
+      <Association Name="Organization_PaymentConfiguration" Member="PaymentConfigurations" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="PaymentConfiguration" />
+      <Association Name="Organization_UserOrganizationInvite" Member="UserOrganizationInvites" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="UserOrganizationInvite" />
+      <Association Name="Organization_EmailTemplate" Member="EmailTemplates" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="EmailTemplate" />
+      <Association Name="Organization_OrganizationUserRanking" Member="OrganizationUserRankings" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationUserRanking" />
+      <Association Name="Organization_OrganizationRankingConfig" Member="OrganizationRankingConfigs" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationRankingConfig" />
+      <Association Name="Organization_OrganizationHelp" Member="OrganizationHelps" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationHelp" />
+      <Association Name="Organization_Waiver" Member="Waivers" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Waiver" />
+      <Association Name="Organization_OrganizationOrganization" Member="OrganizationOrganizations" ThisKey="OrganizationId" OtherKey="RequestingOrganizationId" Type="OrganizationOrganization" />
+      <Association Name="Organization_OrganizationOrganization1" Member="OrganizationOrganizations1" ThisKey="OrganizationId" OtherKey="AcceptingOrganizationId" Type="OrganizationOrganization" />
+      <Association Name="Organization_OrganizationLocation" Member="OrganizationLocations" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationLocation" />
+      <Association Name="Organization_UserOrganization" Member="UserOrganizations" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="UserOrganization" />
+      <Association Name="Organization_VideoLink" Member="VideoLinks" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="VideoLink" />
+      <Association Name="Organization_OrganizationEventType" Member="OrganizationEventTypes" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationEventType" />
+      <Association Name="Organization_OrganizationEvent" Member="OrganizationEvents" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="OrganizationEvent" />
+      <Association Name="Organization_ClaimedPosition" Member="ClaimedPositions" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="ClaimedPosition" />
+      <Association Name="Organization_Position" Member="Positions" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Position" />
+      <Association Name="aspnet_User_Organization" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="aspnet_User_Organization1" Member="aspnet_User1" ThisKey="OwnerId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Position" Member="Positions">
+    <Type Name="Position">
+      <Column Name="PositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Name" Type="System.String" DbType="VarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="TrainingText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="VideoTrainingURL" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
+      <Column Name="CheckListText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="PositionSummary" Type="System.String" DbType="VarChar(5000)" CanBeNull="true" />
+      <Column Name="JobDescriptionText" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="VolunteerHourlyRatePlaceholder" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="DeploymentStatus" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="IsRemote" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="IsShared" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="RequiresTraining" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RequiresDeployment" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="RequiresCertification" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="SupervisorPositionId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="Position_ProgramPosition" Member="ProgramPositions" ThisKey="PositionId" OtherKey="PositionId" Type="ProgramPosition" />
+      <Association Name="Position_Position" Member="Position2" ThisKey="PositionId" OtherKey="PositionId" Type="Position" Cardinality="One" />
+      <Association Name="Position_OrganizationEventPosition" Member="OpenPositions" ThisKey="PositionId" OtherKey="PositionId" Type="OpenPosition" />
+      <Association Name="Position_Position" Member="Position1" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
+      <Association Name="Organization_Position" Member="Organization" ThisKey="OrganizationId" OtherKey="OrganizationId" Type="Organization" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Timesheet" Member="Timesheets">
+    <Type Name="Timesheet">
+      <Column Name="TimesheetId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="UserId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="OrganizationId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="UserOrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="OrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="UserOrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="TaskTypeId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="Description" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="HourlyRate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="WorkCompleted" Type="System.String" DbType="VarChar(MAX)" CanBeNull="true" />
+      <Column Name="TimePunch" Type="System.DateTimeOffset" DbType="DateTimeOffset" CanBeNull="true" />
+      <Column Name="TimeZone" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="CreatedAtUnixMs" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
+      <Column Name="TimeIn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="TimeOut" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="Error" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="EditedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="EditedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="IsApproved" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ApprovedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="ApprovedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Association Name="Timesheet_SurveyTimesheet" Member="SurveyTimesheets" ThisKey="TimesheetId" OtherKey="TimesheetId" Type="SurveyTimesheet" />
+      <Association Name="aspnet_User_Timesheet" Member="aspnet_User" ThisKey="UserId" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="OrganizationEvent_Timesheet" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
+      <Association Name="TaskType_Timesheet" Member="TaskType" ThisKey="TaskTypeId" OtherKey="TaskTypeId" Type="TaskType" IsForeignKey="true" />
+      <Association Name="ClaimedPosition_Timesheet" Member="ClaimedPosition" ThisKey="UserOrganizationEventPositionId" OtherKey="UserOrganizationEventPositionId" Type="ClaimedPosition" IsForeignKey="true" />
+      <Association Name="OrganizationEventPosition_Timesheet" Member="OpenPosition" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="OpenPosition" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrganizationEventPosition" Member="OpenPositions">
+    <Type Name="OpenPosition">
+      <Column Name="OrganizationEventPositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="OrganizationEventId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="DeploymentDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="ProgramId" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Column Name="PositionId" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="VolunteerHourlyRate" Type="System.Decimal" DbType="Money" CanBeNull="true" />
+      <Column Name="NumberNeeded" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ArrivalTime" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="DepartureTime" Type="System.TimeSpan" DbType="Time" CanBeNull="true" />
+      <Column Name="HasDate" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsRemote" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsDeleted" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedOn" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedOn" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="CreatedBy" Type="System.Guid" DbType="UniqueIdentifier NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedBy" Type="System.Guid" DbType="UniqueIdentifier" CanBeNull="true" />
+      <Association Name="OrganizationEventPosition_ClaimedPosition" Member="ClaimedPositions" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="ClaimedPosition" />
+      <Association Name="OrganizationEventPosition_Timesheet" Member="Timesheets" ThisKey="OrganizationEventPositionId" OtherKey="OrganizationEventPositionId" Type="Timesheet" />
+      <Association Name="aspnet_User_OrganizationEventPosition" Member="aspnet_User" ThisKey="CreatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="aspnet_User_OrganizationEventPosition1" Member="aspnet_User1" ThisKey="UpdatedBy" OtherKey="UserId" Type="aspnet_User" IsForeignKey="true" />
+      <Association Name="OrganizationEvent_OrganizationEventPosition" Member="OrganizationEvent" ThisKey="OrganizationEventId" OtherKey="OrganizationEventId" Type="OrganizationEvent" IsForeignKey="true" />
+      <Association Name="Position_OrganizationEventPosition" Member="Position" ThisKey="PositionId" OtherKey="PositionId" Type="Position" IsForeignKey="true" />
+      <Association Name="Program_OrganizationEventPosition" Member="Program" ThisKey="ProgramId" OtherKey="ProgramId" Type="Program" IsForeignKey="true" />
+    </Type>
+  </Table>
   <Function Name="dbo.GetGeoJsonByDisasterForCleanupMap" Method="GetGeoJsonByDisasterForCleanupMap">
     <Parameter Name="eventId" Type="System.Guid" DbType="UniqueIdentifier" />
     <ElementType Name="GetGeoJsonByDisasterForCleanupMapResult">
@@ -2215,12 +2409,6 @@
   <Function Name="dbo.GetGeoJsonByDisasterForAgencyMap" Method="GetGeoJsonByDisasterForAgencyMap">
     <Parameter Name="eventId" Type="System.Guid" DbType="UniqueIdentifier" />
     <ElementType Name="GetGeoJsonByDisasterForAgencyMapResult">
-      <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
-  <Function Name="dbo.GetTotalHoursByCause" Method="GetTotalHoursByCause">
-    <Parameter Name="OrganizationEventId" Parameter="organizationEventId" Type="System.Guid" DbType="UniqueIdentifier" />
-    <ElementType Name="GetTotalHoursByCauseResult">
       <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
     </ElementType>
   </Function>
@@ -2246,20 +2434,36 @@
       <Column Name="TotalCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
-  <Function Name="dbo.MapStabilityLocations" Method="MapStabilityLocations">
-    <Parameter Name="EventId" Parameter="eventId" Type="System.Guid" DbType="UniqueIdentifier" />
-    <Parameter Name="Status" Parameter="status" Type="System.Guid" DbType="UniqueIdentifier" />
-    <Parameter Name="LocationTypeId" Parameter="locationTypeId" Type="System.Guid" DbType="UniqueIdentifier" />
-    <ElementType Name="MapStabilityLocationsResult">
-      <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-    </ElementType>
-  </Function>
   <Function Name="dbo.GetGeoJsonByDisaster" Method="GetGeoJsonByDisaster">
     <Parameter Name="EventId" Parameter="eventId" Type="System.Guid" DbType="UniqueIdentifier" />
     <Parameter Name="LocationTypeId" Parameter="locationTypeId" Type="System.Guid" DbType="UniqueIdentifier" />
     <Parameter Name="StatusId" Parameter="statusId" Type="System.Guid" DbType="UniqueIdentifier" />
     <ElementType Name="GetGeoJsonByDisasterResult">
       <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.MapStabilityLocations" Method="MapStabilityLocations">
+    <Parameter Name="EventId" Parameter="eventId" Type="System.Guid" DbType="UniqueIdentifier" />
+    <ElementType Name="MapStabilityLocationsResult">
+      <Column Name="" Member="Column1" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetTotalHoursByCause" Method="GetTotalHoursByCause">
+    <Parameter Name="OrganizationEventId" Parameter="organizationEventId" Type="System.Guid" DbType="UniqueIdentifier" />
+    <ElementType Name="GetTotalHoursByCauseResult">
+      <Column Name="TotalHours" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TotalValue" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NumberOfUsers" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TotalDaysWithEntries" Type="System.Int32" DbType="Int" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.GetTotalHoursByOrganization" Method="GetTotalHoursByOrganization">
+    <Parameter Name="OrganizationId" Parameter="organizationId" Type="System.Guid" DbType="UniqueIdentifier" />
+    <ElementType Name="GetTotalHoursByOrganizationResult">
+      <Column Name="TotalHours" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="TotalValue" Type="System.Decimal" DbType="Decimal(18,2)" CanBeNull="true" />
+      <Column Name="NumberOfUsers" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="TotalDaysWithEntries" Type="System.Int32" DbType="Int" CanBeNull="true" />
     </ElementType>
   </Function>
 </Database>

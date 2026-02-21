@@ -206,7 +206,7 @@ public partial class V1_Profile_Profile : BaseOrganizationWebForm
                 var userOrg = dc.UserOrganizations.FirstOrDefault(uo => uo.UserId == _profileUserId && (uo.Status == (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending));
                 if (userOrg != null)
                 {
-                    chkShowDonateButton.Checked = userOrg.ShowTeamLogo ?? false; 
+                    chkShowDonateButton.Checked = userOrg.ShowTeamLogo; 
                 }
 
                 chkStabilityVerified.Checked = profile.IsDisasterReadyCertified; // Set the checkbox state

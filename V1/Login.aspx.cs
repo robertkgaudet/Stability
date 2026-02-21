@@ -8,16 +8,21 @@ using System.Web.Security;
 using System.IdentityModel.Metadata;
 using CrowdRelief;
 using System.Collections.Specialized;
-using System.Configuration;
-using System.Net;
 
-public partial class V1_Login : System.Web.UI.Page
+public partial class V1_Login : BaseWebForm
 {
-    protected void Page_Load(object sender, EventArgs e)
+	string returnUrl = string.Empty;
+	protected void Page_Load(object sender, EventArgs e)
     {
-        if (User.Identity.IsAuthenticated)
+		returnUrl = Request.QueryString["ReturnUrl"];
+		if (!String.IsNullOrEmpty(returnUrl))
+		{
+			returnUrl = HttpUtility.UrlDecode(returnUrl);
+		}
+
+		if (User.Identity.IsAuthenticated)
         {
-            Response.Redirect("/V1/Profile/CommunityLandingPage.aspx", false);
+            Response.Redirect("/V1/LandingPage.aspx", false);
         }
     }
 
@@ -77,8 +82,8 @@ public partial class V1_Login : System.Web.UI.Page
 				string.Empty,
 				"Stability User Has Signed In",
 				ldEmailBodyReplacements,
-				"robertkgaudet@gmail.com",
-				"Stability Login Alert",
+				"robgaudet@stability.org",
+				"Stability Login Alert, " + username + " Signed In",
 				string.Empty,
 				string.Empty,
 				"~\\EmailTemplates\\SignIn.html",
@@ -94,67 +99,59 @@ public partial class V1_Login : System.Web.UI.Page
 			}
 		}
 	}
+
     protected void Redirect(string username)
     {
         //SEND USER TO THEIR MOST RECENT CAUSE PAGE.
-        string returnUrl = Request.QueryString["ReturnUrl"];
 
         string urlRedirect = string.Empty;
         if (returnUrl != null)
         {
             urlRedirect = returnUrl;
         }
-        else                             
+        else
         {
             MembershipUser user = Membership.GetUser(txtUsername.Text);
 
             if (user != null)
             {
-                urlRedirect = "/V1/Profile/CommunityLandingPage.aspx";
+                urlRedirect = "/V1/LandingPage.aspx";
 
-                //Does the user belong to a team yet?
-                //If not, send to the team page.                
-                CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
-                var organizationUser = from ou in dc.UserOrganizations
-                                       where ou.UserId == new Guid(user.ProviderUserKey.ToString()) && ou.Status == (int)RequestStatus.Approved
-                                       select ou;
+				//Does the user belong to a team yet?
+				//If not, send to the team page.
 
-                if (organizationUser == null)
-                {
-                    urlRedirect = "/V1/NonProfit/TeamList.aspx?team=false";
-                }
-                else
-                {
-                    //Does the team have a deployment the user can join.
-                }
-            }
+				//Does user have a ticket? Send them there.
+				CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
+				var help = (from h in dc.Helps
+							where h.UserId == new Guid(user.ProviderUserKey.ToString())
+							orderby h.CreatedOn descending
+							select new { h.HelpNumber }).Take(1).FirstOrDefault();
+
+				if(help != null)
+				{
+					//////TODO
+					//////TODO
+					//Should send the user to a page to view their ticket or their team.
+
+					//urlRedirect = "/V1/ViewTicket.aspx?ticketid=" + help.HelpNumber;
+				}
+				else
+				{
+					Organization usersPrimaryOrganization = GetUsersPrimaryOrganization(new Guid(user.ProviderUserKey.ToString()));
+
+					if (usersPrimaryOrganization == null)
+					{
+						urlRedirect = "/V1/NonProfit/TeamList.aspx?team=false";
+					}
+					else
+					{
+						//Does the team have a deployment the user can join.
+						urlRedirect = "/Team/" + usersPrimaryOrganization.URLFriendlyName;
+					}
+				}
+			}
         }
 
         Response.Redirect(urlRedirect);
-    }
-    protected void btnGoogle_Click(object sender, EventArgs e)
-    {
-        string clientId = ConfigurationManager.AppSettings["GoogleClientId"];
-        string redirectUri = "http://localhost:64915/V1/ExternalLoginCallBack.aspx?provider=google";
-        string googleUrl = "https://accounts.google.com/o/oauth2/v2/auth" +
-            "?response_type=code" +
-            "&scope=email%20profile" +
-            "&redirect_uri=" + HttpUtility.UrlEncode(redirectUri) +
-            "&client_id=" + clientId +
-            "&access_type=online";
-
-        Response.Redirect(googleUrl);
-    }
-    protected void btnFacebook_Click(object sender, EventArgs e)
-    {
-        string fbAppId = ConfigurationManager.AppSettings["FacebookAppId"];
-        string redirectUri = ConfigurationManager.AppSettings["FacebookRedirectUri"];
-        string fbLoginUrl = "https://www.facebook.com/v17.0/dialog/oauth?" +
-            "client_id=" + fbAppId +
-            "&redirect_uri=" + HttpUtility.UrlEncode(redirectUri) +
-            "&response_type=code" +
-            "&scope=email,public_profile";
-
-        Response.Redirect(fbLoginUrl);
     }
 }

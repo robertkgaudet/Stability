@@ -52,7 +52,7 @@ public partial class V1_Administration_NonProfitNew : BaseOrganizationWebForm
 									select o).SingleOrDefault();
 
 				txtOrganization.Value = organization.Name;
-				txtDescription.Value = organization.Description;
+				txtDescription.Text = organization.Description;
 				txtAddress.Value = organization.Address;
 				txtCity.Value = organization.City;
 				txtZipCode.Value = organization.Zip;
@@ -68,7 +68,7 @@ public partial class V1_Administration_NonProfitNew : BaseOrganizationWebForm
 				txtPOCPhoneNumber.Value = organization.PointOfContactPhoneNumber;
 				txtPublicPhoneNumber.Value = organization.PublicPhoneNumber;
 				txtPublicEmailAddress.Value = organization.PublicEmail;
-				txtPurposeMission.Value = organization.PurposeMission;
+				txtPurposeMission.Text = organization.PurposeMission;
 				txtFacebook.Value = organization.FacebookURL;
 				txtFacebookGroup.Value = organization.FacebookGroupURL;
 				txtInstagram.Value = organization.InstagramURL;
@@ -153,7 +153,7 @@ public partial class V1_Administration_NonProfitNew : BaseOrganizationWebForm
 		parentOrganizationId = hidParentOrganizationId.Value;
 
 		string organizationName = txtOrganization.Value;
-		string description		= txtDescription.Value;
+		string description		= txtDescription.Text;
 		string address			= txtAddress.Value;
 		string city				= txtCity.Value;
 		string state			= ddlState.SelectedValue;
@@ -170,7 +170,7 @@ public partial class V1_Administration_NonProfitNew : BaseOrganizationWebForm
 		string POCPhone			= txtPOCPhoneNumber.Value;
 		string publicPhone		= txtPublicPhoneNumber.Value;
 		string publicEmail		= txtPublicEmailAddress.Value;
-		string purposeMission	= txtPurposeMission.Value;
+		string purposeMission	= txtPurposeMission.Text;
 		string facebook			= txtFacebook.Value;
 		string facebookGroup	= txtFacebookGroup.Value;
 		string instagram		= txtInstagram.Value;

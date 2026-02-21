@@ -78,7 +78,7 @@ public partial class V1_DisasterPrograms : BaseWebForm
 			litRemoteWork.Text = isRemoteOnly ? "Remote work requred." : "No remote work.";
 			litRequiresDeployment.Text = isDeploymentRequired ? "Requires deployment." : "Deployment not required.";
 			litRequiresTraining.Text = isTrainingRequired ? "Specialized training is required." : "Training not required.";
-			imgLogo.ImageUrl = "/Impactoid/Images/Logos/" + logo;
+			imgLogo.ImageUrl = "/site/Images/Logos/" + logo;
 			imgLogo.CommandArgument = organizationId.ToString();
 
 			if (User.IsInRole("Administrator"))

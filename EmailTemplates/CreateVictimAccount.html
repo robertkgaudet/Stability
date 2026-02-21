@@ -1,31 +1,86 @@
 ﻿<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
+<html>
 <head>
-	<title>Your New Stability.org Account</title>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			color: #333;
+			line-height: 1.6;
+			padding: 20px;
+			background-color: #ffffff;
+		}
+
+		.logo-container {
+			text-align: center;
+			margin-bottom: 10px;
+		}
+
+			.logo-container img {
+				max-width: 80px;
+			}
+
+		.email-title {
+			text-align: center;
+			font-size: 26px;
+			font-weight: bold;
+			margin-bottom: 30px;
+			color: #1a202c;
+		}
+
+		.important-box {
+			border: 2px dashed #444;
+			background-color: #f8f8f8;
+			margin: 30px auto;
+			padding: 20px;
+			text-align: center;
+			font-size: 22px;
+			max-width: 400px;
+		}
+
+		a {
+			color: #0056b3;
+			font-weight: bold;
+		}
+
+		.footer-note {
+			font-size: 16px;
+			color: #666;
+			margin-top: 30px;
+		}
+	</style>
 </head>
-<body style="background-color: #F4F4F4; padding: 10px;">
-	<div style="display: block; margin: 20px; width: 85%;">
-		<div style="display: block; padding: 20px; background-color: #393F4F;">
-			<a href="http://www.Stability.org" target="_blank"><img src="http://www.Stability.org/V1/Images/logo-w-c.png" width="250" /></a>
-		</div>
-		<div style="display: block; background-color: #fff; border: double 3px #E3E3E3; padding: 20px 50px; -webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-sizing: border-box;">
-			<p>
-				Hello <% RecipientsName %>,
-				<br /><br />
-				Welcome to Stability, The Community Run Disaster Relief Portal.
-				<br />
-				Your account is now created. You will be able to track your work tickets and connect to teams who can to help.
-				<br />
-				<br />
-				Sign into your Stability.org account using the link below.
-				<br /><hr />
-				Sign in here <a href="https://Stability.org/SignIn">https://Stability.org/SignIn</a>.
-				<br />
-				<br />
-				Email customer support at <a href="mailto:Support@Stability.org">Support@Stability.org</a> for additional assistance.
-			</p>
-			<br />
-		</div>
+<body>
+
+	<div class="logo-container">
+		<img src="https://www.stability.org/V1/Images/pinwheel.png" alt="Stability Logo">
 	</div>
+
+	<div class="email-title"><% RecipientsName %>, We've Received Your Help Request</div>
+
+	<p>Dear Friend,</p>
+
+	<p>We want you to know that you’re not alone — we see your request for help and we care deeply about your safety and well-being.</p>
+
+	<p>Your ticket has been received by the Stability.org system. If there are disaster response teams operating in your area, they will be able to view your request and may reach out to assist you.</p>
+
+	<p><strong>We will do our best to help, but please understand:</strong> our volunteer teams are active in many communities, and we cannot guarantee that someone will be able to respond directly.</p>
+
+	<p>If you are in an emergency or in immediate danger, please call <strong>911</strong> or contact local authorities right away.</p>
+
+	<div class="important-box">
+		<div><strong><% TicketNumber %></strong><br>Your Ticket Number</div><br>
+		<div><strong>Username:</strong><br><% Username %></div><br>
+		<div><strong>Password:</strong><br><% Password %></div><br>
+		<div><a href="https://www.stability.org/V1/ViewTicket.aspx?TicketId=<% TicketNumber %>">View Your Ticket Here</a></div>
+	</div>
+
+	<p>We're grateful you reached out. If help is available, someone will contact you as soon as possible.</p>
+
+	<div class="footer-note">
+		With care,<br>
+		The Stability.org Team
+	</div>
+
 </body>
 </html>

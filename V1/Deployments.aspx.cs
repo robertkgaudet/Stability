@@ -16,7 +16,9 @@ public partial class V1_Deployments : BaseWebForm
         // First, get the most recent event for the prioritized organization
         var mostRecentPrioritizedEvent = (from oe in dc.OrganizationEvents
                                           join o in dc.Organizations on oe.OrganizationId equals o.OrganizationId
+										  join ev in dc.Events on oe.EventId equals ev.EventId
                                           where oe.IsActive == true && o.OrganizationId == prioritizedId
+										  && ev.IsActive == true
                                           orderby oe.CreatedOn descending
                                           select new
                                           {
@@ -34,7 +36,8 @@ public partial class V1_Deployments : BaseWebForm
         // Get all other events including the ones for the prioritized organization (without special ordering for them)
         var otherEvents = from oe in dc.OrganizationEvents
                           join o in dc.Organizations on oe.OrganizationId equals o.OrganizationId
-                          where oe.IsActive == true && (o.OrganizationId != prioritizedId || oe.CreatedOn != mostRecentPrioritizedEvent.CreatedOn)
+						  join ev in dc.Events on oe.EventId equals ev.EventId
+						  where oe.IsActive == true && ev.IsActive == true && (o.OrganizationId != prioritizedId || oe.CreatedOn != mostRecentPrioritizedEvent.CreatedOn)
                           select new
                           {
                               oe.CampaignName,
@@ -160,7 +163,7 @@ public partial class V1_Deployments : BaseWebForm
 
             if (!String.IsNullOrEmpty(logoSquare))
             {
-                logoSquare = "/Impactoid/Images/Logos/" + logoSquare;
+                logoSquare = "/site/Images/Logos/" + logoSquare;
                 imgLogo.Width = 100;
             }
             else

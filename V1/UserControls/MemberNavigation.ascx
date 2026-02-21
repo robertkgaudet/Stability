@@ -50,11 +50,6 @@
                     <i class="fa fa-street-view"></i> Disaster Responses
                 </asp:HyperLink>
             </li>
-            <li>
-                <asp:HyperLink ID="hypConnections" CssClass="font-weight-bold" runat="server" NavigateUrl="/V1/Member/PeopleSearch.aspx">
-               <i class="fa fa-search"></i> Find Connections
-                </asp:HyperLink>
-            </li>
         </ul>
         <hr runat="server" id="hr1"></hr>
         <h5>MY ACCOUNT</h5>

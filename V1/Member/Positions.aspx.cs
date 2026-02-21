@@ -21,8 +21,8 @@ public partial class V1_Member_Positions : BaseWebForm
 			litPageName.Text = "My Scheduled Positions";
 			ucMemberNavigation.UserId = userId.ToString();
 			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
-			var positions = (from uoep in dc.UserOrganizationEventPositions
-							 join oep in dc.OrganizationEventPositions on uoep.OrganizationEventPositionId equals oep.OrganizationEventPositionId
+			var positions = (from uoep in dc.ClaimedPositions
+							 join oep in dc.OpenPositions on uoep.OrganizationEventPositionId equals oep.OrganizationEventPositionId
 							 join po in dc.Positions on oep.PositionId equals po.PositionId
 							 join oe in dc.OrganizationEvents on oep.OrganizationEventId equals oe.OrganizationEventId
 							 join county in dc.Counties on oe.StagingCountyId equals county.CountyId

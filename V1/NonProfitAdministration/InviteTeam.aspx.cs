@@ -7,6 +7,7 @@ using System.IdentityModel.Metadata;
 using System.Linq;
 using System.Net.Mail;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -83,18 +84,32 @@ public partial class V1_NonProfitAdministration_InviteTeam : BaseWebForm
                 //Get the team name and creator name to send in the email.
                 var organizationInfo = (from p in dc.Profiles
                                         join o in dc.UserOrganizations on p.UserId equals o.UserId
-                                        where p.UserId == userId
-                                        select new { organizationName = o.Organization.Name, p.Firstname, senderName = p.Firstname + " " + p.Lastname }).FirstOrDefault();
+                                        where o.OrganizationId == new Guid(organizationId)
+										select new { organizationName = o.Organization.Name, o.Organization.URLFriendlyName}).FirstOrDefault();
 
-                string senderName				= organizationInfo.senderName;
-				string organizationName			= organizationInfo.organizationName;
-				string firstName				= organizationInfo.Firstname;
+				//Sender information.
+				var profile = (from p in dc.Profiles
+							   where p.UserId == userId
+							   select new { sendersName = p.Firstname + " " + p.Lastname, p.Firstname }).FirstOrDefault();
+
+				string senderName = string.Empty;
+				string firstName = string.Empty;
+				if (profile != null)
+				{
+					senderName = profile.sendersName;
+					firstName = profile.Firstname;
+				}
+
+				string organizationName = organizationInfo.organizationName;
+				string urlFriendlyName = organizationInfo.URLFriendlyName;
 
 				ListDictionary ldEmailBodyReplacements = new ListDictionary();
-				//ldEmailBodyReplacements.Add("<% SenderName %>", senderName);
-				//ldEmailBodyReplacements.Add("<% TeamName %>", organizationName);
 				ldEmailBodyReplacements.Add("<% FirstName %>", firstName);
-				ldEmailBodyReplacements.Add("<% UserOrganizationInviteId %>", UserOrganizationInviteId.ToString());
+				ldEmailBodyReplacements.Add("<% OrganizationName %>", organizationName);
+				ldEmailBodyReplacements.Add("<% URLFriendlyName %>", urlFriendlyName);
+				ldEmailBodyReplacements.Add("<% SenderName %>", senderName);
+				
+
 				string emailFrom = ConfigurationManager.AppSettings["emailFrom"].ToString();
 				string emailFromDisplayName = ConfigurationManager.AppSettings["emailFromDisplayName"].ToString();
 				string emailError = string.Empty;
@@ -103,15 +118,12 @@ public partial class V1_NonProfitAdministration_InviteTeam : BaseWebForm
 					senderName + " Has Invited You To Join " + organizationName,
 					ldEmailBodyReplacements,
 					email,
-					firstName,
+					string.Empty,
 					senderName,
 					emailFrom,
 					"~\\EmailTemplates\\MemberInvitation.html",
 					out emailError
 					);
-
-				//SendEmailInvitations(email, new Guid(organizationId), UserOrganizationInviteId, senderName, organizationName, firstName);
-
 			}
 			//Redirect to setup their website.
 			dc.SubmitChanges();
@@ -119,7 +131,7 @@ public partial class V1_NonProfitAdministration_InviteTeam : BaseWebForm
 			TeamRoles teamRoles = TeamRoleService.GetTeamRoles(userId, new Guid(organizationId), User.IsInRole("Administrator"));
 			if(teamRoles.IsTeamOwner || teamRoles.IsTeamAdministrator || teamRoles.IsSiteAdministrator)
 			{
-				Response.Redirect("/V1/NonProfit/InvitedMembers.aspx?OrganizationId=" + organizationId);
+				Response.Redirect("/V1/NonProfitAdministration/InvitedMembers.aspx?OrganizationId=" + organizationId);
 			}
 			else
 			{

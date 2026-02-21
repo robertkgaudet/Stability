@@ -57,7 +57,7 @@ public partial class V1_NonProfit_TeamRoles : BaseWebForm
 
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -127,10 +127,10 @@ public partial class V1_NonProfit_TeamRoles : BaseWebForm
 		else
 		{
 			var positions = from p in dc.Positions
-							where p.OrganizationId == new Guid(organizationId) 
-							&& p.IsDeleted == false
+							where p.OrganizationId == new Guid(organizationId)
+							&& (p.IsDeleted ?? false) == false // Treat null as false
 							orderby p.Name
-							select new { p.Name, p.PositionId, ProgramId = (Guid?)null };
+							select new { p.Name, p.VolunteerHourlyRatePlaceholder, p.PositionId, ProgramId = (Guid?)null };
 
 			dlPositions.DataSource = positions;
 			dlPositions.DataBind();
@@ -141,15 +141,35 @@ public partial class V1_NonProfit_TeamRoles : BaseWebForm
 	{
 		if (e.Item.ItemType == ListItemType.Item || e.Item.ItemType == ListItemType.AlternatingItem)
 		{
-			HyperLink hypPosition = (HyperLink)e.Item.FindControl("hypPositionId");
+			HyperLink hypPosition = (HyperLink)e.Item.FindControl("hypPosition");
 			HyperLink hypGetTrained = (HyperLink)e.Item.FindControl("hypGetTrained");
+			Label lblRate = (Label)e.Item.FindControl("lblRate");
 
 			RepeaterItem dataItem = (RepeaterItem)e.Item;
 
 			//Total count of items and total cost.
 			string positionName =	(string)DataBinder.Eval(dataItem.DataItem, "Name");
 			Guid positionId		=	(Guid)DataBinder.Eval(dataItem.DataItem, "PositionId");
+			decimal? VolunteerHourlyRatePlaceholder = DataBinder.Eval(dataItem.DataItem, "VolunteerHourlyRatePlaceholder") as decimal?;
+
 			var programId = DataBinder.Eval(e.Item.DataItem, "ProgramId");
+
+			
+			bool isUserIdOwner = IsUserIdOwner(organizationId, userId.ToString());
+			bool isUserTeamAdministrator = IsUserTeamAdministrator(organizationId, userId.ToString());
+
+			if (User.IsInRole("administrator") || isUserIdOwner || isUserTeamAdministrator)
+			{
+				// Format the rate if it has a value, otherwise use "N/A"
+				string rateText = VolunteerHourlyRatePlaceholder.HasValue
+				? string.Format(" <b>(${0:0.00})</b> <span class='small'>*rate visible to admins only</span>", VolunteerHourlyRatePlaceholder.Value)
+				: " <span class='small'>(Rate N/A) *rate visible to admins only</span>";
+
+				// Append the rate text to the position name
+				lblRate.Text = rateText;
+			}
+
+
 
 			hypGetTrained.NavigateUrl = "/V1/NonProfit/TeamRole.aspx?ProgramId=" + programId + "&organizationId=" + organizationId + "&positionId=" + positionId;
 			hypGetTrained.Text = "Get Trained";

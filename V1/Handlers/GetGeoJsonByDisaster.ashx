@@ -34,9 +34,7 @@ public class GetGeoJsonByDisaster: IHttpHandler, IReadOnlySessionState
                     break;
                 case "Community":
                     var communityLocationJson = dc.MapStabilityLocations(
-                        new Guid(keyId),
-                        locTypeId,
-                        statId);
+                        new Guid(keyId));
                     results = ProcessJsonResults(communityLocationJson);
                     break;                
                 case "Critical":

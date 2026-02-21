@@ -110,6 +110,37 @@
             }
         }
 
+		function checkUniqueName(name) {
+			if (name.trim() === '') {
+				// If the textbox is empty, clear the status message
+				$('#friendlyNameStatus').text('');
+				return;
+			}
+
+			$.ajax({
+				type: "POST",
+				url: "/V1/NonProfitAdministration/EditNonProfitCampaign.aspx/IsFriendlyNameUnique", // Replace with your ASP.NET page name
+				data: JSON.stringify({ URLFriendlyCampaignName: name }),
+				contentType: "application/json; charset=utf-8",
+				dataType: "json",
+				success: function (response) {
+
+					if (response.d) {
+						// The name is unique
+						$('#friendlyNameStatus').html('This name is available.').css('color', 'green');
+					} else {
+						// The name is not unique
+						$('#friendlyNameStatus').html('This name is already taken, please enter a new name.').css('color', 'red');
+					}
+				},
+				error: function (xhr, status, error) {
+					console.error("Error: " + error);
+				}
+			});
+		}
+
+
+
 		$(function () {
 
 			$("#form1").validate({
@@ -182,7 +213,34 @@
 				$(this).addClass("i-checks");
 			});
 		});
+
+		document.addEventListener("DOMContentLoaded", function () {
+			var inputField = document.getElementById('<%=txtURLFriendlyCampaignName.ClientID%>');
+
+		inputField.addEventListener("paste", function (event) {
+			// Prevent the default paste behavior
+			event.preventDefault();
+
+			// Get the pasted data
+			var pastedData = (event.clipboardData || window.clipboardData).getData("text");
+
+			// Remove spaces and non-alphanumeric characters
+			var sanitizedData = pastedData.replace(/[^a-zA-Z0-9]/g, "");
+
+			// Set the sanitized value to the input field
+			inputField.value = sanitizedData;
+
+			// Optionally, trigger the `input` event to ensure other handlers are notified
+			inputField.dispatchEvent(new Event("input"));
+		});
+	});
 	</script>
+	<style>
+	#friendlyNameStatus
+	{
+		margin-top:-200px;
+		padding:0px !important ;
+	}</style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
 						<h1>	
@@ -273,14 +331,19 @@
 								<br />
 								<small>No spaces or special characters allowed.</small></label>
 								<div class="col-sm-5">
-									<input type="text" runat="server" onkeypress="return validateAlphaNumericInput(event)" id="txtURLFriendlyCampaignName" class="form-control" placeholder="URL Friendly Cause Name">
+									<input type="text" runat="server" oninput="checkUniqueName(this.value)" onkeypress="return validateAlphaNumericInput(event)" id="txtURLFriendlyCampaignName" class="form-control" placeholder="URL Friendly Cause Name">
 								</div>
+							</div>
+							
+							<div class="form-group">
+								<label class="col-sm-2"></label>
+								<div class="col-sm-5"> <span id="friendlyNameStatus"></span> </div>
 							</div>
 
 							<div class="form-group">
-								<label class="col-sm-2 control-label">Volunteer Per Hour Value</label>
+								<label class="col-sm-2 control-label">Volunteer Per Hour Value $</label>
 								<div class="col-sm-2 m-t-sm">
-									<input type="text" runat="server" maxlength="5" id="txtVolunteerHourValue" onkeypress="return isNumberKey(event)" class="form-control" placeholder="Enter dollars and cents only. 00.00">
+									<input type="text" runat="server" maxlength="5" id="txtVolunteerHourValue" onkeypress="return isNumberKey(event)" class="form-control" placeholder="Enter 00.00">
 								</div>
 							</div>
 

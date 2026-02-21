@@ -66,8 +66,8 @@ public partial class V1_NonProfit_TakeAction : BaseOrganizationWebForm
 		ucDeploymentListCard.OrganizationId = new Guid(organizationId);
 		ucDeploymentListCard.IsActive = true;
 		//LoadCauses(organizationId, inviteSent);
-		hypWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId;
-		hypDemoWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId;
+		hypWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organizationId;
+		hypDemoWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organizationId;
 
 		var organization = (from o in dc.Organizations
 							where o.OrganizationId == new Guid(organizationId)
@@ -80,7 +80,7 @@ public partial class V1_NonProfit_TakeAction : BaseOrganizationWebForm
 			if (!String.IsNullOrEmpty(organization.Logo))
 			{
 				imgLogo.Visible = true;
-				imgLogo.ImageUrl = "/Impactoid/Images/Logos/" + organization.Logo;
+				imgLogo.ImageUrl = "/site/Images/Logos/" + organization.Logo;
 				imgLogo.AlternateText = organization.Name + " Logo";
 			}
 			else
@@ -144,15 +144,21 @@ public partial class V1_NonProfit_TakeAction : BaseOrganizationWebForm
 
 		foreach (var organizationEvent in organizationEvents)
 		{
-			//Get each cause rate and hours.
-			var totalVolunteerHour = dc.GetTotalHoursByCause(organizationEvent.OrganizationEventId).First().Column1;
-			if (totalVolunteerHour != null)
+			// Get each cause's total hours and calculate value.
+			var result = dc.GetTotalHoursByCause(organizationEvent.OrganizationEventId).FirstOrDefault();
+
+			if (result != null && result.TotalHours.HasValue)
 			{
-				totalVolunteerHours += Convert.ToInt32(totalVolunteerHour);
-				causeVolunteerValue += (Convert.ToInt32(totalVolunteerHour) * organizationEvent.VolunteerHourlyRate);
-				totalCauseVolunteerValue += causeVolunteerValue;
+				int roundedHours = Convert.ToInt32(Math.Floor(result.TotalHours.Value));
+				decimal hourlyRate = organizationEvent.VolunteerHourlyRate ?? 0m;
+				decimal value = roundedHours * hourlyRate;
+
+				totalVolunteerHours += roundedHours;
+				causeVolunteerValue += value;
+				totalCauseVolunteerValue += value;
 			}
 		}
+
 		CultureInfo culture = new CultureInfo("en-US");
 		lblOffset.Text = string.Format(culture, "{0:C}", totalCauseVolunteerValue);
 		lblHours.Text = string.Format(culture, "{0:N0}", totalVolunteerHours);

@@ -65,6 +65,7 @@
 	</style>
 	<script>
 		var userId = '<%=_userId%>';
+		var organizationId = '<%=organizationId%>';
 		var customItems = []; // To store new terms entered by the user
 		var selectedItems = [];
 
@@ -237,7 +238,8 @@
 						data: {
 							method: "GetSuggestions",
 							term: request.term,
-							userId: userId
+							userId: userId,
+							organizationId: organizationId
 						},
 						success: function (data) {
 							try {
@@ -409,7 +411,15 @@
 				$('#selected-dates').append(monthDiv);
 			}
 		}
-    </script>
+
+		function validateHourlyRate(input) {
+			// Allow only numbers and a single decimal point
+			input.value = input.value.replace(/[^0-9.]/g, ''); // Remove invalid characters
+			if ((input.value.match(/\./g) || []).length > 1) {
+				input.value = input.value.substring(0, input.value.lastIndexOf('.')); // Allow only one decimal point
+			}
+		}
+	</script>
 	<style>
 		.date-div {
 			background-color: #B490DA; /* Bootstrap warning color */
@@ -523,6 +533,12 @@
 									<input type="text" name="leaveTime[]" class="form-control" value="03:00PM" style="width:95px !important;">
 								</div>
 							</div>
+						</div>
+					</div>
+					<div class="col-xs-12 col-sm-1">
+						<div class="input-group m-b">
+							<span class="input-group-addon">Hourly Rate:</span>
+							<input type="text" name="volunteerHourlyRate[]" oninput="validateHourlyRate(this)" required maxlength="6" class="form-control input-volunteer-hourly-rate" placeholder="0.00" style="width:80px !important;" />
 						</div>
 					</div>
 					<div class="row">

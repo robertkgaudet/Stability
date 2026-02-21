@@ -10,6 +10,7 @@ using System.Web.Security;
 using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Twilio.Rest.Api.V2010.Account.Usage.Record;
 
 public partial class MasterPages_Homer : System.Web.UI.MasterPage
 {
@@ -32,9 +33,7 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
     public string _organizationEventId = string.Empty;
     public string _organizationId = string.Empty;
     public string _volunteerTypes;
-    public string _timeActive = "false";
     public string _cause = string.Empty;
-    public string _noCause = "false";
     public Guid userId = Guid.NewGuid();
     public string _showUserActionModal = string.Empty;
     public string communityUpdated = "grey";
@@ -138,10 +137,6 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
                 notificationCounting = unreadCount.ToString();
                 notificationCounts.Text = unreadCount > 0 ? unreadCount.ToString() : string.Empty;
             }
-            else
-            {
-                int unreadCount = 0;
-            }
         }
 
 		divFeed.Visible = false;
@@ -153,11 +148,6 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
 
 		if (HttpContext.Current.User.Identity.IsAuthenticated)
         {
-            bool hasTeam = false;
-            bool hasDeployment = false;
-            bool hasPortal = false;
-
-
 			divFeed.Visible = true;
 			divProfile.Visible = true;
 			divTeam.Visible = true;
@@ -165,12 +155,12 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
 			divSearch.Visible =  true;
 			if(!_hideHeader)
 			divMessages.Visible = true;
+			divLogout.Visible = true;
 
 			userId = new Guid(Membership.GetUser().ProviderUserKey.ToString());
             string profilePhotoFolder = System.Configuration.ConfigurationManager.AppSettings["profilePhotoFolder"].ToString();
             divSettings.Visible = true;
             divLogin.Visible = false;
-
 			//Load users groups.
 
 			BindUserGroups();
@@ -223,17 +213,6 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
                 }
             }
 
-
-
-            var volunteerTypes = from vt in dc.TaskTypes
-                                 orderby vt.Name
-                                 select vt;
-
-            foreach (var volunteerType in volunteerTypes)
-            {
-                _volunteerTypes += "<li id=\"" + volunteerType.TaskTypeId + "\"><a href=\"#\"><i class=\"pe-7s-id\"></i> " + volunteerType.Name.ToUpper() + "</a></li>" + Environment.NewLine;
-            }
-            litVolunteerType.Text = _volunteerTypes;
             var profile = (from p in dc.Profiles
                            where p.UserId == userId
                            select new { p }).SingleOrDefault();
@@ -242,20 +221,24 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
 
 			var orgUser = (from o in dc.Organizations
 						  join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId
-						  where uo.UserId == userId && (uo.Status == (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending)
+						  where uo.UserId == userId && uo.IsPrimary == true && (uo.Status == (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending)
                           orderby uo.IsPrimary, o.CreatedOn descending
-                          select new { o.Name, o.OrganizationId }).Take(1).SingleOrDefault();
+                          select new { o.Name, o.OrganizationId, o.URLFriendlyName }).Take(1).SingleOrDefault();
 
             if (orgUser != null)
             {
-                hasTeam = true;
                 _organizationId = orgUser.OrganizationId.ToString();
-                linkDeployment.HRef = "/V1/NonProfit/Deployments.aspx?organizationId=" + _organizationId;
                 teamUpdated = "yellowgreen";
                 hypActionPage.NavigateUrl = "/V1/NonProfit/ActivityDashboard.aspx?organizationId=" + _organizationId;
+				hypImpactBrief.NavigateUrl = "/SituationReport/" + orgUser.URLFriendlyName + "/" + DateTime.Today.ToString("yyyy-MM-dd");
+				hypImpactBrief2.NavigateUrl = "/SituationReport/" + orgUser.URLFriendlyName + "/" + DateTime.Today.ToString("yyyy-MM-dd");
+				hypMobileTodaysDeploymentBoard.NavigateUrl = "/DeploymentBoard/" + orgUser.URLFriendlyName + "/" + DateTime.Today.ToString("yyyy-MM-dd");
+				hypTodaysDeploymentBoard.NavigateUrl = "/DeploymentBoard/" + orgUser.URLFriendlyName + "/" + DateTime.Today.ToString("yyyy-MM-dd");
+				hypVolunteerOpenings2.NavigateUrl = "/Openings/" + orgUser.URLFriendlyName;
+				hypVolunteerOpenings.NavigateUrl = "/Openings/" + orgUser.URLFriendlyName;
 
-                //Person is owner of a non-profit.
-                litNonProfitName.Visible = true;
+				//Person is owner of a non-profit.
+				litNonProfitName.Visible = true;
                 hypNonProfit.Text = orgUser.Name;
                 hypNonProfit.NavigateUrl = "/V1/NonProfit/Stream.aspx?organizationId=" + _organizationId;
 
@@ -277,7 +260,8 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
             }
             else
             {
-                divNoTeamGuidance.Visible = true;
+				//Not on a team, can't track time.
+				divNoTeamGuidance.Visible = true;
                 hypInviteTeamMembers.Visible = false;
                 hypNonProfit.Visible = false;
                 litNonProfitName.Visible = false;
@@ -326,46 +310,25 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
                 calendarUpdated = "yellowgreen";
             }
 
-            //Has the user selected a cause?
+            //List causes on assistant.
             var userOrganizationEvents = from uoe in dc.UserOrganizationEvents
                                          join oe in dc.OrganizationEvents on uoe.OrganizationEventId equals oe.OrganizationEventId
                                          join c in dc.Counties on oe.StagingCountyId equals c.CountyId
-                                         where uoe.UserId == userId && uoe.DeactivatedOn == null
+                                         where uoe.UserId == userId 
+										 && uoe.DeactivatedOn == null
+										 && oe.IsActive == true
                                          orderby uoe.CreatedOn descending
                                          select new { uoe, oe, c };
 
-            var causes = from oe in dc.OrganizationEvents
-                         where oe.IsActive == true
-                         orderby oe.CreatedOn descending
-                         select oe;
-
-            foreach (var cause in causes)
-            {
-                deploymentUpdated = "yellowgreen";
-                _cause += "<li id=\"" + cause.OrganizationEventId + "\"><a href=\"#\"><i class=\"fa fa-globe\"></i> " + cause.CampaignName + "</a></li>" + Environment.NewLine;
-            }
-            litCause.Text = _cause;
-            litCauseB.Text = _cause;
-
-            lblCause.Text = "Choose a Deployment to track your time.";
             string myCauseList = string.Empty;
             if (userOrganizationEvents.Count() == 0)
             {
                 //NO CAUSE
-                _noCause = "true";
                 divNoDeploymentGuidance.Visible = true;
                 litMyCausesslabel.Visible = false;
             }
             else
             {
-                hasDeployment = true;
-                //TIMESHEET
-                deploymentUpdated = "yellowgreen";
-                lblCause.Text = "<strong>Your Deployment: </strong>" + userOrganizationEvents.Take(1).SingleOrDefault().oe.CampaignName;
-                _userOrganizationEventId = userOrganizationEvents.Take(1).SingleOrDefault().uoe.UserOrganizationEventId.ToString();
-                lblCountyState.Text = userOrganizationEvents.Take(1).SingleOrDefault().c.State + ", (" + userOrganizationEvents.Take(1).SingleOrDefault().c.Name + " County)";
-                litCountyHeader.Text = userOrganizationEvents.Take(1).SingleOrDefault().c.Name + " County";
-
                 foreach (var userOrganizationEvent in userOrganizationEvents)
                 {
                     //List their causes on the Assistant Button.
@@ -374,32 +337,42 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
             }
             litMyCauses.Text = myCauseList;
 
-            var timesheet = (from t in dc.Timesheets
-                             where t.UserId == userId
-                             orderby t.TimeIn descending
-                             select t).Take(1).SingleOrDefault();
 
-            if (timesheet != null)
-            {
-                //Update the Active Status button.
-                if (timesheet.TimeIn.Date > DateTime.Today && timesheet.TimeOut == null)
-                {
-                    //user forgot to logout, log them out at midnight on the day they forgot.
-                    TimeSpan midnight = new TimeSpan(23, 59, 0);
-                    string missingDateTime = timesheet.TimeIn.Date.ToLongDateString();
-                    timesheet.TimeOut = timesheet.TimeIn.Date + midnight;
-                    dc.SubmitChanges();
-                }
+			//Update any of the users timesheets that have gone past midnight with 8 hours.
+			var timesheets = (from t in dc.Timesheets
+							  where t.UserId == userId && t.TimeIn.Date < DateTime.Today && t.TimeOut == null
+							  orderby t.TimeIn ascending
+							  select t).ToList();
 
-                //is user logged in.
-                if (timesheet.TimeOut == null && timesheet.TimeIn > DateTime.Now.AddDays(-1))
-                {
-                    //show all of the sign out info;
-                    _timeActive = "true";
-                }
-            }
+			if (timesheets.Any())
+			{
+				// Define the maximum number of hours allowed past TimeIn
+				int maxHours = 8; // Adjust this value as needed
+				TimeSpan maxDuration = TimeSpan.FromHours(maxHours);
 
-            string virtualPath;
+				foreach (var timesheet in timesheets)
+				{
+					// Calculate the maximum allowed TimeOut
+					DateTime maxAllowedTimeOut = timesheet.TimeIn + maxDuration;
+
+					// Ensure TimeOut does not exceed midnight
+					DateTime midnight = timesheet.TimeIn.Date.AddDays(1).AddTicks(-1);
+					timesheet.TimeOut = maxAllowedTimeOut > midnight ? midnight : maxAllowedTimeOut;
+					timesheet.EditedOn = DateTime.Now;
+					timesheet.EditedBy = userId;
+					if(!String.IsNullOrEmpty(_organizationId))
+					{ 
+						timesheet.OrganizationId = new Guid(_organizationId);
+					}
+				}
+
+				// Save all changes to the database
+				dc.SubmitChanges();
+			}
+
+
+
+			string virtualPath;
             //List nonprofits a user volunteers for.
             var profileImage = (from ph in dc.ProfilePhotos
                                 join p in dc.Photos on ph.PhotoId equals p.PhotoId
@@ -546,7 +519,6 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
             }
             else
             {
-
                 if (Session["FirstLoad"] == null)
                 {
                     // If it doesn't exist, set it to true
@@ -578,7 +550,7 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
                 resourcesUpdated = "yellowgreen";
             }
 
-            if (calendarUpdated == "yellowgreen" && communityUpdated == "yellowgreen" && skillsUpdated == "yellowgreen" && resourcesUpdated == "yellowgreen" && teamUpdated == "yellowgreen" && deploymentUpdated == "yellowgreen")
+            if (calendarUpdated == "yellowgreen" && /*communityUpdated == "yellowgreen" &&*/ skillsUpdated == "yellowgreen" && resourcesUpdated == "yellowgreen" && teamUpdated == "yellowgreen" /*&& deploymentUpdated == "yellowgreen"*/)
             {
                 _showUserActionModal = "";
             }
@@ -587,7 +559,6 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
         {
             //User is not signed in.
             _showUserActionModal = "";
-            timeButtons.Visible = false;
             myDisastersButton.Visible = false;
         }
         if (HttpContext.Current.User.IsInRole("Administrator") || HttpContext.Current.User.IsInRole("Vetting"))
@@ -617,7 +588,7 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
 
 			if (!string.IsNullOrEmpty(organizationTeamLogo))
 			{
-				string virtualPath = "/Impactoid/Images/Logos/" + organizationTeamLogo;
+				string virtualPath = "/site/Images/Logos/" + organizationTeamLogo;
 				string physicalPath = Server.MapPath(virtualPath);
 
 				if (System.IO.File.Exists(physicalPath))

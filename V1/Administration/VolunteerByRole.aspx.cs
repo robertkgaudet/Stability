@@ -28,6 +28,7 @@ public partial class V1_Administration_VolunteerByRole : System.Web.UI.Page
 						join m in dc.aspnet_Memberships on s.UserId equals m.UserId
                         join u in dc.aspnet_Users on s.UserId equals u.UserId
 						join r in dc.aspnet_UsersInRoles on s.UserId equals r.UserId
+						where m.IsApproved == true
 						orderby m.CreateDate ascending
 						select new { s.ProfileNumber, u.UserName, s.UserId, s.Firstname, s.Lastname, r.RoleId, s.PhoneNumber, m.LoweredEmail };
 		

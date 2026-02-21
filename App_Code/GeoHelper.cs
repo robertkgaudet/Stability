@@ -16,6 +16,7 @@ public static class GeoHelper
 	{
 		using (var client = new HttpClient())
 		{
+			try { 
 			client.DefaultRequestHeaders.Add("User-Agent", "Stability/1.0 (robgaudet@Stability.org)");
 
 			string url = string.Format(
@@ -50,7 +51,9 @@ public static class GeoHelper
 				Longitude = lon,
 				Zip = zip
 			};
+			}
+			catch(Exception ex)
+			{ return null; }
 		}
 	}
-
 }

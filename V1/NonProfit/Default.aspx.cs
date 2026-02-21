@@ -43,14 +43,13 @@ public partial class V1_NonProfit_Default : BaseWebForm
 		//BEGIN HEADER PROPERTIES
 		////////////////////////
 
-		urlFriendlyName = Request.QueryString["urlFriendlyName"];
-		organizationId = Request.QueryString["organizationId"];
-
         string causePhotoFolder = System.Configuration.ConfigurationManager.AppSettings["causePhotoFolder"].ToString();
         _coverImage = causePhotoFolder + "businesscoverimage.png";
 
         CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 
+		urlFriendlyName = Request.QueryString["urlFriendlyName"];
+		organizationId = Request.QueryString["organizationId"];
 		if(!String.IsNullOrEmpty(urlFriendlyName))
 		{
 			//Get and set the org id.
@@ -158,7 +157,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
 
             if (!string.IsNullOrEmpty(organization.LogoSquare))
             {
-                string virtualPath_square = "/Impactoid/Images/Logos/" + organization.LogoSquare;
+                string virtualPath_square = "/site/Images/Logos/" + organization.LogoSquare;
                 string physicalPath_square = Server.MapPath(virtualPath_square);
 
                 if (System.IO.File.Exists(physicalPath_square))
@@ -467,7 +466,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
 
                 if (userOrg != null)
                 {
-                     int previousStatus = userOrg.Status;
+                     int previousStatus = (int)userOrg.Status;
                     
                         if (userHistory != null)
                         {
@@ -536,7 +535,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
         }
         Response.Redirect(Request.RawUrl);
     }
-    protected void jointheteam_Click(object sender, EventArgs e)
+    protected void lbVolunteer_Click(object sender, EventArgs e)
     {
         if (!User.Identity.IsAuthenticated)
         {
@@ -576,6 +575,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
 
                     if (userOrg == null)
                     {
+						//User is not yet a member, add them.
                         userOrg = new UserOrganization
                         {
                             UserOrganizationId = Guid.NewGuid(),
@@ -594,12 +594,12 @@ public partial class V1_NonProfit_Default : BaseWebForm
                     }
                     else
                     {
+						//Put them back into pending mode.
                         previousStatus = userOrg.Status;
                         userOrg.Status = (int)RequestStatus.Pending;
                         userHistory = dc.UserOrganizationHistories
                                   .FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
                     }
-
 
                     if (userHistory == null)
                     {
@@ -674,6 +674,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
                     var userEmail = (from m in dc.aspnet_Memberships
                                      where m.UserId == adminUserId
                                      select m.Email).FirstOrDefault();
+
                     BaseWebForm.AddNotifications(
                         NotificationType.Like,
                         FeatureTypeEnum.TeamRequest,
@@ -684,6 +685,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
                         organizationId,
                         new Guid(organizationId)
                     );
+
                     ListDictionary ldEmailBodyReplacements = new ListDictionary
                 {
                     { "##UserName##", userName },

@@ -31,9 +31,14 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 	public string _badgeTOPStatus = "fa-pending-color";
 	public string faIdBadgeClick = string.Empty;
     public string _teamLogo = string.Empty;
+	public Guid primaryOrganizationId = Guid.Empty;
 	public string rankTooltip { get; set; }
 	protected void Page_Load(object sender, EventArgs e)
 	{
+		if(String.IsNullOrEmpty(_userId))
+		{
+			Response.Redirect("/SignIn");
+		}
 		//string causePhotoFolder			= System.Configuration.ConfigurationManager.AppSettings["causePhotoFolder"].ToString();
 		string profilePhotoFolder		= System.Configuration.ConfigurationManager.AppSettings["profilePhotoFolder"].ToString();
 		string coverPhotoFolder			= System.Configuration.ConfigurationManager.AppSettings["causePhotoFolder"].ToString();
@@ -70,28 +75,55 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 
 		var userId = new Guid(_userId);
 
+		//var orgUser = (from o in dc.Organizations
+		//			   join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId into orgUsers
+		//			   from uo in orgUsers.Where(x => x.UserId == userId).DefaultIfEmpty()
+		//			   where o.OwnerId == userId || (uo != null && uo.UserId == userId)
+		//			   let isOwner = o.OwnerId == userId
+		//			   let isPrimary = (uo != null && (uo.IsPrimary ?? false))
+		//			   let showLogo = (uo != null && (uo.ShowTeamLogo ?? false))
+		//			   let priority = isOwner ? 0 : (isPrimary ? 1 : 2)
+		//			   select new
+		//			   {
+		//				   o.OrganizationId,
+		//				   o.URLFriendlyName,
+		//				   o.Name,
+		//				   o.LogoSquare,
+		//				   ShowTeamLogo = showLogo ? 1 : 0,
+		//				   Priority = priority,
+		//				   Created = o.CreatedOn,
+		//				   isPrimary
+		//			   })
+		//					   .OrderBy(x => x.Priority)
+		//					   .ThenBy(x => x.Created)
+		//					   .Take(1)
+		//					   .SingleOrDefault();
+
 		var orgUser = (from o in dc.Organizations
-							   join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId into orgUsers
-							   from uo in orgUsers.Where(x => x.UserId == userId).DefaultIfEmpty()
-							   where o.OwnerId == userId || (uo != null && uo.UserId == userId)
-							   let isOwner = o.OwnerId == userId
-							   let isPrimary = (uo != null && (uo.IsPrimary ?? false))
-							   let showLogo = (uo != null && (uo.ShowTeamLogo ?? false))
-							   let priority = isOwner ? 0 : (isPrimary ? 1 : 2)
-							   select new
-							   {
-								   o.OrganizationId,
-								   o.URLFriendlyName,
-								   o.Name,
-								   o.LogoSquare,
-								   ShowTeamLogo = showLogo ? 1 : 0,
-								   Priority = priority,
-								   Created = o.CreatedOn
-							   })
-							   .OrderBy(x => x.Priority)
-							   .ThenBy(x => x.Created)
-							   .Take(1)
-							   .SingleOrDefault();
+					   join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId into orgUsers
+					   from uo in orgUsers.Where(x => x.UserId == userId).DefaultIfEmpty()
+					   where (uo != null && uo.UserId == userId) || o.OwnerId == userId
+					   let isPrimary = (uo != null && uo.IsPrimary == true)
+					   let isOwner = o.OwnerId == userId
+					   let joinedOn = uo != null ? (DateTime?)uo.CreatedOn : null
+					   let priority = isPrimary ? 0 : (isOwner ? 1 : 2)
+					   select new
+					   {
+						   o.OrganizationId,
+						   o.URLFriendlyName,
+						   o.Name,
+						   o.LogoSquare,
+						   ShowTeamLogo = uo != null && (uo != null && uo.ShowTeamLogo) ? 1 : 0,
+						   Priority = priority,
+						   Created = o.CreatedOn,
+						   JoinedOn = joinedOn,
+						   isPrimary
+					   })
+					   .OrderBy(x => x.Priority)
+					   .ThenByDescending(x => x.JoinedOn ?? new DateTime(1753, 1, 1))
+					   .ThenBy(x => x.Created)
+					   .FirstOrDefault();
+
 
 		if (orgUser != null)
 		{
@@ -109,6 +141,8 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 
 			litTeamBreak.Text = "<br />";
 			hypTeam.Visible				= true;
+
+			primaryOrganizationId = orgUser.OrganizationId;
 		}
 		else
 		{
@@ -150,7 +184,7 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 		if(!String.IsNullOrEmpty(_userId))
 		{ 
 			//Get the users rank information.
-			Stability.UserRank userRank = Stability.UserRank.Load(new Guid(_userId), null);
+			Stability.UserRank userRank = Stability.UserRank.Load(new Guid(_userId), primaryOrganizationId);
 			if (userRank != null)
 			{
 				litUserRank.Text = userRank.GetRankSummary();

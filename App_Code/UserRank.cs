@@ -36,6 +36,11 @@ namespace Stability
 
 		public static UserRank Load(Guid userId, Guid? organizationId = null)
 		{
+			if (organizationId == Guid.Empty)
+			{
+				organizationId = null;
+			}
+
 			using (var dc = new CrowdReliefDBDataContext())
 			{
 				var ranking = (from r in dc.OrganizationUserRankings

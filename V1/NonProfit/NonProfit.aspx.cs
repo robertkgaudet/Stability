@@ -43,7 +43,7 @@ public partial class V1_NonProfit_NonProfit : BaseOrganizationWebForm
 			hypLogo.NavigateUrl = "/V1/NonProfit/Default.aspx?organizationId=" + organizationId;
 			if (!String.IsNullOrEmpty(organization.Logo))
 			{	imgLogo.Visible = true;
-				imgLogo.ImageUrl = "/Impactoid/Images/Logos/" + organization.Logo;
+				imgLogo.ImageUrl = "/site/Images/Logos/" + organization.Logo;
 				imgLogo.AlternateText = organization.Name + " Logo";
 			}
 			else
@@ -235,22 +235,22 @@ public partial class V1_NonProfit_NonProfit : BaseOrganizationWebForm
 			{
 				lbImpactoidWebsite.Visible = true;
 				divSubscribeToWebsite.Visible = false;
-				string url = !String.IsNullOrEmpty(organization.URLFriendlyName) ? "/Impactoid/CommunityPage.aspx?organizationName=" + organization.URLFriendlyName : "/Impactoid/CommunityPage.aspx?organizationId=" + organization.OrganizationId;
-				lbImpactoidWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organization.OrganizationId;// url;
+				string url = !String.IsNullOrEmpty(organization.URLFriendlyName) ? "/site/Default.aspx?organizationName=" + organization.URLFriendlyName : "/Site/Default.aspx?organizationId=" + organization.OrganizationId;
+				lbImpactoidWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organization.OrganizationId;// url;
 			}
 			else
 			{
 				lbImpactoidWebsite.Visible = false;
 				divSubscribeToWebsite.Visible = true;
-				hypDemoWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organizationId;
+				hypDemoWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organizationId;
 			}
 
 			if (User.IsInRole("Administrator"))
 			{
 				lbImpactoidWebsite.Visible = true;
 				divSubscribeToWebsite.Visible = true;
-				string url = !String.IsNullOrEmpty(organization.URLFriendlyName) ? "/Impactoid/CommunityPage.aspx?organizationName=" + organization.URLFriendlyName : "/Impactoid/CommunityPage.aspx?organizationId=" + organization.OrganizationId;
-				lbImpactoidWebsite.NavigateUrl = "/Impactoid/CommunityPage.aspx?organizationId=" + organization.OrganizationId;// url;
+				string url = !String.IsNullOrEmpty(organization.URLFriendlyName) ? "/site/Default.aspx?organizationName=" + organization.URLFriendlyName : "/Impactoid/CommunityPage.aspx?organizationId=" + organization.OrganizationId;
+				lbImpactoidWebsite.NavigateUrl = "/site/Default.aspx?organizationId=" + organization.OrganizationId;// url;
 			}
 
 			activityPageLink = "/V1/NonProfit/Default.aspx?organizationId=" + organization.OrganizationId;

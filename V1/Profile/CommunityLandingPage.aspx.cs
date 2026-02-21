@@ -34,7 +34,7 @@ public partial class V1_Profile_CommunityLandingPage : BaseWebForm
 						//Get the statecode
 
 						stateCode = (from s in dc.USStates
-										 where s.Name == userInfo.State
+										 where s.Name == userInfo.State || s.Code == userInfo.State
 										 select s.Code).Take(1).SingleOrDefault();
 
 						city = userInfo.City;

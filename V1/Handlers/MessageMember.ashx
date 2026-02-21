@@ -41,7 +41,8 @@ public class MessageMember : IHttpHandler, IReadOnlySessionState
 			string teamName         = data.teamName;
 			string senderName       = data.senderName;
 			string organizationId   = data.organizationId;
-			SendMessage(recipientsEmail, recipientsName, teamName, message, organizationId, senderName, out errorMessage);
+			string URLFriendlyName  = data.URLFriendlyName;
+			SendMessage(recipientsEmail, recipientsName, teamName, message, URLFriendlyName, organizationId, senderName, out errorMessage);
 			if(!string.IsNullOrEmpty(errorMessage))
 			{
 				throw new Exception();
@@ -78,9 +79,10 @@ public class MessageMember : IHttpHandler, IReadOnlySessionState
 		public string teamName { get; set; }
 		public string senderName { get; set; }
 		public string organizationId { get; set; }
+		public string URLFriendlyName { get; set; }
 	}
 
-	protected void SendMessage(string recipientsEmail, string recipientsName, string teamName, string message, string organizationId, string senderName, out string error)
+	protected void SendMessage(string recipientsEmail, string recipientsName, string teamName, string message, string URLFriendlyName, string organizationId, string senderName, out string error)
 	{
 		error = string.Empty;
 		//Make sure and update the email sent information.
@@ -94,6 +96,8 @@ public class MessageMember : IHttpHandler, IReadOnlySessionState
 			ldEmailBodyReplacements.Add("<% TeamName %>", teamName);
 			ldEmailBodyReplacements.Add("<% RecipientsName %>", recipientsName);
 			ldEmailBodyReplacements.Add("<% OrganizationId %>", organizationId);
+			ldEmailBodyReplacements.Add("<% URLFriendlyName %>", URLFriendlyName);
+				
 			ldEmailBodyReplacements.Add("<% Message %>", message);
 			ldEmailBodyReplacements.Add("<% SenderName %>", senderName);
 
@@ -105,8 +109,9 @@ public class MessageMember : IHttpHandler, IReadOnlySessionState
 
 			MailMessage mail = mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, new System.Web.UI.Control());
 			mail.From = new MailAddress(emailFrom, emailFromDisplayName);
-			MailAddress bcc = new MailAddress("robgaudet@gocajunnavy.org");
+			MailAddress bcc = new MailAddress("robgaudet@groundforce.ngo");
 			mail.Bcc.Add(bcc);
+            mail.Bcc.Add(new MailAddress("support@Stability.org", "Inter-Member Messaging"));
 
 			SmtpClient client = new SmtpClient("smtp.sendgrid.net");
 			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;

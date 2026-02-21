@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Services;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -130,6 +131,16 @@ public partial class V1_NonProfitAdministration_EditNonProfitCampaign : BaseOrga
 		divForm.Visible = true;
 		hypLinkToCampaign.NavigateUrl = "/Cause/" + organizationEvent.oe.URLFriendlyCampaignName;
 		hypLinkToCampaign.Text = " Visit your campaign page " + organizationEvent.oe.CampaignName;
+	}
+	
+	[WebMethod]
+	public static bool IsFriendlyNameUnique(string URLFriendlyCampaignName)
+	{
+		using (var dc = new CrowdReliefDBDataContext())
+		{
+			// Check if the URLFriendlyCampaignName already exists
+			return !dc.OrganizationEvents.Any(o => o.URLFriendlyCampaignName == URLFriendlyCampaignName);
+		}
 	}
 
 	protected void btnSubmit_Click(object sender, EventArgs e)

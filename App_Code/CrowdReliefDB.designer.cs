@@ -113,15 +113,6 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertUserUserRelationship(UserUserRelationship instance);
   partial void UpdateUserUserRelationship(UserUserRelationship instance);
   partial void DeleteUserUserRelationship(UserUserRelationship instance);
-  partial void InsertUserHousing(UserHousing instance);
-  partial void UpdateUserHousing(UserHousing instance);
-  partial void DeleteUserHousing(UserHousing instance);
-  partial void InsertUserQualifier(UserQualifier instance);
-  partial void UpdateUserQualifier(UserQualifier instance);
-  partial void DeleteUserQualifier(UserQualifier instance);
-  partial void InsertUserSliderTick(UserSliderTick instance);
-  partial void UpdateUserSliderTick(UserSliderTick instance);
-  partial void DeleteUserSliderTick(UserSliderTick instance);
   partial void InsertArticle(Article instance);
   partial void UpdateArticle(Article instance);
   partial void DeleteArticle(Article instance);
@@ -263,9 +254,6 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertUserDonation(UserDonation instance);
   partial void UpdateUserDonation(UserDonation instance);
   partial void DeleteUserDonation(UserDonation instance);
-  partial void InsertUserBasicNeed(UserBasicNeed instance);
-  partial void UpdateUserBasicNeed(UserBasicNeed instance);
-  partial void DeleteUserBasicNeed(UserBasicNeed instance);
   partial void InsertProfileAddress(ProfileAddress instance);
   partial void UpdateProfileAddress(ProfileAddress instance);
   partial void DeleteProfileAddress(ProfileAddress instance);
@@ -293,9 +281,6 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertEventState(EventState instance);
   partial void UpdateEventState(EventState instance);
   partial void DeleteEventState(EventState instance);
-  partial void InsertTimesheet(Timesheet instance);
-  partial void UpdateTimesheet(Timesheet instance);
-  partial void DeleteTimesheet(Timesheet instance);
   partial void InsertUserOrganizationEvent(UserOrganizationEvent instance);
   partial void UpdateUserOrganizationEvent(UserOrganizationEvent instance);
   partial void DeleteUserOrganizationEvent(UserOrganizationEvent instance);
@@ -308,9 +293,6 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertOrganizationEventPhoto(OrganizationEventPhoto instance);
   partial void UpdateOrganizationEventPhoto(OrganizationEventPhoto instance);
   partial void DeleteOrganizationEventPhoto(OrganizationEventPhoto instance);
-  partial void InsertUserEvent(UserEvent instance);
-  partial void UpdateUserEvent(UserEvent instance);
-  partial void DeleteUserEvent(UserEvent instance);
   partial void InsertResource(Resource instance);
   partial void UpdateResource(Resource instance);
   partial void DeleteResource(Resource instance);
@@ -335,27 +317,15 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertPostImage(PostImage instance);
   partial void UpdatePostImage(PostImage instance);
   partial void DeletePostImage(PostImage instance);
-  partial void InsertUserUser(UserUser instance);
-  partial void UpdateUserUser(UserUser instance);
-  partial void DeleteUserUser(UserUser instance);
   partial void InsertUserUserStatus(UserUserStatus instance);
   partial void UpdateUserUserStatus(UserUserStatus instance);
   partial void DeleteUserUserStatus(UserUserStatus instance);
   partial void InsertEventType(EventType instance);
   partial void UpdateEventType(EventType instance);
   partial void DeleteEventType(EventType instance);
-  partial void InsertUserOrganizationEventPosition(UserOrganizationEventPosition instance);
-  partial void UpdateUserOrganizationEventPosition(UserOrganizationEventPosition instance);
-  partial void DeleteUserOrganizationEventPosition(UserOrganizationEventPosition instance);
   partial void InsertOrganizationEventPositionDate(OrganizationEventPositionDate instance);
   partial void UpdateOrganizationEventPositionDate(OrganizationEventPositionDate instance);
   partial void DeleteOrganizationEventPositionDate(OrganizationEventPositionDate instance);
-  partial void InsertOrganizationEventPosition(OrganizationEventPosition instance);
-  partial void UpdateOrganizationEventPosition(OrganizationEventPosition instance);
-  partial void DeleteOrganizationEventPosition(OrganizationEventPosition instance);
-  partial void InsertOrganizationEvent(OrganizationEvent instance);
-  partial void UpdateOrganizationEvent(OrganizationEvent instance);
-  partial void DeleteOrganizationEvent(OrganizationEvent instance);
   partial void InsertLocationProfile(LocationProfile instance);
   partial void UpdateLocationProfile(LocationProfile instance);
   partial void DeleteLocationProfile(LocationProfile instance);
@@ -371,18 +341,12 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertOrganizationCase(OrganizationCase instance);
   partial void UpdateOrganizationCase(OrganizationCase instance);
   partial void DeleteOrganizationCase(OrganizationCase instance);
-  partial void InsertPosition(Position instance);
-  partial void UpdatePosition(Position instance);
-  partial void DeletePosition(Position instance);
   partial void InsertProgramPosition(ProgramPosition instance);
   partial void UpdateProgramPosition(ProgramPosition instance);
   partial void DeleteProgramPosition(ProgramPosition instance);
   partial void InsertProgramVideoLink(ProgramVideoLink instance);
   partial void UpdateProgramVideoLink(ProgramVideoLink instance);
   partial void DeleteProgramVideoLink(ProgramVideoLink instance);
-  partial void InsertVideoLink(VideoLink instance);
-  partial void UpdateVideoLink(VideoLink instance);
-  partial void DeleteVideoLink(VideoLink instance);
   partial void InsertPaymentConfiguration(PaymentConfiguration instance);
   partial void UpdatePaymentConfiguration(PaymentConfiguration instance);
   partial void DeletePaymentConfiguration(PaymentConfiguration instance);
@@ -413,9 +377,6 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertPost(Post instance);
   partial void UpdatePost(Post instance);
   partial void DeletePost(Post instance);
-  partial void InsertOrganization(Organization instance);
-  partial void UpdateOrganization(Organization instance);
-  partial void DeleteOrganization(Organization instance);
   partial void InsertCity(City instance);
   partial void UpdateCity(City instance);
   partial void DeleteCity(City instance);
@@ -440,22 +401,96 @@ public partial class CrowdReliefDBDataContext : System.Data.Linq.DataContext
   partial void InsertUserOrganizationHistory(UserOrganizationHistory instance);
   partial void UpdateUserOrganizationHistory(UserOrganizationHistory instance);
   partial void DeleteUserOrganizationHistory(UserOrganizationHistory instance);
-  partial void InsertUserOrganization(UserOrganization instance);
-  partial void UpdateUserOrganization(UserOrganization instance);
-  partial void DeleteUserOrganization(UserOrganization instance);
   partial void InsertOrganizationUserRanking(OrganizationUserRanking instance);
   partial void UpdateOrganizationUserRanking(OrganizationUserRanking instance);
   partial void DeleteOrganizationUserRanking(OrganizationUserRanking instance);
   partial void InsertOrganizationRankingConfig(OrganizationRankingConfig instance);
   partial void UpdateOrganizationRankingConfig(OrganizationRankingConfig instance);
   partial void DeleteOrganizationRankingConfig(OrganizationRankingConfig instance);
-	#endregion
+  partial void InsertHelpHelpStatus(HelpHelpStatus instance);
+  partial void UpdateHelpHelpStatus(HelpHelpStatus instance);
+  partial void DeleteHelpHelpStatus(HelpHelpStatus instance);
+  partial void InsertHelpStatus(HelpStatus instance);
+  partial void UpdateHelpStatus(HelpStatus instance);
+  partial void DeleteHelpStatus(HelpStatus instance);
+  partial void InsertHelpTask(HelpTask instance);
+  partial void UpdateHelpTask(HelpTask instance);
+  partial void DeleteHelpTask(HelpTask instance);
+  partial void InsertOrganizationHelp(OrganizationHelp instance);
+  partial void UpdateOrganizationHelp(OrganizationHelp instance);
+  partial void DeleteOrganizationHelp(OrganizationHelp instance);
+  partial void InsertUserHousing(UserHousing instance);
+  partial void UpdateUserHousing(UserHousing instance);
+  partial void DeleteUserHousing(UserHousing instance);
+  partial void InsertUserQualifier(UserQualifier instance);
+  partial void UpdateUserQualifier(UserQualifier instance);
+  partial void DeleteUserQualifier(UserQualifier instance);
+  partial void InsertUserUser(UserUser instance);
+  partial void UpdateUserUser(UserUser instance);
+  partial void DeleteUserUser(UserUser instance);
+  partial void InsertUserEvent(UserEvent instance);
+  partial void UpdateUserEvent(UserEvent instance);
+  partial void DeleteUserEvent(UserEvent instance);
+  partial void InsertUserSliderTick(UserSliderTick instance);
+  partial void UpdateUserSliderTick(UserSliderTick instance);
+  partial void DeleteUserSliderTick(UserSliderTick instance);
+  partial void InsertUserBasicNeed(UserBasicNeed instance);
+  partial void UpdateUserBasicNeed(UserBasicNeed instance);
+  partial void DeleteUserBasicNeed(UserBasicNeed instance);
+  partial void InsertWaiverUser(WaiverUser instance);
+  partial void UpdateWaiverUser(WaiverUser instance);
+  partial void DeleteWaiverUser(WaiverUser instance);
+  partial void InsertWaiver(Waiver instance);
+  partial void UpdateWaiver(Waiver instance);
+  partial void DeleteWaiver(Waiver instance);
+  partial void InsertHelp(Help instance);
+  partial void UpdateHelp(Help instance);
+  partial void DeleteHelp(Help instance);
+  partial void InsertOrganizationOrganizationStatus(OrganizationOrganizationStatus instance);
+  partial void UpdateOrganizationOrganizationStatus(OrganizationOrganizationStatus instance);
+  partial void DeleteOrganizationOrganizationStatus(OrganizationOrganizationStatus instance);
+  partial void InsertOrganizationOrganization(OrganizationOrganization instance);
+  partial void UpdateOrganizationOrganization(OrganizationOrganization instance);
+  partial void DeleteOrganizationOrganization(OrganizationOrganization instance);
+  partial void InsertOrganizationLocation(OrganizationLocation instance);
+  partial void UpdateOrganizationLocation(OrganizationLocation instance);
+  partial void DeleteOrganizationLocation(OrganizationLocation instance);
+  partial void InsertUserOrganization(UserOrganization instance);
+  partial void UpdateUserOrganization(UserOrganization instance);
+  partial void DeleteUserOrganization(UserOrganization instance);
+  partial void InsertVideoLink(VideoLink instance);
+  partial void UpdateVideoLink(VideoLink instance);
+  partial void DeleteVideoLink(VideoLink instance);
+  partial void InsertOrganizationEventType(OrganizationEventType instance);
+  partial void UpdateOrganizationEventType(OrganizationEventType instance);
+  partial void DeleteOrganizationEventType(OrganizationEventType instance);
+  partial void InsertOrganizationEvent(OrganizationEvent instance);
+  partial void UpdateOrganizationEvent(OrganizationEvent instance);
+  partial void DeleteOrganizationEvent(OrganizationEvent instance);
+  partial void InsertClaimedPosition(ClaimedPosition instance);
+  partial void UpdateClaimedPosition(ClaimedPosition instance);
+  partial void DeleteClaimedPosition(ClaimedPosition instance);
+  partial void InsertOrganization(Organization instance);
+  partial void UpdateOrganization(Organization instance);
+  partial void DeleteOrganization(Organization instance);
+  partial void InsertPosition(Position instance);
+  partial void UpdatePosition(Position instance);
+  partial void DeletePosition(Position instance);
+  partial void InsertTimesheet(Timesheet instance);
+  partial void UpdateTimesheet(Timesheet instance);
+  partial void DeleteTimesheet(Timesheet instance);
+  partial void InsertOpenPosition(OpenPosition instance);
+  partial void UpdateOpenPosition(OpenPosition instance);
+  partial void DeleteOpenPosition(OpenPosition instance);
+  #endregion
+	
+
+
 	public CrowdReliefDBDataContext() :
-base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_8013_stabilityConnectionString"].ConnectionString, mappingSource)
+	base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_8013_stabilityConnectionString"].ConnectionString, mappingSource)
 	{
 		OnCreated();
 	}
-
 	public CrowdReliefDBDataContext(string connection) : 
 			base(connection, mappingSource)
 	{
@@ -701,30 +736,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		get
 		{
 			return this.GetTable<UserUserRelationship>();
-		}
-	}
-	
-	public System.Data.Linq.Table<UserHousing> UserHousings
-	{
-		get
-		{
-			return this.GetTable<UserHousing>();
-		}
-	}
-	
-	public System.Data.Linq.Table<UserQualifier> UserQualifiers
-	{
-		get
-		{
-			return this.GetTable<UserQualifier>();
-		}
-	}
-	
-	public System.Data.Linq.Table<UserSliderTick> UserSliderTicks
-	{
-		get
-		{
-			return this.GetTable<UserSliderTick>();
 		}
 	}
 	
@@ -1104,14 +1115,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<UserBasicNeed> UserBasicNeeds
-	{
-		get
-		{
-			return this.GetTable<UserBasicNeed>();
-		}
-	}
-	
 	public System.Data.Linq.Table<ProfileAddress> ProfileAddresses
 	{
 		get
@@ -1184,14 +1187,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<Timesheet> Timesheets
-	{
-		get
-		{
-			return this.GetTable<Timesheet>();
-		}
-	}
-	
 	public System.Data.Linq.Table<UserOrganizationEvent> UserOrganizationEvents
 	{
 		get
@@ -1221,14 +1216,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		get
 		{
 			return this.GetTable<OrganizationEventPhoto>();
-		}
-	}
-	
-	public System.Data.Linq.Table<UserEvent> UserEvents
-	{
-		get
-		{
-			return this.GetTable<UserEvent>();
 		}
 	}
 	
@@ -1296,14 +1283,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<UserUser> UserUsers
-	{
-		get
-		{
-			return this.GetTable<UserUser>();
-		}
-	}
-	
 	public System.Data.Linq.Table<UserUserStatus> UserUserStatus
 	{
 		get
@@ -1320,35 +1299,11 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<UserOrganizationEventPosition> UserOrganizationEventPositions
-	{
-		get
-		{
-			return this.GetTable<UserOrganizationEventPosition>();
-		}
-	}
-	
 	public System.Data.Linq.Table<OrganizationEventPositionDate> OrganizationEventPositionDates
 	{
 		get
 		{
 			return this.GetTable<OrganizationEventPositionDate>();
-		}
-	}
-	
-	public System.Data.Linq.Table<OrganizationEventPosition> OrganizationEventPositions
-	{
-		get
-		{
-			return this.GetTable<OrganizationEventPosition>();
-		}
-	}
-	
-	public System.Data.Linq.Table<OrganizationEvent> OrganizationEvents
-	{
-		get
-		{
-			return this.GetTable<OrganizationEvent>();
 		}
 	}
 	
@@ -1392,14 +1347,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<Position> Positions
-	{
-		get
-		{
-			return this.GetTable<Position>();
-		}
-	}
-	
 	public System.Data.Linq.Table<ProgramPosition> ProgramPositions
 	{
 		get
@@ -1413,14 +1360,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		get
 		{
 			return this.GetTable<ProgramVideoLink>();
-		}
-	}
-	
-	public System.Data.Linq.Table<VideoLink> VideoLinks
-	{
-		get
-		{
-			return this.GetTable<VideoLink>();
 		}
 	}
 	
@@ -1504,14 +1443,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<Organization> Organizations
-	{
-		get
-		{
-			return this.GetTable<Organization>();
-		}
-	}
-	
 	public System.Data.Linq.Table<City> Cities
 	{
 		get
@@ -1576,14 +1507,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		}
 	}
 	
-	public System.Data.Linq.Table<UserOrganization> UserOrganizations
-	{
-		get
-		{
-			return this.GetTable<UserOrganization>();
-		}
-	}
-	
 	public System.Data.Linq.Table<OrganizationUserRanking> OrganizationUserRankings
 	{
 		get
@@ -1597,6 +1520,206 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		get
 		{
 			return this.GetTable<OrganizationRankingConfig>();
+		}
+	}
+	
+	public System.Data.Linq.Table<HelpHelpStatus> HelpHelpStatus
+	{
+		get
+		{
+			return this.GetTable<HelpHelpStatus>();
+		}
+	}
+	
+	public System.Data.Linq.Table<HelpStatus> HelpStatus
+	{
+		get
+		{
+			return this.GetTable<HelpStatus>();
+		}
+	}
+	
+	public System.Data.Linq.Table<HelpTask> HelpTasks
+	{
+		get
+		{
+			return this.GetTable<HelpTask>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationHelp> OrganizationHelps
+	{
+		get
+		{
+			return this.GetTable<OrganizationHelp>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserHousing> UserHousings
+	{
+		get
+		{
+			return this.GetTable<UserHousing>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserQualifier> UserQualifiers
+	{
+		get
+		{
+			return this.GetTable<UserQualifier>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserUser> UserUsers
+	{
+		get
+		{
+			return this.GetTable<UserUser>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserEvent> UserEvents
+	{
+		get
+		{
+			return this.GetTable<UserEvent>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserSliderTick> UserSliderTicks
+	{
+		get
+		{
+			return this.GetTable<UserSliderTick>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserBasicNeed> UserBasicNeeds
+	{
+		get
+		{
+			return this.GetTable<UserBasicNeed>();
+		}
+	}
+	
+	public System.Data.Linq.Table<WaiverUser> WaiverUsers
+	{
+		get
+		{
+			return this.GetTable<WaiverUser>();
+		}
+	}
+	
+	public System.Data.Linq.Table<Waiver> Waivers
+	{
+		get
+		{
+			return this.GetTable<Waiver>();
+		}
+	}
+	
+	public System.Data.Linq.Table<Help> Helps
+	{
+		get
+		{
+			return this.GetTable<Help>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationOrganizationStatus> OrganizationOrganizationStatus
+	{
+		get
+		{
+			return this.GetTable<OrganizationOrganizationStatus>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationOrganization> OrganizationOrganizations
+	{
+		get
+		{
+			return this.GetTable<OrganizationOrganization>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationLocation> OrganizationLocations
+	{
+		get
+		{
+			return this.GetTable<OrganizationLocation>();
+		}
+	}
+	
+	public System.Data.Linq.Table<UserOrganization> UserOrganizations
+	{
+		get
+		{
+			return this.GetTable<UserOrganization>();
+		}
+	}
+	
+	public System.Data.Linq.Table<VideoLink> VideoLinks
+	{
+		get
+		{
+			return this.GetTable<VideoLink>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationEventType> OrganizationEventTypes
+	{
+		get
+		{
+			return this.GetTable<OrganizationEventType>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OrganizationEvent> OrganizationEvents
+	{
+		get
+		{
+			return this.GetTable<OrganizationEvent>();
+		}
+	}
+	
+	public System.Data.Linq.Table<ClaimedPosition> ClaimedPositions
+	{
+		get
+		{
+			return this.GetTable<ClaimedPosition>();
+		}
+	}
+	
+	public System.Data.Linq.Table<Organization> Organizations
+	{
+		get
+		{
+			return this.GetTable<Organization>();
+		}
+	}
+	
+	public System.Data.Linq.Table<Position> Positions
+	{
+		get
+		{
+			return this.GetTable<Position>();
+		}
+	}
+	
+	public System.Data.Linq.Table<Timesheet> Timesheets
+	{
+		get
+		{
+			return this.GetTable<Timesheet>();
+		}
+	}
+	
+	public System.Data.Linq.Table<OpenPosition> OpenPositions
+	{
+		get
+		{
+			return this.GetTable<OpenPosition>();
 		}
 	}
 	
@@ -1614,13 +1737,6 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		return ((ISingleResult<GetGeoJsonByDisasterForAgencyMapResult>)(result.ReturnValue));
 	}
 	
-	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetTotalHoursByCause")]
-	public ISingleResult<GetTotalHoursByCauseResult> GetTotalHoursByCause([global::System.Data.Linq.Mapping.ParameterAttribute(Name="OrganizationEventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> organizationEventId)
-	{
-		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), organizationEventId);
-		return ((ISingleResult<GetTotalHoursByCauseResult>)(result.ReturnValue));
-	}
-	
 	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetTotalHoursByCauseByDay")]
 	public ISingleResult<GetTotalHoursByCauseByDayResult> GetTotalHoursByCauseByDay([global::System.Data.Linq.Mapping.ParameterAttribute(Name="OrganizationEventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> organizationEventId)
 	{
@@ -1635,18 +1751,32 @@ base(global::System.Configuration.ConfigurationManager.ConnectionStrings["DB_801
 		return ((ISingleResult<GetDisasterLocationsByCountysResult>)(result.ReturnValue));
 	}
 	
-	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.MapStabilityLocations")]
-	public ISingleResult<MapStabilityLocationsResult> MapStabilityLocations([global::System.Data.Linq.Mapping.ParameterAttribute(Name="EventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> eventId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="Status", DbType="UniqueIdentifier")] System.Nullable<System.Guid> status, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="LocationTypeId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> locationTypeId)
-	{
-		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), eventId, status, locationTypeId);
-		return ((ISingleResult<MapStabilityLocationsResult>)(result.ReturnValue));
-	}
-	
 	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetGeoJsonByDisaster")]
 	public ISingleResult<GetGeoJsonByDisasterResult> GetGeoJsonByDisaster([global::System.Data.Linq.Mapping.ParameterAttribute(Name="EventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> eventId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="LocationTypeId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> locationTypeId, [global::System.Data.Linq.Mapping.ParameterAttribute(Name="StatusId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> statusId)
 	{
 		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), eventId, locationTypeId, statusId);
 		return ((ISingleResult<GetGeoJsonByDisasterResult>)(result.ReturnValue));
+	}
+	
+	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.MapStabilityLocations")]
+	public ISingleResult<MapStabilityLocationsResult> MapStabilityLocations([global::System.Data.Linq.Mapping.ParameterAttribute(Name="EventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> eventId)
+	{
+		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), eventId);
+		return ((ISingleResult<MapStabilityLocationsResult>)(result.ReturnValue));
+	}
+	
+	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetTotalHoursByCause")]
+	public ISingleResult<GetTotalHoursByCauseResult> GetTotalHoursByCause([global::System.Data.Linq.Mapping.ParameterAttribute(Name="OrganizationEventId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> organizationEventId)
+	{
+		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), organizationEventId);
+		return ((ISingleResult<GetTotalHoursByCauseResult>)(result.ReturnValue));
+	}
+	
+	[global::System.Data.Linq.Mapping.FunctionAttribute(Name="dbo.GetTotalHoursByOrganization")]
+	public ISingleResult<GetTotalHoursByOrganizationResult> GetTotalHoursByOrganization([global::System.Data.Linq.Mapping.ParameterAttribute(Name="OrganizationId", DbType="UniqueIdentifier")] System.Nullable<System.Guid> organizationId)
+	{
+		IExecuteResult result = this.ExecuteMethodCall(this, ((MethodInfo)(MethodInfo.GetCurrentMethod())), organizationId);
+		return ((ISingleResult<GetTotalHoursByOrganizationResult>)(result.ReturnValue));
 	}
 }
 
@@ -2713,14 +2843,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	
 	private EntitySet<ArticlePhoto> _ArticlePhotos;
 	
-	private EntitySet<UserHousing> _UserHousings;
-	
-	private EntitySet<UserHousing> _UserHousings1;
-	
-	private EntitySet<UserQualifier> _UserQualifiers;
-	
-	private EntitySet<UserSliderTick> _UserSliderTicks;
-	
 	private EntitySet<BasicNeedsCaseNote> _BasicNeedsCaseNotes;
 	
 	private EntitySet<BusinessUser> _BusinessUsers;
@@ -2751,17 +2873,11 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	
 	private EntitySet<ItemSubTypePersonSurvey> _ItemSubTypePersonSurveys1;
 	
-	private EntitySet<UserBasicNeed> _UserBasicNeeds;
-	
 	private EntitySet<UserOrganizationProgram> _UserOrganizationPrograms;
-	
-	private EntitySet<Timesheet> _Timesheets;
 	
 	private EntitySet<UserOrganizationEvent> _UserOrganizationEvents;
 	
 	private EntitySet<FEMAAssistanceGrant> _FEMAAssistanceGrants;
-	
-	private EntitySet<UserEvent> _UserEvents;
 	
 	private EntitySet<UserResource> _UserResources;
 	
@@ -2769,15 +2885,7 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	
 	private EntitySet<PostImage> _PostImages;
 	
-	private EntitySet<UserUser> _UserUsers;
-	
-	private EntitySet<UserOrganizationEventPosition> _UserOrganizationEventPositions;
-	
 	private EntitySet<OrganizationEventPositionDate> _OrganizationEventPositionDates;
-	
-	private EntitySet<OrganizationEventPosition> _OrganizationEventPositions;
-	
-	private EntitySet<OrganizationEventPosition> _OrganizationEventPositions1;
 	
 	private EntitySet<Event> _Events;
 	
@@ -2801,10 +2909,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	
 	private EntitySet<Post> _Posts;
 	
-	private EntitySet<Organization> _Organizations;
-	
-	private EntitySet<Organization> _Organizations1;
-	
 	private EntitySet<Profile> _Profiles;
 	
 	private EntitySet<UserOrganizationInvite> _UserOrganizationInvites;
@@ -2813,9 +2917,41 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	
 	private EntitySet<UserOrganizationHistory> _UserOrganizationHistories;
 	
+	private EntitySet<OrganizationUserRanking> _OrganizationUserRankings;
+	
+	private EntitySet<HelpHelpStatus> _HelpHelpStatus;
+	
+	private EntitySet<UserHousing> _UserHousings;
+	
+	private EntitySet<UserHousing> _UserHousings1;
+	
+	private EntitySet<UserQualifier> _UserQualifiers;
+	
+	private EntitySet<UserUser> _UserUsers;
+	
+	private EntitySet<UserEvent> _UserEvents;
+	
+	private EntitySet<UserSliderTick> _UserSliderTicks;
+	
+	private EntitySet<UserBasicNeed> _UserBasicNeeds;
+	
+	private EntitySet<WaiverUser> _WaiverUsers;
+	
+	private EntitySet<Help> _Helps;
+	
 	private EntitySet<UserOrganization> _UserOrganizations;
 	
-	private EntitySet<OrganizationUserRanking> _OrganizationUserRankings;
+	private EntitySet<ClaimedPosition> _ClaimedPositions;
+	
+	private EntitySet<Organization> _Organizations;
+	
+	private EntitySet<Organization> _Organizations1;
+	
+	private EntitySet<Timesheet> _Timesheets;
+	
+	private EntitySet<OpenPosition> _OrganizationEventPositions;
+	
+	private EntitySet<OpenPosition> _OpenPositions;
 	
 	private EntityRef<StreamDonation> _Donation;
 	
@@ -2856,10 +2992,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		this._EventPosts = new EntitySet<EventPost>(new Action<EventPost>(this.attach_EventPosts), new Action<EventPost>(this.detach_EventPosts));
 		this._ArticleComments = new EntitySet<ArticleComment>(new Action<ArticleComment>(this.attach_ArticleComments), new Action<ArticleComment>(this.detach_ArticleComments));
 		this._ArticlePhotos = new EntitySet<ArticlePhoto>(new Action<ArticlePhoto>(this.attach_ArticlePhotos), new Action<ArticlePhoto>(this.detach_ArticlePhotos));
-		this._UserHousings = new EntitySet<UserHousing>(new Action<UserHousing>(this.attach_UserHousings), new Action<UserHousing>(this.detach_UserHousings));
-		this._UserHousings1 = new EntitySet<UserHousing>(new Action<UserHousing>(this.attach_UserHousings1), new Action<UserHousing>(this.detach_UserHousings1));
-		this._UserQualifiers = new EntitySet<UserQualifier>(new Action<UserQualifier>(this.attach_UserQualifiers), new Action<UserQualifier>(this.detach_UserQualifiers));
-		this._UserSliderTicks = new EntitySet<UserSliderTick>(new Action<UserSliderTick>(this.attach_UserSliderTicks), new Action<UserSliderTick>(this.detach_UserSliderTicks));
 		this._BasicNeedsCaseNotes = new EntitySet<BasicNeedsCaseNote>(new Action<BasicNeedsCaseNote>(this.attach_BasicNeedsCaseNotes), new Action<BasicNeedsCaseNote>(this.detach_BasicNeedsCaseNotes));
 		this._BusinessUsers = new EntitySet<BusinessUser>(new Action<BusinessUser>(this.attach_BusinessUsers), new Action<BusinessUser>(this.detach_BusinessUsers));
 		this._BusinessPhotos = new EntitySet<BusinessPhoto>(new Action<BusinessPhoto>(this.attach_BusinessPhotos), new Action<BusinessPhoto>(this.detach_BusinessPhotos));
@@ -2875,20 +3007,13 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		this._ItemSubTypePersons1 = new EntitySet<ItemSubTypePerson>(new Action<ItemSubTypePerson>(this.attach_ItemSubTypePersons1), new Action<ItemSubTypePerson>(this.detach_ItemSubTypePersons1));
 		this._ItemSubTypePersonSurveys = new EntitySet<ItemSubTypePersonSurvey>(new Action<ItemSubTypePersonSurvey>(this.attach_ItemSubTypePersonSurveys), new Action<ItemSubTypePersonSurvey>(this.detach_ItemSubTypePersonSurveys));
 		this._ItemSubTypePersonSurveys1 = new EntitySet<ItemSubTypePersonSurvey>(new Action<ItemSubTypePersonSurvey>(this.attach_ItemSubTypePersonSurveys1), new Action<ItemSubTypePersonSurvey>(this.detach_ItemSubTypePersonSurveys1));
-		this._UserBasicNeeds = new EntitySet<UserBasicNeed>(new Action<UserBasicNeed>(this.attach_UserBasicNeeds), new Action<UserBasicNeed>(this.detach_UserBasicNeeds));
 		this._UserOrganizationPrograms = new EntitySet<UserOrganizationProgram>(new Action<UserOrganizationProgram>(this.attach_UserOrganizationPrograms), new Action<UserOrganizationProgram>(this.detach_UserOrganizationPrograms));
-		this._Timesheets = new EntitySet<Timesheet>(new Action<Timesheet>(this.attach_Timesheets), new Action<Timesheet>(this.detach_Timesheets));
 		this._UserOrganizationEvents = new EntitySet<UserOrganizationEvent>(new Action<UserOrganizationEvent>(this.attach_UserOrganizationEvents), new Action<UserOrganizationEvent>(this.detach_UserOrganizationEvents));
 		this._FEMAAssistanceGrants = new EntitySet<FEMAAssistanceGrant>(new Action<FEMAAssistanceGrant>(this.attach_FEMAAssistanceGrants), new Action<FEMAAssistanceGrant>(this.detach_FEMAAssistanceGrants));
-		this._UserEvents = new EntitySet<UserEvent>(new Action<UserEvent>(this.attach_UserEvents), new Action<UserEvent>(this.detach_UserEvents));
 		this._UserResources = new EntitySet<UserResource>(new Action<UserResource>(this.attach_UserResources), new Action<UserResource>(this.detach_UserResources));
 		this._UserAvailableDates = new EntitySet<UserAvailableDate>(new Action<UserAvailableDate>(this.attach_UserAvailableDates), new Action<UserAvailableDate>(this.detach_UserAvailableDates));
 		this._PostImages = new EntitySet<PostImage>(new Action<PostImage>(this.attach_PostImages), new Action<PostImage>(this.detach_PostImages));
-		this._UserUsers = new EntitySet<UserUser>(new Action<UserUser>(this.attach_UserUsers), new Action<UserUser>(this.detach_UserUsers));
-		this._UserOrganizationEventPositions = new EntitySet<UserOrganizationEventPosition>(new Action<UserOrganizationEventPosition>(this.attach_UserOrganizationEventPositions), new Action<UserOrganizationEventPosition>(this.detach_UserOrganizationEventPositions));
 		this._OrganizationEventPositionDates = new EntitySet<OrganizationEventPositionDate>(new Action<OrganizationEventPositionDate>(this.attach_OrganizationEventPositionDates), new Action<OrganizationEventPositionDate>(this.detach_OrganizationEventPositionDates));
-		this._OrganizationEventPositions = new EntitySet<OrganizationEventPosition>(new Action<OrganizationEventPosition>(this.attach_OrganizationEventPositions), new Action<OrganizationEventPosition>(this.detach_OrganizationEventPositions));
-		this._OrganizationEventPositions1 = new EntitySet<OrganizationEventPosition>(new Action<OrganizationEventPosition>(this.attach_OrganizationEventPositions1), new Action<OrganizationEventPosition>(this.detach_OrganizationEventPositions1));
 		this._Events = new EntitySet<Event>(new Action<Event>(this.attach_Events), new Action<Event>(this.detach_Events));
 		this._TicketProperties = new EntitySet<TicketProperty>(new Action<TicketProperty>(this.attach_TicketProperties), new Action<TicketProperty>(this.detach_TicketProperties));
 		this._TicketProperties1 = new EntitySet<TicketProperty>(new Action<TicketProperty>(this.attach_TicketProperties1), new Action<TicketProperty>(this.detach_TicketProperties1));
@@ -2900,14 +3025,28 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		this._PostTaggedUsers1 = new EntitySet<PostTaggedUser>(new Action<PostTaggedUser>(this.attach_PostTaggedUsers1), new Action<PostTaggedUser>(this.detach_PostTaggedUsers1));
 		this._ProfilePhotos = new EntitySet<ProfilePhoto>(new Action<ProfilePhoto>(this.attach_ProfilePhotos), new Action<ProfilePhoto>(this.detach_ProfilePhotos));
 		this._Posts = new EntitySet<Post>(new Action<Post>(this.attach_Posts), new Action<Post>(this.detach_Posts));
-		this._Organizations = new EntitySet<Organization>(new Action<Organization>(this.attach_Organizations), new Action<Organization>(this.detach_Organizations));
-		this._Organizations1 = new EntitySet<Organization>(new Action<Organization>(this.attach_Organizations1), new Action<Organization>(this.detach_Organizations1));
 		this._Profiles = new EntitySet<Profile>(new Action<Profile>(this.attach_Profiles), new Action<Profile>(this.detach_Profiles));
 		this._UserOrganizationInvites = new EntitySet<UserOrganizationInvite>(new Action<UserOrganizationInvite>(this.attach_UserOrganizationInvites), new Action<UserOrganizationInvite>(this.detach_UserOrganizationInvites));
 		this._UserOrganizationInvites1 = new EntitySet<UserOrganizationInvite>(new Action<UserOrganizationInvite>(this.attach_UserOrganizationInvites1), new Action<UserOrganizationInvite>(this.detach_UserOrganizationInvites1));
 		this._UserOrganizationHistories = new EntitySet<UserOrganizationHistory>(new Action<UserOrganizationHistory>(this.attach_UserOrganizationHistories), new Action<UserOrganizationHistory>(this.detach_UserOrganizationHistories));
-		this._UserOrganizations = new EntitySet<UserOrganization>(new Action<UserOrganization>(this.attach_UserOrganizations), new Action<UserOrganization>(this.detach_UserOrganizations));
 		this._OrganizationUserRankings = new EntitySet<OrganizationUserRanking>(new Action<OrganizationUserRanking>(this.attach_OrganizationUserRankings), new Action<OrganizationUserRanking>(this.detach_OrganizationUserRankings));
+		this._HelpHelpStatus = new EntitySet<HelpHelpStatus>(new Action<HelpHelpStatus>(this.attach_HelpHelpStatus), new Action<HelpHelpStatus>(this.detach_HelpHelpStatus));
+		this._UserHousings = new EntitySet<UserHousing>(new Action<UserHousing>(this.attach_UserHousings), new Action<UserHousing>(this.detach_UserHousings));
+		this._UserHousings1 = new EntitySet<UserHousing>(new Action<UserHousing>(this.attach_UserHousings1), new Action<UserHousing>(this.detach_UserHousings1));
+		this._UserQualifiers = new EntitySet<UserQualifier>(new Action<UserQualifier>(this.attach_UserQualifiers), new Action<UserQualifier>(this.detach_UserQualifiers));
+		this._UserUsers = new EntitySet<UserUser>(new Action<UserUser>(this.attach_UserUsers), new Action<UserUser>(this.detach_UserUsers));
+		this._UserEvents = new EntitySet<UserEvent>(new Action<UserEvent>(this.attach_UserEvents), new Action<UserEvent>(this.detach_UserEvents));
+		this._UserSliderTicks = new EntitySet<UserSliderTick>(new Action<UserSliderTick>(this.attach_UserSliderTicks), new Action<UserSliderTick>(this.detach_UserSliderTicks));
+		this._UserBasicNeeds = new EntitySet<UserBasicNeed>(new Action<UserBasicNeed>(this.attach_UserBasicNeeds), new Action<UserBasicNeed>(this.detach_UserBasicNeeds));
+		this._WaiverUsers = new EntitySet<WaiverUser>(new Action<WaiverUser>(this.attach_WaiverUsers), new Action<WaiverUser>(this.detach_WaiverUsers));
+		this._Helps = new EntitySet<Help>(new Action<Help>(this.attach_Helps), new Action<Help>(this.detach_Helps));
+		this._UserOrganizations = new EntitySet<UserOrganization>(new Action<UserOrganization>(this.attach_UserOrganizations), new Action<UserOrganization>(this.detach_UserOrganizations));
+		this._ClaimedPositions = new EntitySet<ClaimedPosition>(new Action<ClaimedPosition>(this.attach_ClaimedPositions), new Action<ClaimedPosition>(this.detach_ClaimedPositions));
+		this._Organizations = new EntitySet<Organization>(new Action<Organization>(this.attach_Organizations), new Action<Organization>(this.detach_Organizations));
+		this._Organizations1 = new EntitySet<Organization>(new Action<Organization>(this.attach_Organizations1), new Action<Organization>(this.detach_Organizations1));
+		this._Timesheets = new EntitySet<Timesheet>(new Action<Timesheet>(this.attach_Timesheets), new Action<Timesheet>(this.detach_Timesheets));
+		this._OrganizationEventPositions = new EntitySet<OpenPosition>(new Action<OpenPosition>(this.attach_OrganizationEventPositions), new Action<OpenPosition>(this.detach_OrganizationEventPositions));
+		this._OpenPositions = new EntitySet<OpenPosition>(new Action<OpenPosition>(this.attach_OpenPositions), new Action<OpenPosition>(this.detach_OpenPositions));
 		this._Donation = default(EntityRef<StreamDonation>);
 		this._UserDonation = default(EntityRef<UserDonation>);
 		this._UserDonation1 = default(EntityRef<UserDonation>);
@@ -3218,58 +3357,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing", Storage="_UserHousings", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserHousing> UserHousings
-	{
-		get
-		{
-			return this._UserHousings;
-		}
-		set
-		{
-			this._UserHousings.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing1", Storage="_UserHousings1", ThisKey="UserId", OtherKey="CreatedBy")]
-	public EntitySet<UserHousing> UserHousings1
-	{
-		get
-		{
-			return this._UserHousings1;
-		}
-		set
-		{
-			this._UserHousings1.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserQualifier", Storage="_UserQualifiers", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserQualifier> UserQualifiers
-	{
-		get
-		{
-			return this._UserQualifiers;
-		}
-		set
-		{
-			this._UserQualifiers.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserSliderTick", Storage="_UserSliderTicks", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserSliderTick> UserSliderTicks
-	{
-		get
-		{
-			return this._UserSliderTicks;
-		}
-		set
-		{
-			this._UserSliderTicks.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_BasicNeedsCaseNote", Storage="_BasicNeedsCaseNotes", ThisKey="UserId", OtherKey="UserId")]
 	public EntitySet<BasicNeedsCaseNote> BasicNeedsCaseNotes
 	{
@@ -3465,19 +3552,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserBasicNeed", Storage="_UserBasicNeeds", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserBasicNeed> UserBasicNeeds
-	{
-		get
-		{
-			return this._UserBasicNeeds;
-		}
-		set
-		{
-			this._UserBasicNeeds.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganizationProgram", Storage="_UserOrganizationPrograms", ThisKey="UserId", OtherKey="UserId")]
 	public EntitySet<UserOrganizationProgram> UserOrganizationPrograms
 	{
@@ -3488,19 +3562,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		set
 		{
 			this._UserOrganizationPrograms.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Timesheet", Storage="_Timesheets", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<Timesheet> Timesheets
-	{
-		get
-		{
-			return this._Timesheets;
-		}
-		set
-		{
-			this._Timesheets.Assign(value);
 		}
 	}
 	
@@ -3527,19 +3588,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		set
 		{
 			this._FEMAAssistanceGrants.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserEvent", Storage="_UserEvents", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserEvent> UserEvents
-	{
-		get
-		{
-			return this._UserEvents;
-		}
-		set
-		{
-			this._UserEvents.Assign(value);
 		}
 	}
 	
@@ -3582,32 +3630,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserUser", Storage="_UserUsers", ThisKey="UserId", OtherKey="AcceptingUserId")]
-	public EntitySet<UserUser> UserUsers
-	{
-		get
-		{
-			return this._UserUsers;
-		}
-		set
-		{
-			this._UserUsers.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganizationEventPosition", Storage="_UserOrganizationEventPositions", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<UserOrganizationEventPosition> UserOrganizationEventPositions
-	{
-		get
-		{
-			return this._UserOrganizationEventPositions;
-		}
-		set
-		{
-			this._UserOrganizationEventPositions.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPositionDate", Storage="_OrganizationEventPositionDates", ThisKey="UserId", OtherKey="CreatedBy")]
 	public EntitySet<OrganizationEventPositionDate> OrganizationEventPositionDates
 	{
@@ -3618,32 +3640,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		set
 		{
 			this._OrganizationEventPositionDates.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition", Storage="_OrganizationEventPositions", ThisKey="UserId", OtherKey="CreatedBy")]
-	public EntitySet<OrganizationEventPosition> OrganizationEventPositions
-	{
-		get
-		{
-			return this._OrganizationEventPositions;
-		}
-		set
-		{
-			this._OrganizationEventPositions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition1", Storage="_OrganizationEventPositions1", ThisKey="UserId", OtherKey="UpdatedBy")]
-	public EntitySet<OrganizationEventPosition> OrganizationEventPositions1
-	{
-		get
-		{
-			return this._OrganizationEventPositions1;
-		}
-		set
-		{
-			this._OrganizationEventPositions1.Assign(value);
 		}
 	}
 	
@@ -3790,32 +3786,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization", Storage="_Organizations", ThisKey="UserId", OtherKey="CreatedBy")]
-	public EntitySet<Organization> Organizations
-	{
-		get
-		{
-			return this._Organizations;
-		}
-		set
-		{
-			this._Organizations.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization1", Storage="_Organizations1", ThisKey="UserId", OtherKey="OwnerId")]
-	public EntitySet<Organization> Organizations1
-	{
-		get
-		{
-			return this._Organizations1;
-		}
-		set
-		{
-			this._Organizations1.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Profile", Storage="_Profiles", ThisKey="UserId", OtherKey="UserId")]
 	public EntitySet<Profile> Profiles
 	{
@@ -3868,6 +3838,149 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationUserRanking", Storage="_OrganizationUserRankings", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<OrganizationUserRanking> OrganizationUserRankings
+	{
+		get
+		{
+			return this._OrganizationUserRankings;
+		}
+		set
+		{
+			this._OrganizationUserRankings.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_HelpHelpStatus", Storage="_HelpHelpStatus", ThisKey="UserId", OtherKey="CreatedBy")]
+	public EntitySet<HelpHelpStatus> HelpHelpStatus
+	{
+		get
+		{
+			return this._HelpHelpStatus;
+		}
+		set
+		{
+			this._HelpHelpStatus.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing", Storage="_UserHousings", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<UserHousing> UserHousings
+	{
+		get
+		{
+			return this._UserHousings;
+		}
+		set
+		{
+			this._UserHousings.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing1", Storage="_UserHousings1", ThisKey="UserId", OtherKey="CreatedBy")]
+	public EntitySet<UserHousing> UserHousings1
+	{
+		get
+		{
+			return this._UserHousings1;
+		}
+		set
+		{
+			this._UserHousings1.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserQualifier", Storage="_UserQualifiers", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<UserQualifier> UserQualifiers
+	{
+		get
+		{
+			return this._UserQualifiers;
+		}
+		set
+		{
+			this._UserQualifiers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserUser", Storage="_UserUsers", ThisKey="UserId", OtherKey="AcceptingUserId")]
+	public EntitySet<UserUser> UserUsers
+	{
+		get
+		{
+			return this._UserUsers;
+		}
+		set
+		{
+			this._UserUsers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserEvent", Storage="_UserEvents", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<UserEvent> UserEvents
+	{
+		get
+		{
+			return this._UserEvents;
+		}
+		set
+		{
+			this._UserEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserSliderTick", Storage="_UserSliderTicks", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<UserSliderTick> UserSliderTicks
+	{
+		get
+		{
+			return this._UserSliderTicks;
+		}
+		set
+		{
+			this._UserSliderTicks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserBasicNeed", Storage="_UserBasicNeeds", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<UserBasicNeed> UserBasicNeeds
+	{
+		get
+		{
+			return this._UserBasicNeeds;
+		}
+		set
+		{
+			this._UserBasicNeeds.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_WaiverUser", Storage="_WaiverUsers", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<WaiverUser> WaiverUsers
+	{
+		get
+		{
+			return this._WaiverUsers;
+		}
+		set
+		{
+			this._WaiverUsers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Help", Storage="_Helps", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<Help> Helps
+	{
+		get
+		{
+			return this._Helps;
+		}
+		set
+		{
+			this._Helps.Assign(value);
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganization", Storage="_UserOrganizations", ThisKey="UserId", OtherKey="UserId")]
 	public EntitySet<UserOrganization> UserOrganizations
 	{
@@ -3881,16 +3994,81 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationUserRanking", Storage="_OrganizationUserRankings", ThisKey="UserId", OtherKey="UserId")]
-	public EntitySet<OrganizationUserRanking> OrganizationUserRankings
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_ClaimedPosition", Storage="_ClaimedPositions", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<ClaimedPosition> ClaimedPositions
 	{
 		get
 		{
-			return this._OrganizationUserRankings;
+			return this._ClaimedPositions;
 		}
 		set
 		{
-			this._OrganizationUserRankings.Assign(value);
+			this._ClaimedPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization", Storage="_Organizations", ThisKey="UserId", OtherKey="CreatedBy")]
+	public EntitySet<Organization> Organizations
+	{
+		get
+		{
+			return this._Organizations;
+		}
+		set
+		{
+			this._Organizations.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization1", Storage="_Organizations1", ThisKey="UserId", OtherKey="OwnerId")]
+	public EntitySet<Organization> Organizations1
+	{
+		get
+		{
+			return this._Organizations1;
+		}
+		set
+		{
+			this._Organizations1.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Timesheet", Storage="_Timesheets", ThisKey="UserId", OtherKey="UserId")]
+	public EntitySet<Timesheet> Timesheets
+	{
+		get
+		{
+			return this._Timesheets;
+		}
+		set
+		{
+			this._Timesheets.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition", Storage="_OrganizationEventPositions", ThisKey="UserId", OtherKey="CreatedBy")]
+	public EntitySet<OpenPosition> OrganizationEventPositions
+	{
+		get
+		{
+			return this._OrganizationEventPositions;
+		}
+		set
+		{
+			this._OrganizationEventPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition1", Storage="_OpenPositions", ThisKey="UserId", OtherKey="UpdatedBy")]
+	public EntitySet<OpenPosition> OpenPositions
+	{
+		get
+		{
+			return this._OpenPositions;
+		}
+		set
+		{
+			this._OpenPositions.Assign(value);
 		}
 	}
 	
@@ -4136,54 +4314,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User = null;
 	}
 	
-	private void attach_UserHousings(UserHousing entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserHousings(UserHousing entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_UserHousings1(UserHousing entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = this;
-	}
-	
-	private void detach_UserHousings1(UserHousing entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = null;
-	}
-	
-	private void attach_UserQualifiers(UserQualifier entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserQualifiers(UserQualifier entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_UserSliderTicks(UserSliderTick entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserSliderTicks(UserSliderTick entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
 	private void attach_BasicNeedsCaseNotes(BasicNeedsCaseNote entity)
 	{
 		this.SendPropertyChanging();
@@ -4364,18 +4494,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User1 = null;
 	}
 	
-	private void attach_UserBasicNeeds(UserBasicNeed entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserBasicNeeds(UserBasicNeed entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
 	private void attach_UserOrganizationPrograms(UserOrganizationProgram entity)
 	{
 		this.SendPropertyChanging();
@@ -4383,18 +4501,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	}
 	
 	private void detach_UserOrganizationPrograms(UserOrganizationProgram entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_Timesheets(Timesheet entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_Timesheets(Timesheet entity)
 	{
 		this.SendPropertyChanging();
 		entity.aspnet_User = null;
@@ -4419,18 +4525,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	}
 	
 	private void detach_FEMAAssistanceGrants(FEMAAssistanceGrant entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_UserEvents(UserEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserEvents(UserEvent entity)
 	{
 		this.SendPropertyChanging();
 		entity.aspnet_User = null;
@@ -4472,30 +4566,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User = null;
 	}
 	
-	private void attach_UserUsers(UserUser entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserUsers(UserUser entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
 	private void attach_OrganizationEventPositionDates(OrganizationEventPositionDate entity)
 	{
 		this.SendPropertyChanging();
@@ -4506,30 +4576,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 	{
 		this.SendPropertyChanging();
 		entity.aspnet_User = null;
-	}
-	
-	private void attach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_OrganizationEventPositions1(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = this;
-	}
-	
-	private void detach_OrganizationEventPositions1(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = null;
 	}
 	
 	private void attach_Events(Event entity)
@@ -4664,30 +4710,6 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User = null;
 	}
 	
-	private void attach_Organizations(Organization entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = this;
-	}
-	
-	private void detach_Organizations(Organization entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User = null;
-	}
-	
-	private void attach_Organizations1(Organization entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = this;
-	}
-	
-	private void detach_Organizations1(Organization entity)
-	{
-		this.SendPropertyChanging();
-		entity.aspnet_User1 = null;
-	}
-	
 	private void attach_Profiles(Profile entity)
 	{
 		this.SendPropertyChanging();
@@ -4736,6 +4758,138 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User = null;
 	}
 	
+	private void attach_OrganizationUserRankings(OrganizationUserRanking entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_OrganizationUserRankings(OrganizationUserRanking entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserHousings(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserHousings(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserHousings1(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = this;
+	}
+	
+	private void detach_UserHousings1(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = null;
+	}
+	
+	private void attach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserUsers(UserUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserUsers(UserUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserSliderTicks(UserSliderTick entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserSliderTicks(UserSliderTick entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_WaiverUsers(WaiverUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_WaiverUsers(WaiverUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_Helps(Help entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_Helps(Help entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
 	private void attach_UserOrganizations(UserOrganization entity)
 	{
 		this.SendPropertyChanging();
@@ -4748,16 +4902,76 @@ public partial class aspnet_User : INotifyPropertyChanging, INotifyPropertyChang
 		entity.aspnet_User = null;
 	}
 	
-	private void attach_OrganizationUserRankings(OrganizationUserRanking entity)
+	private void attach_ClaimedPositions(ClaimedPosition entity)
 	{
 		this.SendPropertyChanging();
 		entity.aspnet_User = this;
 	}
 	
-	private void detach_OrganizationUserRankings(OrganizationUserRanking entity)
+	private void detach_ClaimedPositions(ClaimedPosition entity)
 	{
 		this.SendPropertyChanging();
 		entity.aspnet_User = null;
+	}
+	
+	private void attach_Organizations(Organization entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_Organizations(Organization entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_Organizations1(Organization entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = this;
+	}
+	
+	private void detach_Organizations1(Organization entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = null;
+	}
+	
+	private void attach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_OrganizationEventPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = this;
+	}
+	
+	private void detach_OrganizationEventPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User = null;
+	}
+	
+	private void attach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = this;
+	}
+	
+	private void detach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.aspnet_User1 = null;
 	}
 }
 
@@ -4779,15 +4993,15 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 	
 	private EntitySet<RebuildQualifier> _RebuildQualifiers;
 	
-	private EntitySet<UserQualifier> _UserQualifiers;
-	
-	private EntitySet<UserBasicNeed> _UserBasicNeeds;
-	
 	private EntitySet<ProfileAddress> _ProfileAddresses;
 	
 	private EntitySet<TicketProperty> _TicketProperties;
 	
 	private EntitySet<TicketProperty> _TicketProperties1;
+	
+	private EntitySet<UserQualifier> _UserQualifiers;
+	
+	private EntitySet<UserBasicNeed> _UserBasicNeeds;
 	
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -4807,11 +5021,11 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 	{
 		this._RebuildRebuildStatus = new EntitySet<RebuildRebuildStatus>(new Action<RebuildRebuildStatus>(this.attach_RebuildRebuildStatus), new Action<RebuildRebuildStatus>(this.detach_RebuildRebuildStatus));
 		this._RebuildQualifiers = new EntitySet<RebuildQualifier>(new Action<RebuildQualifier>(this.attach_RebuildQualifiers), new Action<RebuildQualifier>(this.detach_RebuildQualifiers));
-		this._UserQualifiers = new EntitySet<UserQualifier>(new Action<UserQualifier>(this.attach_UserQualifiers), new Action<UserQualifier>(this.detach_UserQualifiers));
-		this._UserBasicNeeds = new EntitySet<UserBasicNeed>(new Action<UserBasicNeed>(this.attach_UserBasicNeeds), new Action<UserBasicNeed>(this.detach_UserBasicNeeds));
 		this._ProfileAddresses = new EntitySet<ProfileAddress>(new Action<ProfileAddress>(this.attach_ProfileAddresses), new Action<ProfileAddress>(this.detach_ProfileAddresses));
 		this._TicketProperties = new EntitySet<TicketProperty>(new Action<TicketProperty>(this.attach_TicketProperties), new Action<TicketProperty>(this.detach_TicketProperties));
 		this._TicketProperties1 = new EntitySet<TicketProperty>(new Action<TicketProperty>(this.attach_TicketProperties1), new Action<TicketProperty>(this.detach_TicketProperties1));
+		this._UserQualifiers = new EntitySet<UserQualifier>(new Action<UserQualifier>(this.attach_UserQualifiers), new Action<UserQualifier>(this.detach_UserQualifiers));
+		this._UserBasicNeeds = new EntitySet<UserBasicNeed>(new Action<UserBasicNeed>(this.attach_UserBasicNeeds), new Action<UserBasicNeed>(this.detach_UserBasicNeeds));
 		OnCreated();
 	}
 	
@@ -4921,32 +5135,6 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserQualifier", Storage="_UserQualifiers", ThisKey="RebuildStatusId", OtherKey="QualifierId")]
-	public EntitySet<UserQualifier> UserQualifiers
-	{
-		get
-		{
-			return this._UserQualifiers;
-		}
-		set
-		{
-			this._UserQualifiers.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserBasicNeed", Storage="_UserBasicNeeds", ThisKey="RebuildStatusId", OtherKey="RebuildStatusId")]
-	public EntitySet<UserBasicNeed> UserBasicNeeds
-	{
-		get
-		{
-			return this._UserBasicNeeds;
-		}
-		set
-		{
-			this._UserBasicNeeds.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_ProfileAddress", Storage="_ProfileAddresses", ThisKey="RebuildStatusId", OtherKey="HomeTypeId")]
 	public EntitySet<ProfileAddress> ProfileAddresses
 	{
@@ -4983,6 +5171,32 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 		set
 		{
 			this._TicketProperties1.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserQualifier", Storage="_UserQualifiers", ThisKey="RebuildStatusId", OtherKey="QualifierId")]
+	public EntitySet<UserQualifier> UserQualifiers
+	{
+		get
+		{
+			return this._UserQualifiers;
+		}
+		set
+		{
+			this._UserQualifiers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserBasicNeed", Storage="_UserBasicNeeds", ThisKey="RebuildStatusId", OtherKey="RebuildStatusId")]
+	public EntitySet<UserBasicNeed> UserBasicNeeds
+	{
+		get
+		{
+			return this._UserBasicNeeds;
+		}
+		set
+		{
+			this._UserBasicNeeds.Assign(value);
 		}
 	}
 	
@@ -5030,30 +5244,6 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 		entity.RebuildStatus = null;
 	}
 	
-	private void attach_UserQualifiers(UserQualifier entity)
-	{
-		this.SendPropertyChanging();
-		entity.RebuildStatus = this;
-	}
-	
-	private void detach_UserQualifiers(UserQualifier entity)
-	{
-		this.SendPropertyChanging();
-		entity.RebuildStatus = null;
-	}
-	
-	private void attach_UserBasicNeeds(UserBasicNeed entity)
-	{
-		this.SendPropertyChanging();
-		entity.RebuildStatus = this;
-	}
-	
-	private void detach_UserBasicNeeds(UserBasicNeed entity)
-	{
-		this.SendPropertyChanging();
-		entity.RebuildStatus = null;
-	}
-	
 	private void attach_ProfileAddresses(ProfileAddress entity)
 	{
 		this.SendPropertyChanging();
@@ -5088,6 +5278,30 @@ public partial class RebuildStatus : INotifyPropertyChanging, INotifyPropertyCha
 	{
 		this.SendPropertyChanging();
 		entity.RebuildStatus1 = null;
+	}
+	
+	private void attach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.RebuildStatus = this;
+	}
+	
+	private void detach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.RebuildStatus = null;
+	}
+	
+	private void attach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.RebuildStatus = this;
+	}
+	
+	private void detach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.RebuildStatus = null;
 	}
 }
 
@@ -8676,11 +8890,11 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 	
 	private string _Description;
 	
-	private EntitySet<UserSliderTick> _UserSliderTicks;
-	
 	private EntitySet<Product> _Products;
 	
 	private EntitySet<ItemRecoveryStage> _ItemRecoveryStages;
+	
+	private EntitySet<UserSliderTick> _UserSliderTicks;
 	
 	private EntityRef<Slider> _Slider;
 	
@@ -8704,9 +8918,9 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 	
 	public SliderTick()
 	{
-		this._UserSliderTicks = new EntitySet<UserSliderTick>(new Action<UserSliderTick>(this.attach_UserSliderTicks), new Action<UserSliderTick>(this.detach_UserSliderTicks));
 		this._Products = new EntitySet<Product>(new Action<Product>(this.attach_Products), new Action<Product>(this.detach_Products));
 		this._ItemRecoveryStages = new EntitySet<ItemRecoveryStage>(new Action<ItemRecoveryStage>(this.attach_ItemRecoveryStages), new Action<ItemRecoveryStage>(this.detach_ItemRecoveryStages));
+		this._UserSliderTicks = new EntitySet<UserSliderTick>(new Action<UserSliderTick>(this.attach_UserSliderTicks), new Action<UserSliderTick>(this.detach_UserSliderTicks));
 		this._Slider = default(EntityRef<Slider>);
 		OnCreated();
 	}
@@ -8835,19 +9049,6 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SliderTick_UserSliderTick", Storage="_UserSliderTicks", ThisKey="SliderTickId", OtherKey="SliderTickId")]
-	public EntitySet<UserSliderTick> UserSliderTicks
-	{
-		get
-		{
-			return this._UserSliderTicks;
-		}
-		set
-		{
-			this._UserSliderTicks.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SliderTick_Product", Storage="_Products", ThisKey="SliderTickId", OtherKey="RebuildStageId")]
 	public EntitySet<Product> Products
 	{
@@ -8871,6 +9072,19 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 		set
 		{
 			this._ItemRecoveryStages.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SliderTick_UserSliderTick", Storage="_UserSliderTicks", ThisKey="SliderTickId", OtherKey="SliderTickId")]
+	public EntitySet<UserSliderTick> UserSliderTicks
+	{
+		get
+		{
+			return this._UserSliderTicks;
+		}
+		set
+		{
+			this._UserSliderTicks.Assign(value);
 		}
 	}
 	
@@ -8928,18 +9142,6 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 		}
 	}
 	
-	private void attach_UserSliderTicks(UserSliderTick entity)
-	{
-		this.SendPropertyChanging();
-		entity.SliderTick = this;
-	}
-	
-	private void detach_UserSliderTicks(UserSliderTick entity)
-	{
-		this.SendPropertyChanging();
-		entity.SliderTick = null;
-	}
-	
 	private void attach_Products(Product entity)
 	{
 		this.SendPropertyChanging();
@@ -8959,6 +9161,18 @@ public partial class SliderTick : INotifyPropertyChanging, INotifyPropertyChange
 	}
 	
 	private void detach_ItemRecoveryStages(ItemRecoveryStage entity)
+	{
+		this.SendPropertyChanging();
+		entity.SliderTick = null;
+	}
+	
+	private void attach_UserSliderTicks(UserSliderTick entity)
+	{
+		this.SendPropertyChanging();
+		entity.SliderTick = this;
+	}
+	
+	private void detach_UserSliderTicks(UserSliderTick entity)
 	{
 		this.SendPropertyChanging();
 		entity.SliderTick = null;
@@ -11136,840 +11350,6 @@ public partial class UserUserRelationship : INotifyPropertyChanging, INotifyProp
 	{
 		this.SendPropertyChanging();
 		entity.UserUserRelationship = null;
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserHousing")]
-public partial class UserHousing : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserHousingId;
-	
-	private System.Guid _UserId;
-	
-	private System.Guid _HousingId;
-	
-	private System.DateTime _CreatedOn;
-	
-	private System.Guid _CreatedBy;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<aspnet_User> _aspnet_User1;
-	
-	private EntityRef<Housing> _Housing;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserHousingIdChanging(System.Guid value);
-    partial void OnUserHousingIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnHousingIdChanging(System.Guid value);
-    partial void OnHousingIdChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    partial void OnCreatedByChanging(System.Guid value);
-    partial void OnCreatedByChanged();
-    #endregion
-	
-	public UserHousing()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._aspnet_User1 = default(EntityRef<aspnet_User>);
-		this._Housing = default(EntityRef<Housing>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserHousingId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserHousingId
-	{
-		get
-		{
-			return this._UserHousingId;
-		}
-		set
-		{
-			if ((this._UserHousingId != value))
-			{
-				this.OnUserHousingIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserHousingId = value;
-				this.SendPropertyChanged("UserHousingId");
-				this.OnUserHousingIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HousingId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid HousingId
-	{
-		get
-		{
-			return this._HousingId;
-		}
-		set
-		{
-			if ((this._HousingId != value))
-			{
-				if (this._Housing.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnHousingIdChanging(value);
-				this.SendPropertyChanging();
-				this._HousingId = value;
-				this.SendPropertyChanged("HousingId");
-				this.OnHousingIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid CreatedBy
-	{
-		get
-		{
-			return this._CreatedBy;
-		}
-		set
-		{
-			if ((this._CreatedBy != value))
-			{
-				if (this._aspnet_User1.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnCreatedByChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedBy = value;
-				this.SendPropertyChanged("CreatedBy");
-				this.OnCreatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserHousings.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserHousings.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing1", Storage="_aspnet_User1", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User1
-	{
-		get
-		{
-			return this._aspnet_User1.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User1.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User1.Entity = null;
-					previousValue.UserHousings1.Remove(this);
-				}
-				this._aspnet_User1.Entity = value;
-				if ((value != null))
-				{
-					value.UserHousings1.Add(this);
-					this._CreatedBy = value.UserId;
-				}
-				else
-				{
-					this._CreatedBy = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User1");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Housing_UserHousing", Storage="_Housing", ThisKey="HousingId", OtherKey="HousingId", IsForeignKey=true)]
-	public Housing Housing
-	{
-		get
-		{
-			return this._Housing.Entity;
-		}
-		set
-		{
-			Housing previousValue = this._Housing.Entity;
-			if (((previousValue != value) 
-						|| (this._Housing.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Housing.Entity = null;
-					previousValue.UserHousings.Remove(this);
-				}
-				this._Housing.Entity = value;
-				if ((value != null))
-				{
-					value.UserHousings.Add(this);
-					this._HousingId = value.HousingId;
-				}
-				else
-				{
-					this._HousingId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Housing");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserQualifier")]
-public partial class UserQualifier : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserQualifierId;
-	
-	private System.Guid _UserId;
-	
-	private System.Guid _QualifierId;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<RebuildStatus> _RebuildStatus;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserQualifierIdChanging(System.Guid value);
-    partial void OnUserQualifierIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnQualifierIdChanging(System.Guid value);
-    partial void OnQualifierIdChanged();
-    #endregion
-	
-	public UserQualifier()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._RebuildStatus = default(EntityRef<RebuildStatus>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserQualifierId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserQualifierId
-	{
-		get
-		{
-			return this._UserQualifierId;
-		}
-		set
-		{
-			if ((this._UserQualifierId != value))
-			{
-				this.OnUserQualifierIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserQualifierId = value;
-				this.SendPropertyChanged("UserQualifierId");
-				this.OnUserQualifierIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_QualifierId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid QualifierId
-	{
-		get
-		{
-			return this._QualifierId;
-		}
-		set
-		{
-			if ((this._QualifierId != value))
-			{
-				if (this._RebuildStatus.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnQualifierIdChanging(value);
-				this.SendPropertyChanging();
-				this._QualifierId = value;
-				this.SendPropertyChanged("QualifierId");
-				this.OnQualifierIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserQualifier", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserQualifiers.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserQualifiers.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserQualifier", Storage="_RebuildStatus", ThisKey="QualifierId", OtherKey="RebuildStatusId", IsForeignKey=true)]
-	public RebuildStatus RebuildStatus
-	{
-		get
-		{
-			return this._RebuildStatus.Entity;
-		}
-		set
-		{
-			RebuildStatus previousValue = this._RebuildStatus.Entity;
-			if (((previousValue != value) 
-						|| (this._RebuildStatus.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._RebuildStatus.Entity = null;
-					previousValue.UserQualifiers.Remove(this);
-				}
-				this._RebuildStatus.Entity = value;
-				if ((value != null))
-				{
-					value.UserQualifiers.Add(this);
-					this._QualifierId = value.RebuildStatusId;
-				}
-				else
-				{
-					this._QualifierId = default(System.Guid);
-				}
-				this.SendPropertyChanged("RebuildStatus");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserSliderTick")]
-public partial class UserSliderTick : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserSliderTickId;
-	
-	private System.Guid _SliderId;
-	
-	private System.Nullable<System.Guid> _SurvivorId;
-	
-	private System.Nullable<System.Guid> _RebuildId;
-	
-	private System.Guid _SliderTickId;
-	
-	private System.Guid _UserId;
-	
-	private System.DateTime _CreatedOn;
-	
-	private EntityRef<UserSliderTick> _UserSliderTick2;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<SliderTick> _SliderTick;
-	
-	private EntityRef<UserSliderTick> _UserSliderTick1;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserSliderTickIdChanging(System.Guid value);
-    partial void OnUserSliderTickIdChanged();
-    partial void OnSliderIdChanging(System.Guid value);
-    partial void OnSliderIdChanged();
-    partial void OnSurvivorIdChanging(System.Nullable<System.Guid> value);
-    partial void OnSurvivorIdChanged();
-    partial void OnRebuildIdChanging(System.Nullable<System.Guid> value);
-    partial void OnRebuildIdChanged();
-    partial void OnSliderTickIdChanging(System.Guid value);
-    partial void OnSliderTickIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    #endregion
-	
-	public UserSliderTick()
-	{
-		this._UserSliderTick2 = default(EntityRef<UserSliderTick>);
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._SliderTick = default(EntityRef<SliderTick>);
-		this._UserSliderTick1 = default(EntityRef<UserSliderTick>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserSliderTickId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserSliderTickId
-	{
-		get
-		{
-			return this._UserSliderTickId;
-		}
-		set
-		{
-			if ((this._UserSliderTickId != value))
-			{
-				if (this._UserSliderTick1.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserSliderTickIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserSliderTickId = value;
-				this.SendPropertyChanged("UserSliderTickId");
-				this.OnUserSliderTickIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SliderId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid SliderId
-	{
-		get
-		{
-			return this._SliderId;
-		}
-		set
-		{
-			if ((this._SliderId != value))
-			{
-				this.OnSliderIdChanging(value);
-				this.SendPropertyChanging();
-				this._SliderId = value;
-				this.SendPropertyChanged("SliderId");
-				this.OnSliderIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SurvivorId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> SurvivorId
-	{
-		get
-		{
-			return this._SurvivorId;
-		}
-		set
-		{
-			if ((this._SurvivorId != value))
-			{
-				this.OnSurvivorIdChanging(value);
-				this.SendPropertyChanging();
-				this._SurvivorId = value;
-				this.SendPropertyChanged("SurvivorId");
-				this.OnSurvivorIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RebuildId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> RebuildId
-	{
-		get
-		{
-			return this._RebuildId;
-		}
-		set
-		{
-			if ((this._RebuildId != value))
-			{
-				this.OnRebuildIdChanging(value);
-				this.SendPropertyChanging();
-				this._RebuildId = value;
-				this.SendPropertyChanged("RebuildId");
-				this.OnRebuildIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SliderTickId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid SliderTickId
-	{
-		get
-		{
-			return this._SliderTickId;
-		}
-		set
-		{
-			if ((this._SliderTickId != value))
-			{
-				if (this._SliderTick.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnSliderTickIdChanging(value);
-				this.SendPropertyChanging();
-				this._SliderTickId = value;
-				this.SendPropertyChanged("SliderTickId");
-				this.OnSliderTickIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserSliderTick_UserSliderTick", Storage="_UserSliderTick2", ThisKey="UserSliderTickId", OtherKey="UserSliderTickId", IsUnique=true, IsForeignKey=false)]
-	public UserSliderTick UserSliderTick2
-	{
-		get
-		{
-			return this._UserSliderTick2.Entity;
-		}
-		set
-		{
-			UserSliderTick previousValue = this._UserSliderTick2.Entity;
-			if (((previousValue != value) 
-						|| (this._UserSliderTick2.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._UserSliderTick2.Entity = null;
-					previousValue.UserSliderTick1 = null;
-				}
-				this._UserSliderTick2.Entity = value;
-				if ((value != null))
-				{
-					value.UserSliderTick1 = this;
-				}
-				this.SendPropertyChanged("UserSliderTick2");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserSliderTick", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserSliderTicks.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserSliderTicks.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SliderTick_UserSliderTick", Storage="_SliderTick", ThisKey="SliderTickId", OtherKey="SliderTickId", IsForeignKey=true)]
-	public SliderTick SliderTick
-	{
-		get
-		{
-			return this._SliderTick.Entity;
-		}
-		set
-		{
-			SliderTick previousValue = this._SliderTick.Entity;
-			if (((previousValue != value) 
-						|| (this._SliderTick.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._SliderTick.Entity = null;
-					previousValue.UserSliderTicks.Remove(this);
-				}
-				this._SliderTick.Entity = value;
-				if ((value != null))
-				{
-					value.UserSliderTicks.Add(this);
-					this._SliderTickId = value.SliderTickId;
-				}
-				else
-				{
-					this._SliderTickId = default(System.Guid);
-				}
-				this.SendPropertyChanged("SliderTick");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserSliderTick_UserSliderTick", Storage="_UserSliderTick1", ThisKey="UserSliderTickId", OtherKey="UserSliderTickId", IsForeignKey=true)]
-	public UserSliderTick UserSliderTick1
-	{
-		get
-		{
-			return this._UserSliderTick1.Entity;
-		}
-		set
-		{
-			UserSliderTick previousValue = this._UserSliderTick1.Entity;
-			if (((previousValue != value) 
-						|| (this._UserSliderTick1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._UserSliderTick1.Entity = null;
-					previousValue.UserSliderTick2 = null;
-				}
-				this._UserSliderTick1.Entity = value;
-				if ((value != null))
-				{
-					value.UserSliderTick2 = this;
-					this._UserSliderTickId = value.UserSliderTickId;
-				}
-				else
-				{
-					this._UserSliderTickId = default(System.Guid);
-				}
-				this.SendPropertyChanged("UserSliderTick1");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
 	}
 }
 
@@ -26771,198 +26151,6 @@ public partial class UserDonation : INotifyPropertyChanging, INotifyPropertyChan
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserBasicNeed")]
-public partial class UserBasicNeed : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserBasicNeedId;
-	
-	private System.Guid _RebuildStatusId;
-	
-	private System.Guid _UserId;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<RebuildStatus> _RebuildStatus;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserBasicNeedIdChanging(System.Guid value);
-    partial void OnUserBasicNeedIdChanged();
-    partial void OnRebuildStatusIdChanging(System.Guid value);
-    partial void OnRebuildStatusIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    #endregion
-	
-	public UserBasicNeed()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._RebuildStatus = default(EntityRef<RebuildStatus>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserBasicNeedId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserBasicNeedId
-	{
-		get
-		{
-			return this._UserBasicNeedId;
-		}
-		set
-		{
-			if ((this._UserBasicNeedId != value))
-			{
-				this.OnUserBasicNeedIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserBasicNeedId = value;
-				this.SendPropertyChanged("UserBasicNeedId");
-				this.OnUserBasicNeedIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RebuildStatusId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid RebuildStatusId
-	{
-		get
-		{
-			return this._RebuildStatusId;
-		}
-		set
-		{
-			if ((this._RebuildStatusId != value))
-			{
-				if (this._RebuildStatus.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnRebuildStatusIdChanging(value);
-				this.SendPropertyChanging();
-				this._RebuildStatusId = value;
-				this.SendPropertyChanged("RebuildStatusId");
-				this.OnRebuildStatusIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserBasicNeed", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserBasicNeeds.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserBasicNeeds.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserBasicNeed", Storage="_RebuildStatus", ThisKey="RebuildStatusId", OtherKey="RebuildStatusId", IsForeignKey=true)]
-	public RebuildStatus RebuildStatus
-	{
-		get
-		{
-			return this._RebuildStatus.Entity;
-		}
-		set
-		{
-			RebuildStatus previousValue = this._RebuildStatus.Entity;
-			if (((previousValue != value) 
-						|| (this._RebuildStatus.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._RebuildStatus.Entity = null;
-					previousValue.UserBasicNeeds.Remove(this);
-				}
-				this._RebuildStatus.Entity = value;
-				if ((value != null))
-				{
-					value.UserBasicNeeds.Add(this);
-					this._RebuildStatusId = value.RebuildStatusId;
-				}
-				else
-				{
-					this._RebuildStatusId = default(System.Guid);
-				}
-				this.SendPropertyChanged("RebuildStatus");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ProfileAddress")]
 public partial class ProfileAddress : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -28305,6 +27493,8 @@ public partial class County : INotifyPropertyChanging, INotifyPropertyChanged
 	
 	private EntitySet<FEMAAssistanceGrant> _FEMAAssistanceGrants;
 	
+	private EntitySet<OrganizationLocation> _OrganizationLocations;
+	
 	private EntitySet<OrganizationEvent> _OrganizationEvents;
 	
     #region Extensibility Method Definitions
@@ -28328,6 +27518,7 @@ public partial class County : INotifyPropertyChanging, INotifyPropertyChanged
 		this._EmergencyManagments = new EntitySet<EmergencyManagment>(new Action<EmergencyManagment>(this.attach_EmergencyManagments), new Action<EmergencyManagment>(this.detach_EmergencyManagments));
 		this._EventCounties = new EntitySet<EventCounty>(new Action<EventCounty>(this.attach_EventCounties), new Action<EventCounty>(this.detach_EventCounties));
 		this._FEMAAssistanceGrants = new EntitySet<FEMAAssistanceGrant>(new Action<FEMAAssistanceGrant>(this.attach_FEMAAssistanceGrants), new Action<FEMAAssistanceGrant>(this.detach_FEMAAssistanceGrants));
+		this._OrganizationLocations = new EntitySet<OrganizationLocation>(new Action<OrganizationLocation>(this.attach_OrganizationLocations), new Action<OrganizationLocation>(this.detach_OrganizationLocations));
 		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
 		OnCreated();
 	}
@@ -28471,6 +27662,19 @@ public partial class County : INotifyPropertyChanging, INotifyPropertyChanged
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="County_OrganizationLocation", Storage="_OrganizationLocations", ThisKey="CountyId", OtherKey="CountyId")]
+	public EntitySet<OrganizationLocation> OrganizationLocations
+	{
+		get
+		{
+			return this._OrganizationLocations;
+		}
+		set
+		{
+			this._OrganizationLocations.Assign(value);
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="County_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="CountyId", OtherKey="StagingCountyId")]
 	public EntitySet<OrganizationEvent> OrganizationEvents
 	{
@@ -28535,6 +27739,18 @@ public partial class County : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 	
 	private void detach_FEMAAssistanceGrants(FEMAAssistanceGrant entity)
+	{
+		this.SendPropertyChanging();
+		entity.County = null;
+	}
+	
+	private void attach_OrganizationLocations(OrganizationLocation entity)
+	{
+		this.SendPropertyChanging();
+		entity.County = this;
+	}
+	
+	private void detach_OrganizationLocations(OrganizationLocation entity)
 	{
 		this.SendPropertyChanging();
 		entity.County = null;
@@ -29318,490 +28534,6 @@ public partial class EventState : INotifyPropertyChanging, INotifyPropertyChange
 		{
 			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 		}
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Timesheet")]
-public partial class Timesheet : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _TimesheetId;
-	
-	private System.Guid _UserId;
-	
-	private System.Nullable<System.Guid> _OrganizationId;
-	
-	private System.Nullable<System.Guid> _UserOrganizationEventId;
-	
-	private System.Nullable<System.Guid> _TaskTypeId;
-	
-	private string _Description;
-	
-	private string _WorkCompleted;
-	
-	private System.DateTime _TimeIn;
-	
-	private System.Nullable<System.DateTime> _TimeOut;
-	
-	private bool _Error;
-	
-	private bool _IsDeleted;
-	
-	private System.Nullable<System.DateTime> _CreatedOn;
-	
-	private System.Nullable<System.Guid> _EditedBy;
-	
-	private System.Nullable<System.DateTime> _EditedOn;
-	
-	private EntitySet<SurveyTimesheet> _SurveyTimesheets;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<TaskType> _TaskType;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnTimesheetIdChanging(System.Guid value);
-    partial void OnTimesheetIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
-    partial void OnOrganizationIdChanged();
-    partial void OnUserOrganizationEventIdChanging(System.Nullable<System.Guid> value);
-    partial void OnUserOrganizationEventIdChanged();
-    partial void OnTaskTypeIdChanging(System.Nullable<System.Guid> value);
-    partial void OnTaskTypeIdChanged();
-    partial void OnDescriptionChanging(string value);
-    partial void OnDescriptionChanged();
-    partial void OnWorkCompletedChanging(string value);
-    partial void OnWorkCompletedChanged();
-    partial void OnTimeInChanging(System.DateTime value);
-    partial void OnTimeInChanged();
-    partial void OnTimeOutChanging(System.Nullable<System.DateTime> value);
-    partial void OnTimeOutChanged();
-    partial void OnErrorChanging(bool value);
-    partial void OnErrorChanged();
-    partial void OnIsDeletedChanging(bool value);
-    partial void OnIsDeletedChanged();
-    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnCreatedOnChanged();
-    partial void OnEditedByChanging(System.Nullable<System.Guid> value);
-    partial void OnEditedByChanged();
-    partial void OnEditedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnEditedOnChanged();
-    #endregion
-	
-	public Timesheet()
-	{
-		this._SurveyTimesheets = new EntitySet<SurveyTimesheet>(new Action<SurveyTimesheet>(this.attach_SurveyTimesheets), new Action<SurveyTimesheet>(this.detach_SurveyTimesheets));
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._TaskType = default(EntityRef<TaskType>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimesheetId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid TimesheetId
-	{
-		get
-		{
-			return this._TimesheetId;
-		}
-		set
-		{
-			if ((this._TimesheetId != value))
-			{
-				this.OnTimesheetIdChanging(value);
-				this.SendPropertyChanging();
-				this._TimesheetId = value;
-				this.SendPropertyChanged("TimesheetId");
-				this.OnTimesheetIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> OrganizationId
-	{
-		get
-		{
-			return this._OrganizationId;
-		}
-		set
-		{
-			if ((this._OrganizationId != value))
-			{
-				this.OnOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationId = value;
-				this.SendPropertyChanged("OrganizationId");
-				this.OnOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationEventId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> UserOrganizationEventId
-	{
-		get
-		{
-			return this._UserOrganizationEventId;
-		}
-		set
-		{
-			if ((this._UserOrganizationEventId != value))
-			{
-				this.OnUserOrganizationEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserOrganizationEventId = value;
-				this.SendPropertyChanged("UserOrganizationEventId");
-				this.OnUserOrganizationEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TaskTypeId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> TaskTypeId
-	{
-		get
-		{
-			return this._TaskTypeId;
-		}
-		set
-		{
-			if ((this._TaskTypeId != value))
-			{
-				if (this._TaskType.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnTaskTypeIdChanging(value);
-				this.SendPropertyChanging();
-				this._TaskTypeId = value;
-				this.SendPropertyChanged("TaskTypeId");
-				this.OnTaskTypeIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
-	public string Description
-	{
-		get
-		{
-			return this._Description;
-		}
-		set
-		{
-			if ((this._Description != value))
-			{
-				this.OnDescriptionChanging(value);
-				this.SendPropertyChanging();
-				this._Description = value;
-				this.SendPropertyChanged("Description");
-				this.OnDescriptionChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkCompleted", DbType="VarChar(MAX)")]
-	public string WorkCompleted
-	{
-		get
-		{
-			return this._WorkCompleted;
-		}
-		set
-		{
-			if ((this._WorkCompleted != value))
-			{
-				this.OnWorkCompletedChanging(value);
-				this.SendPropertyChanging();
-				this._WorkCompleted = value;
-				this.SendPropertyChanged("WorkCompleted");
-				this.OnWorkCompletedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimeIn", DbType="DateTime NOT NULL")]
-	public System.DateTime TimeIn
-	{
-		get
-		{
-			return this._TimeIn;
-		}
-		set
-		{
-			if ((this._TimeIn != value))
-			{
-				this.OnTimeInChanging(value);
-				this.SendPropertyChanging();
-				this._TimeIn = value;
-				this.SendPropertyChanged("TimeIn");
-				this.OnTimeInChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimeOut", DbType="DateTime")]
-	public System.Nullable<System.DateTime> TimeOut
-	{
-		get
-		{
-			return this._TimeOut;
-		}
-		set
-		{
-			if ((this._TimeOut != value))
-			{
-				this.OnTimeOutChanging(value);
-				this.SendPropertyChanging();
-				this._TimeOut = value;
-				this.SendPropertyChanged("TimeOut");
-				this.OnTimeOutChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Error", DbType="Bit NOT NULL")]
-	public bool Error
-	{
-		get
-		{
-			return this._Error;
-		}
-		set
-		{
-			if ((this._Error != value))
-			{
-				this.OnErrorChanging(value);
-				this.SendPropertyChanging();
-				this._Error = value;
-				this.SendPropertyChanged("Error");
-				this.OnErrorChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit NOT NULL")]
-	public bool IsDeleted
-	{
-		get
-		{
-			return this._IsDeleted;
-		}
-		set
-		{
-			if ((this._IsDeleted != value))
-			{
-				this.OnIsDeletedChanging(value);
-				this.SendPropertyChanging();
-				this._IsDeleted = value;
-				this.SendPropertyChanged("IsDeleted");
-				this.OnIsDeletedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EditedBy", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> EditedBy
-	{
-		get
-		{
-			return this._EditedBy;
-		}
-		set
-		{
-			if ((this._EditedBy != value))
-			{
-				this.OnEditedByChanging(value);
-				this.SendPropertyChanging();
-				this._EditedBy = value;
-				this.SendPropertyChanged("EditedBy");
-				this.OnEditedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EditedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> EditedOn
-	{
-		get
-		{
-			return this._EditedOn;
-		}
-		set
-		{
-			if ((this._EditedOn != value))
-			{
-				this.OnEditedOnChanging(value);
-				this.SendPropertyChanging();
-				this._EditedOn = value;
-				this.SendPropertyChanged("EditedOn");
-				this.OnEditedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Timesheet_SurveyTimesheet", Storage="_SurveyTimesheets", ThisKey="TimesheetId", OtherKey="TimesheetId")]
-	public EntitySet<SurveyTimesheet> SurveyTimesheets
-	{
-		get
-		{
-			return this._SurveyTimesheets;
-		}
-		set
-		{
-			this._SurveyTimesheets.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Timesheet", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.Timesheets.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.Timesheets.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TaskType_Timesheet", Storage="_TaskType", ThisKey="TaskTypeId", OtherKey="TaskTypeId", IsForeignKey=true)]
-	public TaskType TaskType
-	{
-		get
-		{
-			return this._TaskType.Entity;
-		}
-		set
-		{
-			TaskType previousValue = this._TaskType.Entity;
-			if (((previousValue != value) 
-						|| (this._TaskType.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._TaskType.Entity = null;
-					previousValue.Timesheets.Remove(this);
-				}
-				this._TaskType.Entity = value;
-				if ((value != null))
-				{
-					value.Timesheets.Add(this);
-					this._TaskTypeId = value.TaskTypeId;
-				}
-				else
-				{
-					this._TaskTypeId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("TaskType");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_SurveyTimesheets(SurveyTimesheet entity)
-	{
-		this.SendPropertyChanging();
-		entity.Timesheet = this;
-	}
-	
-	private void detach_SurveyTimesheets(SurveyTimesheet entity)
-	{
-		this.SendPropertyChanging();
-		entity.Timesheet = null;
 	}
 }
 
@@ -30890,270 +29622,6 @@ public partial class OrganizationEventPhoto : INotifyPropertyChanging, INotifyPr
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserEvent")]
-public partial class UserEvent : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserEventId;
-	
-	private System.Guid _UserId;
-	
-	private System.Guid _EventId;
-	
-	private System.Nullable<bool> _IsVictim;
-	
-	private System.Nullable<System.Guid> _CreatedBy;
-	
-	private System.Nullable<System.DateTime> _CreatedOn;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<Event> _Event;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserEventIdChanging(System.Guid value);
-    partial void OnUserEventIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnEventIdChanging(System.Guid value);
-    partial void OnEventIdChanged();
-    partial void OnIsVictimChanging(System.Nullable<bool> value);
-    partial void OnIsVictimChanged();
-    partial void OnCreatedByChanging(System.Nullable<System.Guid> value);
-    partial void OnCreatedByChanged();
-    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnCreatedOnChanged();
-    #endregion
-	
-	public UserEvent()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._Event = default(EntityRef<Event>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserEventId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserEventId
-	{
-		get
-		{
-			return this._UserEventId;
-		}
-		set
-		{
-			if ((this._UserEventId != value))
-			{
-				this.OnUserEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserEventId = value;
-				this.SendPropertyChanged("UserEventId");
-				this.OnUserEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid EventId
-	{
-		get
-		{
-			return this._EventId;
-		}
-		set
-		{
-			if ((this._EventId != value))
-			{
-				if (this._Event.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._EventId = value;
-				this.SendPropertyChanged("EventId");
-				this.OnEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVictim", DbType="Bit")]
-	public System.Nullable<bool> IsVictim
-	{
-		get
-		{
-			return this._IsVictim;
-		}
-		set
-		{
-			if ((this._IsVictim != value))
-			{
-				this.OnIsVictimChanging(value);
-				this.SendPropertyChanging();
-				this._IsVictim = value;
-				this.SendPropertyChanged("IsVictim");
-				this.OnIsVictimChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> CreatedBy
-	{
-		get
-		{
-			return this._CreatedBy;
-		}
-		set
-		{
-			if ((this._CreatedBy != value))
-			{
-				this.OnCreatedByChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedBy = value;
-				this.SendPropertyChanged("CreatedBy");
-				this.OnCreatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserEvent", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserEvents.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserEvents.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_UserEvent", Storage="_Event", ThisKey="EventId", OtherKey="EventId", IsForeignKey=true)]
-	public Event Event
-	{
-		get
-		{
-			return this._Event.Entity;
-		}
-		set
-		{
-			Event previousValue = this._Event.Entity;
-			if (((previousValue != value) 
-						|| (this._Event.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Event.Entity = null;
-					previousValue.UserEvents.Remove(this);
-				}
-				this._Event.Entity = value;
-				if ((value != null))
-				{
-					value.UserEvents.Add(this);
-					this._EventId = value.EventId;
-				}
-				else
-				{
-					this._EventId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Event");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Resource")]
 public partial class Resource : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -31534,11 +30002,11 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 	
 	private EntitySet<OrganizationEventProgram> _OrganizationEventPrograms;
 	
-	private EntitySet<OrganizationEventPosition> _OrganizationEventPositions;
-	
 	private EntitySet<ProgramPosition> _ProgramPositions;
 	
 	private EntitySet<ProgramVideoLink> _ProgramVideoLinks;
+	
+	private EntitySet<OpenPosition> _OpenPositions;
 	
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -31566,9 +30034,9 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 	{
 		this._OrganizationPrograms = new EntitySet<OrganizationProgram>(new Action<OrganizationProgram>(this.attach_OrganizationPrograms), new Action<OrganizationProgram>(this.detach_OrganizationPrograms));
 		this._OrganizationEventPrograms = new EntitySet<OrganizationEventProgram>(new Action<OrganizationEventProgram>(this.attach_OrganizationEventPrograms), new Action<OrganizationEventProgram>(this.detach_OrganizationEventPrograms));
-		this._OrganizationEventPositions = new EntitySet<OrganizationEventPosition>(new Action<OrganizationEventPosition>(this.attach_OrganizationEventPositions), new Action<OrganizationEventPosition>(this.detach_OrganizationEventPositions));
 		this._ProgramPositions = new EntitySet<ProgramPosition>(new Action<ProgramPosition>(this.attach_ProgramPositions), new Action<ProgramPosition>(this.detach_ProgramPositions));
 		this._ProgramVideoLinks = new EntitySet<ProgramVideoLink>(new Action<ProgramVideoLink>(this.attach_ProgramVideoLinks), new Action<ProgramVideoLink>(this.detach_ProgramVideoLinks));
+		this._OpenPositions = new EntitySet<OpenPosition>(new Action<OpenPosition>(this.attach_OpenPositions), new Action<OpenPosition>(this.detach_OpenPositions));
 		OnCreated();
 	}
 	
@@ -31758,19 +30226,6 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_OrganizationEventPosition", Storage="_OrganizationEventPositions", ThisKey="ProgramId", OtherKey="ProgramId")]
-	public EntitySet<OrganizationEventPosition> OrganizationEventPositions
-	{
-		get
-		{
-			return this._OrganizationEventPositions;
-		}
-		set
-		{
-			this._OrganizationEventPositions.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_ProgramPosition", Storage="_ProgramPositions", ThisKey="ProgramId", OtherKey="ProgramId")]
 	public EntitySet<ProgramPosition> ProgramPositions
 	{
@@ -31794,6 +30249,19 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 		set
 		{
 			this._ProgramVideoLinks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_OrganizationEventPosition", Storage="_OpenPositions", ThisKey="ProgramId", OtherKey="ProgramId")]
+	public EntitySet<OpenPosition> OpenPositions
+	{
+		get
+		{
+			return this._OpenPositions;
+		}
+		set
+		{
+			this._OpenPositions.Assign(value);
 		}
 	}
 	
@@ -31841,18 +30309,6 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 		entity.Program = null;
 	}
 	
-	private void attach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Program = this;
-	}
-	
-	private void detach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Program = null;
-	}
-	
 	private void attach_ProgramPositions(ProgramPosition entity)
 	{
 		this.SendPropertyChanging();
@@ -31872,6 +30328,18 @@ public partial class Program : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 	
 	private void detach_ProgramVideoLinks(ProgramVideoLink entity)
+	{
+		this.SendPropertyChanging();
+		entity.Program = null;
+	}
+	
+	private void attach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Program = this;
+	}
+	
+	private void detach_OpenPositions(OpenPosition entity)
 	{
 		this.SendPropertyChanging();
 		entity.Program = null;
@@ -32761,383 +31229,6 @@ public partial class PostImage : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserUser")]
-public partial class UserUser : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserUserId;
-	
-	private System.Guid _UserUserRelationshipId;
-	
-	private System.Nullable<System.Guid> _UserUserStatusId;
-	
-	private System.Guid _RequestingUserId;
-	
-	private System.Guid _AcceptingUserId;
-	
-	private bool _IsActive;
-	
-	private System.DateTime _RequestedOn;
-	
-	private System.Nullable<System.DateTime> _AcceptedOn;
-	
-	private System.Nullable<System.DateTime> _RemovedOn;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<UserUserRelationship> _UserUserRelationship;
-	
-	private EntityRef<UserUserStatus> _UserUserStatus;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserUserIdChanging(System.Guid value);
-    partial void OnUserUserIdChanged();
-    partial void OnUserUserRelationshipIdChanging(System.Guid value);
-    partial void OnUserUserRelationshipIdChanged();
-    partial void OnUserUserStatusIdChanging(System.Nullable<System.Guid> value);
-    partial void OnUserUserStatusIdChanged();
-    partial void OnRequestingUserIdChanging(System.Guid value);
-    partial void OnRequestingUserIdChanged();
-    partial void OnAcceptingUserIdChanging(System.Guid value);
-    partial void OnAcceptingUserIdChanged();
-    partial void OnIsActiveChanging(bool value);
-    partial void OnIsActiveChanged();
-    partial void OnRequestedOnChanging(System.DateTime value);
-    partial void OnRequestedOnChanged();
-    partial void OnAcceptedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnAcceptedOnChanged();
-    partial void OnRemovedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnRemovedOnChanged();
-    #endregion
-	
-	public UserUser()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._UserUserRelationship = default(EntityRef<UserUserRelationship>);
-		this._UserUserStatus = default(EntityRef<UserUserStatus>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserUserId
-	{
-		get
-		{
-			return this._UserUserId;
-		}
-		set
-		{
-			if ((this._UserUserId != value))
-			{
-				this.OnUserUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserUserId = value;
-				this.SendPropertyChanged("UserUserId");
-				this.OnUserUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserRelationshipId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserUserRelationshipId
-	{
-		get
-		{
-			return this._UserUserRelationshipId;
-		}
-		set
-		{
-			if ((this._UserUserRelationshipId != value))
-			{
-				if (this._UserUserRelationship.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserUserRelationshipIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserUserRelationshipId = value;
-				this.SendPropertyChanged("UserUserRelationshipId");
-				this.OnUserUserRelationshipIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserStatusId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> UserUserStatusId
-	{
-		get
-		{
-			return this._UserUserStatusId;
-		}
-		set
-		{
-			if ((this._UserUserStatusId != value))
-			{
-				if (this._UserUserStatus.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserUserStatusIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserUserStatusId = value;
-				this.SendPropertyChanged("UserUserStatusId");
-				this.OnUserUserStatusIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestingUserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid RequestingUserId
-	{
-		get
-		{
-			return this._RequestingUserId;
-		}
-		set
-		{
-			if ((this._RequestingUserId != value))
-			{
-				this.OnRequestingUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._RequestingUserId = value;
-				this.SendPropertyChanged("RequestingUserId");
-				this.OnRequestingUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptingUserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid AcceptingUserId
-	{
-		get
-		{
-			return this._AcceptingUserId;
-		}
-		set
-		{
-			if ((this._AcceptingUserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnAcceptingUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._AcceptingUserId = value;
-				this.SendPropertyChanged("AcceptingUserId");
-				this.OnAcceptingUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
-	public bool IsActive
-	{
-		get
-		{
-			return this._IsActive;
-		}
-		set
-		{
-			if ((this._IsActive != value))
-			{
-				this.OnIsActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsActive = value;
-				this.SendPropertyChanged("IsActive");
-				this.OnIsActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime RequestedOn
-	{
-		get
-		{
-			return this._RequestedOn;
-		}
-		set
-		{
-			if ((this._RequestedOn != value))
-			{
-				this.OnRequestedOnChanging(value);
-				this.SendPropertyChanging();
-				this._RequestedOn = value;
-				this.SendPropertyChanged("RequestedOn");
-				this.OnRequestedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> AcceptedOn
-	{
-		get
-		{
-			return this._AcceptedOn;
-		}
-		set
-		{
-			if ((this._AcceptedOn != value))
-			{
-				this.OnAcceptedOnChanging(value);
-				this.SendPropertyChanging();
-				this._AcceptedOn = value;
-				this.SendPropertyChanged("AcceptedOn");
-				this.OnAcceptedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RemovedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> RemovedOn
-	{
-		get
-		{
-			return this._RemovedOn;
-		}
-		set
-		{
-			if ((this._RemovedOn != value))
-			{
-				this.OnRemovedOnChanging(value);
-				this.SendPropertyChanging();
-				this._RemovedOn = value;
-				this.SendPropertyChanged("RemovedOn");
-				this.OnRemovedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserUser", Storage="_aspnet_User", ThisKey="AcceptingUserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserUsers.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserUsers.Add(this);
-					this._AcceptingUserId = value.UserId;
-				}
-				else
-				{
-					this._AcceptingUserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserUserRelationship_UserUser", Storage="_UserUserRelationship", ThisKey="UserUserRelationshipId", OtherKey="UserUserRelationshipId", IsForeignKey=true)]
-	public UserUserRelationship UserUserRelationship
-	{
-		get
-		{
-			return this._UserUserRelationship.Entity;
-		}
-		set
-		{
-			UserUserRelationship previousValue = this._UserUserRelationship.Entity;
-			if (((previousValue != value) 
-						|| (this._UserUserRelationship.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._UserUserRelationship.Entity = null;
-					previousValue.UserUsers.Remove(this);
-				}
-				this._UserUserRelationship.Entity = value;
-				if ((value != null))
-				{
-					value.UserUsers.Add(this);
-					this._UserUserRelationshipId = value.UserUserRelationshipId;
-				}
-				else
-				{
-					this._UserUserRelationshipId = default(System.Guid);
-				}
-				this.SendPropertyChanged("UserUserRelationship");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserUserStatus_UserUser", Storage="_UserUserStatus", ThisKey="UserUserStatusId", OtherKey="UserUserStatusId", IsForeignKey=true)]
-	public UserUserStatus UserUserStatus
-	{
-		get
-		{
-			return this._UserUserStatus.Entity;
-		}
-		set
-		{
-			UserUserStatus previousValue = this._UserUserStatus.Entity;
-			if (((previousValue != value) 
-						|| (this._UserUserStatus.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._UserUserStatus.Entity = null;
-					previousValue.UserUsers.Remove(this);
-				}
-				this._UserUserStatus.Entity = value;
-				if ((value != null))
-				{
-					value.UserUsers.Add(this);
-					this._UserUserStatusId = value.UserUserStatusId;
-				}
-				else
-				{
-					this._UserUserStatusId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("UserUserStatus");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserUserStatus")]
 public partial class UserUserStatus : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -33386,348 +31477,6 @@ public partial class EventType : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserOrganizationEventPosition")]
-public partial class UserOrganizationEventPosition : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserOrganizationEventPositionId;
-	
-	private System.Nullable<System.Guid> _OrganizationEventPositionDateId;
-	
-	private System.Guid _OrganizationEventPositionId;
-	
-	private System.Guid _UserId;
-	
-	private System.DateTime _CreatedOn;
-	
-	private bool _IsActive;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<OrganizationEventPositionDate> _OrganizationEventPositionDate;
-	
-	private EntityRef<OrganizationEventPosition> _OrganizationEventPosition;
-	
-	private EntityRef<OrganizationEventPosition> _OrganizationEventPosition1;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserOrganizationEventPositionIdChanging(System.Guid value);
-    partial void OnUserOrganizationEventPositionIdChanged();
-    partial void OnOrganizationEventPositionDateIdChanging(System.Nullable<System.Guid> value);
-    partial void OnOrganizationEventPositionDateIdChanged();
-    partial void OnOrganizationEventPositionIdChanging(System.Guid value);
-    partial void OnOrganizationEventPositionIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    partial void OnIsActiveChanging(bool value);
-    partial void OnIsActiveChanged();
-    #endregion
-	
-	public UserOrganizationEventPosition()
-	{
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._OrganizationEventPositionDate = default(EntityRef<OrganizationEventPositionDate>);
-		this._OrganizationEventPosition = default(EntityRef<OrganizationEventPosition>);
-		this._OrganizationEventPosition1 = default(EntityRef<OrganizationEventPosition>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserOrganizationEventPositionId
-	{
-		get
-		{
-			return this._UserOrganizationEventPositionId;
-		}
-		set
-		{
-			if ((this._UserOrganizationEventPositionId != value))
-			{
-				this.OnUserOrganizationEventPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserOrganizationEventPositionId = value;
-				this.SendPropertyChanged("UserOrganizationEventPositionId");
-				this.OnUserOrganizationEventPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionDateId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> OrganizationEventPositionDateId
-	{
-		get
-		{
-			return this._OrganizationEventPositionDateId;
-		}
-		set
-		{
-			if ((this._OrganizationEventPositionDateId != value))
-			{
-				if (this._OrganizationEventPositionDate.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationEventPositionDateIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationEventPositionDateId = value;
-				this.SendPropertyChanged("OrganizationEventPositionDateId");
-				this.OnOrganizationEventPositionDateIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid OrganizationEventPositionId
-	{
-		get
-		{
-			return this._OrganizationEventPositionId;
-		}
-		set
-		{
-			if ((this._OrganizationEventPositionId != value))
-			{
-				if ((this._OrganizationEventPosition.HasLoadedOrAssignedValue || this._OrganizationEventPosition1.HasLoadedOrAssignedValue))
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationEventPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationEventPositionId = value;
-				this.SendPropertyChanged("OrganizationEventPositionId");
-				this.OnOrganizationEventPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
-	public bool IsActive
-	{
-		get
-		{
-			return this._IsActive;
-		}
-		set
-		{
-			if ((this._IsActive != value))
-			{
-				this.OnIsActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsActive = value;
-				this.SendPropertyChanged("IsActive");
-				this.OnIsActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganizationEventPosition", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserOrganizationEventPositions.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizationEventPositions.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPositionDate_UserOrganizationEventPosition", Storage="_OrganizationEventPositionDate", ThisKey="OrganizationEventPositionDateId", OtherKey="OrganizationEventPositionDateId", IsForeignKey=true)]
-	public OrganizationEventPositionDate OrganizationEventPositionDate
-	{
-		get
-		{
-			return this._OrganizationEventPositionDate.Entity;
-		}
-		set
-		{
-			OrganizationEventPositionDate previousValue = this._OrganizationEventPositionDate.Entity;
-			if (((previousValue != value) 
-						|| (this._OrganizationEventPositionDate.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._OrganizationEventPositionDate.Entity = null;
-					previousValue.UserOrganizationEventPositions.Remove(this);
-				}
-				this._OrganizationEventPositionDate.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizationEventPositions.Add(this);
-					this._OrganizationEventPositionDateId = value.OrganizationEventPositionDateId;
-				}
-				else
-				{
-					this._OrganizationEventPositionDateId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("OrganizationEventPositionDate");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_UserOrganizationEventPosition", Storage="_OrganizationEventPosition", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId", IsForeignKey=true)]
-	public OrganizationEventPosition OrganizationEventPosition
-	{
-		get
-		{
-			return this._OrganizationEventPosition.Entity;
-		}
-		set
-		{
-			OrganizationEventPosition previousValue = this._OrganizationEventPosition.Entity;
-			if (((previousValue != value) 
-						|| (this._OrganizationEventPosition.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._OrganizationEventPosition.Entity = null;
-					previousValue.UserOrganizationEventPositions.Remove(this);
-				}
-				this._OrganizationEventPosition.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizationEventPositions.Add(this);
-					this._OrganizationEventPositionId = value.OrganizationEventPositionId;
-				}
-				else
-				{
-					this._OrganizationEventPositionId = default(System.Guid);
-				}
-				this.SendPropertyChanged("OrganizationEventPosition");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_UserOrganizationEventPosition1", Storage="_OrganizationEventPosition1", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId", IsForeignKey=true)]
-	public OrganizationEventPosition OrganizationEventPosition1
-	{
-		get
-		{
-			return this._OrganizationEventPosition1.Entity;
-		}
-		set
-		{
-			OrganizationEventPosition previousValue = this._OrganizationEventPosition1.Entity;
-			if (((previousValue != value) 
-						|| (this._OrganizationEventPosition1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._OrganizationEventPosition1.Entity = null;
-					previousValue.UserOrganizationEventPositions1.Remove(this);
-				}
-				this._OrganizationEventPosition1.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizationEventPositions1.Add(this);
-					this._OrganizationEventPositionId = value.OrganizationEventPositionId;
-				}
-				else
-				{
-					this._OrganizationEventPositionId = default(System.Guid);
-				}
-				this.SendPropertyChanged("OrganizationEventPosition1");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEventPositionDate")]
 public partial class OrganizationEventPositionDate : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -33746,7 +31495,7 @@ public partial class OrganizationEventPositionDate : INotifyPropertyChanging, IN
 	
 	private System.Guid _CreatedBy;
 	
-	private EntitySet<UserOrganizationEventPosition> _UserOrganizationEventPositions;
+	private EntitySet<ClaimedPosition> _ClaimedPositions;
 	
 	private EntityRef<aspnet_User> _aspnet_User;
 	
@@ -33772,7 +31521,7 @@ public partial class OrganizationEventPositionDate : INotifyPropertyChanging, IN
 	
 	public OrganizationEventPositionDate()
 	{
-		this._UserOrganizationEventPositions = new EntitySet<UserOrganizationEventPosition>(new Action<UserOrganizationEventPosition>(this.attach_UserOrganizationEventPositions), new Action<UserOrganizationEventPosition>(this.detach_UserOrganizationEventPositions));
+		this._ClaimedPositions = new EntitySet<ClaimedPosition>(new Action<ClaimedPosition>(this.attach_ClaimedPositions), new Action<ClaimedPosition>(this.detach_ClaimedPositions));
 		this._aspnet_User = default(EntityRef<aspnet_User>);
 		this._OrganizationEvent = default(EntityRef<OrganizationEvent>);
 		OnCreated();
@@ -33906,16 +31655,16 @@ public partial class OrganizationEventPositionDate : INotifyPropertyChanging, IN
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPositionDate_UserOrganizationEventPosition", Storage="_UserOrganizationEventPositions", ThisKey="OrganizationEventPositionDateId", OtherKey="OrganizationEventPositionDateId")]
-	public EntitySet<UserOrganizationEventPosition> UserOrganizationEventPositions
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPositionDate_ClaimedPosition", Storage="_ClaimedPositions", ThisKey="OrganizationEventPositionDateId", OtherKey="OrganizationEventPositionDateId")]
+	public EntitySet<ClaimedPosition> ClaimedPositions
 	{
 		get
 		{
-			return this._UserOrganizationEventPositions;
+			return this._ClaimedPositions;
 		}
 		set
 		{
-			this._UserOrganizationEventPositions.Assign(value);
+			this._ClaimedPositions.Assign(value);
 		}
 	}
 	
@@ -34007,1840 +31756,16 @@ public partial class OrganizationEventPositionDate : INotifyPropertyChanging, IN
 		}
 	}
 	
-	private void attach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
+	private void attach_ClaimedPositions(ClaimedPosition entity)
 	{
 		this.SendPropertyChanging();
 		entity.OrganizationEventPositionDate = this;
 	}
 	
-	private void detach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
+	private void detach_ClaimedPositions(ClaimedPosition entity)
 	{
 		this.SendPropertyChanging();
 		entity.OrganizationEventPositionDate = null;
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEventPosition")]
-public partial class OrganizationEventPosition : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _OrganizationEventPositionId;
-	
-	private System.Guid _OrganizationEventId;
-	
-	private System.Nullable<System.DateTime> _DeploymentDate;
-	
-	private System.Nullable<System.Guid> _ProgramId;
-	
-	private System.Guid _PositionId;
-	
-	private int _NumberNeeded;
-	
-	private System.Nullable<System.TimeSpan> _ArrivalTime;
-	
-	private System.Nullable<System.TimeSpan> _DepartureTime;
-	
-	private bool _HasDate;
-	
-	private bool _IsRemote;
-	
-	private bool _IsDeleted;
-	
-	private System.DateTime _CreatedOn;
-	
-	private System.Nullable<System.DateTime> _UpdatedOn;
-	
-	private System.Guid _CreatedBy;
-	
-	private System.Nullable<System.Guid> _UpdatedBy;
-	
-	private EntitySet<UserOrganizationEventPosition> _UserOrganizationEventPositions;
-	
-	private EntitySet<UserOrganizationEventPosition> _UserOrganizationEventPositions1;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<aspnet_User> _aspnet_User1;
-	
-	private EntityRef<Program> _Program;
-	
-	private EntityRef<OrganizationEvent> _OrganizationEvent;
-	
-	private EntityRef<Position> _Position;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnOrganizationEventPositionIdChanging(System.Guid value);
-    partial void OnOrganizationEventPositionIdChanged();
-    partial void OnOrganizationEventIdChanging(System.Guid value);
-    partial void OnOrganizationEventIdChanged();
-    partial void OnDeploymentDateChanging(System.Nullable<System.DateTime> value);
-    partial void OnDeploymentDateChanged();
-    partial void OnProgramIdChanging(System.Nullable<System.Guid> value);
-    partial void OnProgramIdChanged();
-    partial void OnPositionIdChanging(System.Guid value);
-    partial void OnPositionIdChanged();
-    partial void OnNumberNeededChanging(int value);
-    partial void OnNumberNeededChanged();
-    partial void OnArrivalTimeChanging(System.Nullable<System.TimeSpan> value);
-    partial void OnArrivalTimeChanged();
-    partial void OnDepartureTimeChanging(System.Nullable<System.TimeSpan> value);
-    partial void OnDepartureTimeChanged();
-    partial void OnHasDateChanging(bool value);
-    partial void OnHasDateChanged();
-    partial void OnIsRemoteChanging(bool value);
-    partial void OnIsRemoteChanged();
-    partial void OnIsDeletedChanging(bool value);
-    partial void OnIsDeletedChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    partial void OnUpdatedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnUpdatedOnChanged();
-    partial void OnCreatedByChanging(System.Guid value);
-    partial void OnCreatedByChanged();
-    partial void OnUpdatedByChanging(System.Nullable<System.Guid> value);
-    partial void OnUpdatedByChanged();
-    #endregion
-	
-	public OrganizationEventPosition()
-	{
-		this._UserOrganizationEventPositions = new EntitySet<UserOrganizationEventPosition>(new Action<UserOrganizationEventPosition>(this.attach_UserOrganizationEventPositions), new Action<UserOrganizationEventPosition>(this.detach_UserOrganizationEventPositions));
-		this._UserOrganizationEventPositions1 = new EntitySet<UserOrganizationEventPosition>(new Action<UserOrganizationEventPosition>(this.attach_UserOrganizationEventPositions1), new Action<UserOrganizationEventPosition>(this.detach_UserOrganizationEventPositions1));
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._aspnet_User1 = default(EntityRef<aspnet_User>);
-		this._Program = default(EntityRef<Program>);
-		this._OrganizationEvent = default(EntityRef<OrganizationEvent>);
-		this._Position = default(EntityRef<Position>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid OrganizationEventPositionId
-	{
-		get
-		{
-			return this._OrganizationEventPositionId;
-		}
-		set
-		{
-			if ((this._OrganizationEventPositionId != value))
-			{
-				this.OnOrganizationEventPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationEventPositionId = value;
-				this.SendPropertyChanged("OrganizationEventPositionId");
-				this.OnOrganizationEventPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid OrganizationEventId
-	{
-		get
-		{
-			return this._OrganizationEventId;
-		}
-		set
-		{
-			if ((this._OrganizationEventId != value))
-			{
-				if (this._OrganizationEvent.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationEventId = value;
-				this.SendPropertyChanged("OrganizationEventId");
-				this.OnOrganizationEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeploymentDate", DbType="DateTime")]
-	public System.Nullable<System.DateTime> DeploymentDate
-	{
-		get
-		{
-			return this._DeploymentDate;
-		}
-		set
-		{
-			if ((this._DeploymentDate != value))
-			{
-				this.OnDeploymentDateChanging(value);
-				this.SendPropertyChanging();
-				this._DeploymentDate = value;
-				this.SendPropertyChanged("DeploymentDate");
-				this.OnDeploymentDateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> ProgramId
-	{
-		get
-		{
-			return this._ProgramId;
-		}
-		set
-		{
-			if ((this._ProgramId != value))
-			{
-				if (this._Program.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnProgramIdChanging(value);
-				this.SendPropertyChanging();
-				this._ProgramId = value;
-				this.SendPropertyChanged("ProgramId");
-				this.OnProgramIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid PositionId
-	{
-		get
-		{
-			return this._PositionId;
-		}
-		set
-		{
-			if ((this._PositionId != value))
-			{
-				if (this._Position.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._PositionId = value;
-				this.SendPropertyChanged("PositionId");
-				this.OnPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NumberNeeded", DbType="Int NOT NULL")]
-	public int NumberNeeded
-	{
-		get
-		{
-			return this._NumberNeeded;
-		}
-		set
-		{
-			if ((this._NumberNeeded != value))
-			{
-				this.OnNumberNeededChanging(value);
-				this.SendPropertyChanging();
-				this._NumberNeeded = value;
-				this.SendPropertyChanged("NumberNeeded");
-				this.OnNumberNeededChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArrivalTime", DbType="Time")]
-	public System.Nullable<System.TimeSpan> ArrivalTime
-	{
-		get
-		{
-			return this._ArrivalTime;
-		}
-		set
-		{
-			if ((this._ArrivalTime != value))
-			{
-				this.OnArrivalTimeChanging(value);
-				this.SendPropertyChanging();
-				this._ArrivalTime = value;
-				this.SendPropertyChanged("ArrivalTime");
-				this.OnArrivalTimeChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DepartureTime", DbType="Time")]
-	public System.Nullable<System.TimeSpan> DepartureTime
-	{
-		get
-		{
-			return this._DepartureTime;
-		}
-		set
-		{
-			if ((this._DepartureTime != value))
-			{
-				this.OnDepartureTimeChanging(value);
-				this.SendPropertyChanging();
-				this._DepartureTime = value;
-				this.SendPropertyChanged("DepartureTime");
-				this.OnDepartureTimeChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HasDate", DbType="Bit NOT NULL")]
-	public bool HasDate
-	{
-		get
-		{
-			return this._HasDate;
-		}
-		set
-		{
-			if ((this._HasDate != value))
-			{
-				this.OnHasDateChanging(value);
-				this.SendPropertyChanging();
-				this._HasDate = value;
-				this.SendPropertyChanged("HasDate");
-				this.OnHasDateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRemote", DbType="Bit NOT NULL")]
-	public bool IsRemote
-	{
-		get
-		{
-			return this._IsRemote;
-		}
-		set
-		{
-			if ((this._IsRemote != value))
-			{
-				this.OnIsRemoteChanging(value);
-				this.SendPropertyChanging();
-				this._IsRemote = value;
-				this.SendPropertyChanged("IsRemote");
-				this.OnIsRemoteChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit NOT NULL")]
-	public bool IsDeleted
-	{
-		get
-		{
-			return this._IsDeleted;
-		}
-		set
-		{
-			if ((this._IsDeleted != value))
-			{
-				this.OnIsDeletedChanging(value);
-				this.SendPropertyChanging();
-				this._IsDeleted = value;
-				this.SendPropertyChanged("IsDeleted");
-				this.OnIsDeletedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> UpdatedOn
-	{
-		get
-		{
-			return this._UpdatedOn;
-		}
-		set
-		{
-			if ((this._UpdatedOn != value))
-			{
-				this.OnUpdatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._UpdatedOn = value;
-				this.SendPropertyChanged("UpdatedOn");
-				this.OnUpdatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid CreatedBy
-	{
-		get
-		{
-			return this._CreatedBy;
-		}
-		set
-		{
-			if ((this._CreatedBy != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnCreatedByChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedBy = value;
-				this.SendPropertyChanged("CreatedBy");
-				this.OnCreatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedBy", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> UpdatedBy
-	{
-		get
-		{
-			return this._UpdatedBy;
-		}
-		set
-		{
-			if ((this._UpdatedBy != value))
-			{
-				if (this._aspnet_User1.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUpdatedByChanging(value);
-				this.SendPropertyChanging();
-				this._UpdatedBy = value;
-				this.SendPropertyChanged("UpdatedBy");
-				this.OnUpdatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_UserOrganizationEventPosition", Storage="_UserOrganizationEventPositions", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId")]
-	public EntitySet<UserOrganizationEventPosition> UserOrganizationEventPositions
-	{
-		get
-		{
-			return this._UserOrganizationEventPositions;
-		}
-		set
-		{
-			this._UserOrganizationEventPositions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_UserOrganizationEventPosition1", Storage="_UserOrganizationEventPositions1", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId")]
-	public EntitySet<UserOrganizationEventPosition> UserOrganizationEventPositions1
-	{
-		get
-		{
-			return this._UserOrganizationEventPositions1;
-		}
-		set
-		{
-			this._UserOrganizationEventPositions1.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition", Storage="_aspnet_User", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.OrganizationEventPositions.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEventPositions.Add(this);
-					this._CreatedBy = value.UserId;
-				}
-				else
-				{
-					this._CreatedBy = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition1", Storage="_aspnet_User1", ThisKey="UpdatedBy", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User1
-	{
-		get
-		{
-			return this._aspnet_User1.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User1.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User1.Entity = null;
-					previousValue.OrganizationEventPositions1.Remove(this);
-				}
-				this._aspnet_User1.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEventPositions1.Add(this);
-					this._UpdatedBy = value.UserId;
-				}
-				else
-				{
-					this._UpdatedBy = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("aspnet_User1");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_OrganizationEventPosition", Storage="_Program", ThisKey="ProgramId", OtherKey="ProgramId", IsForeignKey=true)]
-	public Program Program
-	{
-		get
-		{
-			return this._Program.Entity;
-		}
-		set
-		{
-			Program previousValue = this._Program.Entity;
-			if (((previousValue != value) 
-						|| (this._Program.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Program.Entity = null;
-					previousValue.OrganizationEventPositions.Remove(this);
-				}
-				this._Program.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEventPositions.Add(this);
-					this._ProgramId = value.ProgramId;
-				}
-				else
-				{
-					this._ProgramId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("Program");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPosition", Storage="_OrganizationEvent", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId", IsForeignKey=true)]
-	public OrganizationEvent OrganizationEvent
-	{
-		get
-		{
-			return this._OrganizationEvent.Entity;
-		}
-		set
-		{
-			OrganizationEvent previousValue = this._OrganizationEvent.Entity;
-			if (((previousValue != value) 
-						|| (this._OrganizationEvent.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._OrganizationEvent.Entity = null;
-					previousValue.OrganizationEventPositions.Remove(this);
-				}
-				this._OrganizationEvent.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEventPositions.Add(this);
-					this._OrganizationEventId = value.OrganizationEventId;
-				}
-				else
-				{
-					this._OrganizationEventId = default(System.Guid);
-				}
-				this.SendPropertyChanged("OrganizationEvent");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_OrganizationEventPosition", Storage="_Position", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
-	public Position Position
-	{
-		get
-		{
-			return this._Position.Entity;
-		}
-		set
-		{
-			Position previousValue = this._Position.Entity;
-			if (((previousValue != value) 
-						|| (this._Position.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Position.Entity = null;
-					previousValue.OrganizationEventPositions.Remove(this);
-				}
-				this._Position.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEventPositions.Add(this);
-					this._PositionId = value.PositionId;
-				}
-				else
-				{
-					this._PositionId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Position");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEventPosition = this;
-	}
-	
-	private void detach_UserOrganizationEventPositions(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEventPosition = null;
-	}
-	
-	private void attach_UserOrganizationEventPositions1(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEventPosition1 = this;
-	}
-	
-	private void detach_UserOrganizationEventPositions1(UserOrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEventPosition1 = null;
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEvent")]
-public partial class OrganizationEvent : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _OrganizationEventId;
-	
-	private System.Guid _OrganizationId;
-	
-	private System.Nullable<System.Guid> _EventId;
-	
-	private System.Nullable<System.Guid> _ProgramId;
-	
-	private System.Nullable<System.Guid> _AddressId;
-	
-	private string _Email;
-	
-	private string _PhoneNumber;
-	
-	private string _Website;
-	
-	private System.Nullable<System.DateTime> _BeginDate;
-	
-	private System.Nullable<System.DateTime> _EndDate;
-	
-	private string _PointOfContactName;
-	
-	private System.Nullable<System.Guid> _PointOfContactUserId;
-	
-	private System.Nullable<decimal> _VolunteerHourlyRate;
-	
-	private string _StagingAddress;
-	
-	private string _StagingCity;
-	
-	private System.Nullable<System.Guid> _StagingCountyId;
-	
-	private System.Nullable<System.Guid> _StagingStateId;
-	
-	private string _StagingZipCode;
-	
-	private string _StagingCountry;
-	
-	private string _ZelloChannel;
-	
-	private System.Nullable<System.DateTime> _CreatedOn;
-	
-	private System.Nullable<System.Guid> _Createdby;
-	
-	private System.Nullable<bool> _IsVoadMember;
-	
-	private string _MissionPurpose;
-	
-	private string _FacebookGroup;
-	
-	private string _FacebookPage;
-	
-	private string _DonationURL;
-	
-	private string _VolunteerURL;
-	
-	private string _HelpURL;
-	
-	private System.Nullable<bool> _AcceptsVolunteers;
-	
-	private string _VolunteerInstructions;
-	
-	private string _LogoFileName;
-	
-	private string _URLFriendlyCampaignName;
-	
-	private string _CampaignName;
-	
-	private string _BlogURL;
-	
-	private System.Nullable<bool> _IsActive;
-	
-	private EntitySet<UserOrganizationEvent> _UserOrganizationEvents;
-	
-	private EntitySet<OrganizationEventPhoto> _OrganizationEventPhotos;
-	
-	private EntitySet<OrganizationEventProgram> _OrganizationEventPrograms;
-	
-	private EntitySet<OrganizationEventPositionDate> _OrganizationEventPositionDates;
-	
-	private EntitySet<OrganizationEventPosition> _OrganizationEventPositions;
-	
-	private EntityRef<County> _County;
-	
-	private EntityRef<Event> _Event;
-	
-	private EntityRef<Organization> _Organization;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnOrganizationEventIdChanging(System.Guid value);
-    partial void OnOrganizationEventIdChanged();
-    partial void OnOrganizationIdChanging(System.Guid value);
-    partial void OnOrganizationIdChanged();
-    partial void OnEventIdChanging(System.Nullable<System.Guid> value);
-    partial void OnEventIdChanged();
-    partial void OnProgramIdChanging(System.Nullable<System.Guid> value);
-    partial void OnProgramIdChanged();
-    partial void OnAddressIdChanging(System.Nullable<System.Guid> value);
-    partial void OnAddressIdChanged();
-    partial void OnEmailChanging(string value);
-    partial void OnEmailChanged();
-    partial void OnPhoneNumberChanging(string value);
-    partial void OnPhoneNumberChanged();
-    partial void OnWebsiteChanging(string value);
-    partial void OnWebsiteChanged();
-    partial void OnBeginDateChanging(System.Nullable<System.DateTime> value);
-    partial void OnBeginDateChanged();
-    partial void OnEndDateChanging(System.Nullable<System.DateTime> value);
-    partial void OnEndDateChanged();
-    partial void OnPointOfContactNameChanging(string value);
-    partial void OnPointOfContactNameChanged();
-    partial void OnPointOfContactUserIdChanging(System.Nullable<System.Guid> value);
-    partial void OnPointOfContactUserIdChanged();
-    partial void OnVolunteerHourlyRateChanging(System.Nullable<decimal> value);
-    partial void OnVolunteerHourlyRateChanged();
-    partial void OnStagingAddressChanging(string value);
-    partial void OnStagingAddressChanged();
-    partial void OnStagingCityChanging(string value);
-    partial void OnStagingCityChanged();
-    partial void OnStagingCountyIdChanging(System.Nullable<System.Guid> value);
-    partial void OnStagingCountyIdChanged();
-    partial void OnStagingStateIdChanging(System.Nullable<System.Guid> value);
-    partial void OnStagingStateIdChanged();
-    partial void OnStagingZipCodeChanging(string value);
-    partial void OnStagingZipCodeChanged();
-    partial void OnStagingCountryChanging(string value);
-    partial void OnStagingCountryChanged();
-    partial void OnZelloChannelChanging(string value);
-    partial void OnZelloChannelChanged();
-    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
-    partial void OnCreatedOnChanged();
-    partial void OnCreatedbyChanging(System.Nullable<System.Guid> value);
-    partial void OnCreatedbyChanged();
-    partial void OnIsVoadMemberChanging(System.Nullable<bool> value);
-    partial void OnIsVoadMemberChanged();
-    partial void OnMissionPurposeChanging(string value);
-    partial void OnMissionPurposeChanged();
-    partial void OnFacebookGroupChanging(string value);
-    partial void OnFacebookGroupChanged();
-    partial void OnFacebookPageChanging(string value);
-    partial void OnFacebookPageChanged();
-    partial void OnDonationURLChanging(string value);
-    partial void OnDonationURLChanged();
-    partial void OnVolunteerURLChanging(string value);
-    partial void OnVolunteerURLChanged();
-    partial void OnHelpURLChanging(string value);
-    partial void OnHelpURLChanged();
-    partial void OnAcceptsVolunteersChanging(System.Nullable<bool> value);
-    partial void OnAcceptsVolunteersChanged();
-    partial void OnVolunteerInstructionsChanging(string value);
-    partial void OnVolunteerInstructionsChanged();
-    partial void OnLogoFileNameChanging(string value);
-    partial void OnLogoFileNameChanged();
-    partial void OnURLFriendlyCampaignNameChanging(string value);
-    partial void OnURLFriendlyCampaignNameChanged();
-    partial void OnCampaignNameChanging(string value);
-    partial void OnCampaignNameChanged();
-    partial void OnBlogURLChanging(string value);
-    partial void OnBlogURLChanged();
-    partial void OnIsActiveChanging(System.Nullable<bool> value);
-    partial void OnIsActiveChanged();
-    #endregion
-	
-	public OrganizationEvent()
-	{
-		this._UserOrganizationEvents = new EntitySet<UserOrganizationEvent>(new Action<UserOrganizationEvent>(this.attach_UserOrganizationEvents), new Action<UserOrganizationEvent>(this.detach_UserOrganizationEvents));
-		this._OrganizationEventPhotos = new EntitySet<OrganizationEventPhoto>(new Action<OrganizationEventPhoto>(this.attach_OrganizationEventPhotos), new Action<OrganizationEventPhoto>(this.detach_OrganizationEventPhotos));
-		this._OrganizationEventPrograms = new EntitySet<OrganizationEventProgram>(new Action<OrganizationEventProgram>(this.attach_OrganizationEventPrograms), new Action<OrganizationEventProgram>(this.detach_OrganizationEventPrograms));
-		this._OrganizationEventPositionDates = new EntitySet<OrganizationEventPositionDate>(new Action<OrganizationEventPositionDate>(this.attach_OrganizationEventPositionDates), new Action<OrganizationEventPositionDate>(this.detach_OrganizationEventPositionDates));
-		this._OrganizationEventPositions = new EntitySet<OrganizationEventPosition>(new Action<OrganizationEventPosition>(this.attach_OrganizationEventPositions), new Action<OrganizationEventPosition>(this.detach_OrganizationEventPositions));
-		this._County = default(EntityRef<County>);
-		this._Event = default(EntityRef<Event>);
-		this._Organization = default(EntityRef<Organization>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid OrganizationEventId
-	{
-		get
-		{
-			return this._OrganizationEventId;
-		}
-		set
-		{
-			if ((this._OrganizationEventId != value))
-			{
-				this.OnOrganizationEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationEventId = value;
-				this.SendPropertyChanged("OrganizationEventId");
-				this.OnOrganizationEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid OrganizationId
-	{
-		get
-		{
-			return this._OrganizationId;
-		}
-		set
-		{
-			if ((this._OrganizationId != value))
-			{
-				if (this._Organization.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationId = value;
-				this.SendPropertyChanged("OrganizationId");
-				this.OnOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> EventId
-	{
-		get
-		{
-			return this._EventId;
-		}
-		set
-		{
-			if ((this._EventId != value))
-			{
-				if (this._Event.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnEventIdChanging(value);
-				this.SendPropertyChanging();
-				this._EventId = value;
-				this.SendPropertyChanged("EventId");
-				this.OnEventIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> ProgramId
-	{
-		get
-		{
-			return this._ProgramId;
-		}
-		set
-		{
-			if ((this._ProgramId != value))
-			{
-				this.OnProgramIdChanging(value);
-				this.SendPropertyChanging();
-				this._ProgramId = value;
-				this.SendPropertyChanged("ProgramId");
-				this.OnProgramIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AddressId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> AddressId
-	{
-		get
-		{
-			return this._AddressId;
-		}
-		set
-		{
-			if ((this._AddressId != value))
-			{
-				this.OnAddressIdChanging(value);
-				this.SendPropertyChanging();
-				this._AddressId = value;
-				this.SendPropertyChanged("AddressId");
-				this.OnAddressIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(500)")]
-	public string Email
-	{
-		get
-		{
-			return this._Email;
-		}
-		set
-		{
-			if ((this._Email != value))
-			{
-				this.OnEmailChanging(value);
-				this.SendPropertyChanging();
-				this._Email = value;
-				this.SendPropertyChanged("Email");
-				this.OnEmailChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(50)")]
-	public string PhoneNumber
-	{
-		get
-		{
-			return this._PhoneNumber;
-		}
-		set
-		{
-			if ((this._PhoneNumber != value))
-			{
-				this.OnPhoneNumberChanging(value);
-				this.SendPropertyChanging();
-				this._PhoneNumber = value;
-				this.SendPropertyChanged("PhoneNumber");
-				this.OnPhoneNumberChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Website", DbType="VarChar(500)")]
-	public string Website
-	{
-		get
-		{
-			return this._Website;
-		}
-		set
-		{
-			if ((this._Website != value))
-			{
-				this.OnWebsiteChanging(value);
-				this.SendPropertyChanging();
-				this._Website = value;
-				this.SendPropertyChanged("Website");
-				this.OnWebsiteChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BeginDate", DbType="DateTime")]
-	public System.Nullable<System.DateTime> BeginDate
-	{
-		get
-		{
-			return this._BeginDate;
-		}
-		set
-		{
-			if ((this._BeginDate != value))
-			{
-				this.OnBeginDateChanging(value);
-				this.SendPropertyChanging();
-				this._BeginDate = value;
-				this.SendPropertyChanged("BeginDate");
-				this.OnBeginDateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDate", DbType="DateTime")]
-	public System.Nullable<System.DateTime> EndDate
-	{
-		get
-		{
-			return this._EndDate;
-		}
-		set
-		{
-			if ((this._EndDate != value))
-			{
-				this.OnEndDateChanging(value);
-				this.SendPropertyChanging();
-				this._EndDate = value;
-				this.SendPropertyChanged("EndDate");
-				this.OnEndDateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactName", DbType="VarChar(100)")]
-	public string PointOfContactName
-	{
-		get
-		{
-			return this._PointOfContactName;
-		}
-		set
-		{
-			if ((this._PointOfContactName != value))
-			{
-				this.OnPointOfContactNameChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactName = value;
-				this.SendPropertyChanged("PointOfContactName");
-				this.OnPointOfContactNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactUserId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> PointOfContactUserId
-	{
-		get
-		{
-			return this._PointOfContactUserId;
-		}
-		set
-		{
-			if ((this._PointOfContactUserId != value))
-			{
-				this.OnPointOfContactUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactUserId = value;
-				this.SendPropertyChanged("PointOfContactUserId");
-				this.OnPointOfContactUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerHourlyRate", DbType="Money")]
-	public System.Nullable<decimal> VolunteerHourlyRate
-	{
-		get
-		{
-			return this._VolunteerHourlyRate;
-		}
-		set
-		{
-			if ((this._VolunteerHourlyRate != value))
-			{
-				this.OnVolunteerHourlyRateChanging(value);
-				this.SendPropertyChanging();
-				this._VolunteerHourlyRate = value;
-				this.SendPropertyChanged("VolunteerHourlyRate");
-				this.OnVolunteerHourlyRateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingAddress", DbType="VarChar(500)")]
-	public string StagingAddress
-	{
-		get
-		{
-			return this._StagingAddress;
-		}
-		set
-		{
-			if ((this._StagingAddress != value))
-			{
-				this.OnStagingAddressChanging(value);
-				this.SendPropertyChanging();
-				this._StagingAddress = value;
-				this.SendPropertyChanged("StagingAddress");
-				this.OnStagingAddressChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCity", DbType="VarChar(50)")]
-	public string StagingCity
-	{
-		get
-		{
-			return this._StagingCity;
-		}
-		set
-		{
-			if ((this._StagingCity != value))
-			{
-				this.OnStagingCityChanging(value);
-				this.SendPropertyChanging();
-				this._StagingCity = value;
-				this.SendPropertyChanged("StagingCity");
-				this.OnStagingCityChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCountyId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> StagingCountyId
-	{
-		get
-		{
-			return this._StagingCountyId;
-		}
-		set
-		{
-			if ((this._StagingCountyId != value))
-			{
-				if (this._County.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnStagingCountyIdChanging(value);
-				this.SendPropertyChanging();
-				this._StagingCountyId = value;
-				this.SendPropertyChanged("StagingCountyId");
-				this.OnStagingCountyIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingStateId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> StagingStateId
-	{
-		get
-		{
-			return this._StagingStateId;
-		}
-		set
-		{
-			if ((this._StagingStateId != value))
-			{
-				this.OnStagingStateIdChanging(value);
-				this.SendPropertyChanging();
-				this._StagingStateId = value;
-				this.SendPropertyChanged("StagingStateId");
-				this.OnStagingStateIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingZipCode", DbType="VarChar(50)")]
-	public string StagingZipCode
-	{
-		get
-		{
-			return this._StagingZipCode;
-		}
-		set
-		{
-			if ((this._StagingZipCode != value))
-			{
-				this.OnStagingZipCodeChanging(value);
-				this.SendPropertyChanging();
-				this._StagingZipCode = value;
-				this.SendPropertyChanged("StagingZipCode");
-				this.OnStagingZipCodeChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCountry", DbType="VarChar(50)")]
-	public string StagingCountry
-	{
-		get
-		{
-			return this._StagingCountry;
-		}
-		set
-		{
-			if ((this._StagingCountry != value))
-			{
-				this.OnStagingCountryChanging(value);
-				this.SendPropertyChanging();
-				this._StagingCountry = value;
-				this.SendPropertyChanged("StagingCountry");
-				this.OnStagingCountryChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ZelloChannel", DbType="VarChar(250)")]
-	public string ZelloChannel
-	{
-		get
-		{
-			return this._ZelloChannel;
-		}
-		set
-		{
-			if ((this._ZelloChannel != value))
-			{
-				this.OnZelloChannelChanging(value);
-				this.SendPropertyChanging();
-				this._ZelloChannel = value;
-				this.SendPropertyChanged("ZelloChannel");
-				this.OnZelloChannelChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
-	public System.Nullable<System.DateTime> CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Createdby", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> Createdby
-	{
-		get
-		{
-			return this._Createdby;
-		}
-		set
-		{
-			if ((this._Createdby != value))
-			{
-				this.OnCreatedbyChanging(value);
-				this.SendPropertyChanging();
-				this._Createdby = value;
-				this.SendPropertyChanged("Createdby");
-				this.OnCreatedbyChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVoadMember", DbType="Bit")]
-	public System.Nullable<bool> IsVoadMember
-	{
-		get
-		{
-			return this._IsVoadMember;
-		}
-		set
-		{
-			if ((this._IsVoadMember != value))
-			{
-				this.OnIsVoadMemberChanging(value);
-				this.SendPropertyChanging();
-				this._IsVoadMember = value;
-				this.SendPropertyChanged("IsVoadMember");
-				this.OnIsVoadMemberChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MissionPurpose", DbType="VarChar(MAX)")]
-	public string MissionPurpose
-	{
-		get
-		{
-			return this._MissionPurpose;
-		}
-		set
-		{
-			if ((this._MissionPurpose != value))
-			{
-				this.OnMissionPurposeChanging(value);
-				this.SendPropertyChanging();
-				this._MissionPurpose = value;
-				this.SendPropertyChanged("MissionPurpose");
-				this.OnMissionPurposeChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookGroup", DbType="VarChar(500)")]
-	public string FacebookGroup
-	{
-		get
-		{
-			return this._FacebookGroup;
-		}
-		set
-		{
-			if ((this._FacebookGroup != value))
-			{
-				this.OnFacebookGroupChanging(value);
-				this.SendPropertyChanging();
-				this._FacebookGroup = value;
-				this.SendPropertyChanged("FacebookGroup");
-				this.OnFacebookGroupChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookPage", DbType="VarChar(500)")]
-	public string FacebookPage
-	{
-		get
-		{
-			return this._FacebookPage;
-		}
-		set
-		{
-			if ((this._FacebookPage != value))
-			{
-				this.OnFacebookPageChanging(value);
-				this.SendPropertyChanging();
-				this._FacebookPage = value;
-				this.SendPropertyChanged("FacebookPage");
-				this.OnFacebookPageChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonationURL", DbType="VarChar(500)")]
-	public string DonationURL
-	{
-		get
-		{
-			return this._DonationURL;
-		}
-		set
-		{
-			if ((this._DonationURL != value))
-			{
-				this.OnDonationURLChanging(value);
-				this.SendPropertyChanging();
-				this._DonationURL = value;
-				this.SendPropertyChanged("DonationURL");
-				this.OnDonationURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerURL", DbType="VarChar(500)")]
-	public string VolunteerURL
-	{
-		get
-		{
-			return this._VolunteerURL;
-		}
-		set
-		{
-			if ((this._VolunteerURL != value))
-			{
-				this.OnVolunteerURLChanging(value);
-				this.SendPropertyChanging();
-				this._VolunteerURL = value;
-				this.SendPropertyChanged("VolunteerURL");
-				this.OnVolunteerURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpURL", DbType="VarChar(500)")]
-	public string HelpURL
-	{
-		get
-		{
-			return this._HelpURL;
-		}
-		set
-		{
-			if ((this._HelpURL != value))
-			{
-				this.OnHelpURLChanging(value);
-				this.SendPropertyChanging();
-				this._HelpURL = value;
-				this.SendPropertyChanged("HelpURL");
-				this.OnHelpURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptsVolunteers", DbType="Bit")]
-	public System.Nullable<bool> AcceptsVolunteers
-	{
-		get
-		{
-			return this._AcceptsVolunteers;
-		}
-		set
-		{
-			if ((this._AcceptsVolunteers != value))
-			{
-				this.OnAcceptsVolunteersChanging(value);
-				this.SendPropertyChanging();
-				this._AcceptsVolunteers = value;
-				this.SendPropertyChanged("AcceptsVolunteers");
-				this.OnAcceptsVolunteersChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerInstructions", DbType="VarChar(MAX)")]
-	public string VolunteerInstructions
-	{
-		get
-		{
-			return this._VolunteerInstructions;
-		}
-		set
-		{
-			if ((this._VolunteerInstructions != value))
-			{
-				this.OnVolunteerInstructionsChanging(value);
-				this.SendPropertyChanging();
-				this._VolunteerInstructions = value;
-				this.SendPropertyChanged("VolunteerInstructions");
-				this.OnVolunteerInstructionsChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogoFileName", DbType="VarChar(100)")]
-	public string LogoFileName
-	{
-		get
-		{
-			return this._LogoFileName;
-		}
-		set
-		{
-			if ((this._LogoFileName != value))
-			{
-				this.OnLogoFileNameChanging(value);
-				this.SendPropertyChanging();
-				this._LogoFileName = value;
-				this.SendPropertyChanged("LogoFileName");
-				this.OnLogoFileNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URLFriendlyCampaignName", DbType="VarChar(250)")]
-	public string URLFriendlyCampaignName
-	{
-		get
-		{
-			return this._URLFriendlyCampaignName;
-		}
-		set
-		{
-			if ((this._URLFriendlyCampaignName != value))
-			{
-				this.OnURLFriendlyCampaignNameChanging(value);
-				this.SendPropertyChanging();
-				this._URLFriendlyCampaignName = value;
-				this.SendPropertyChanged("URLFriendlyCampaignName");
-				this.OnURLFriendlyCampaignNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CampaignName", DbType="VarChar(1000)")]
-	public string CampaignName
-	{
-		get
-		{
-			return this._CampaignName;
-		}
-		set
-		{
-			if ((this._CampaignName != value))
-			{
-				this.OnCampaignNameChanging(value);
-				this.SendPropertyChanging();
-				this._CampaignName = value;
-				this.SendPropertyChanged("CampaignName");
-				this.OnCampaignNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlogURL", DbType="VarChar(1000)")]
-	public string BlogURL
-	{
-		get
-		{
-			return this._BlogURL;
-		}
-		set
-		{
-			if ((this._BlogURL != value))
-			{
-				this.OnBlogURLChanging(value);
-				this.SendPropertyChanging();
-				this._BlogURL = value;
-				this.SendPropertyChanged("BlogURL");
-				this.OnBlogURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit")]
-	public System.Nullable<bool> IsActive
-	{
-		get
-		{
-			return this._IsActive;
-		}
-		set
-		{
-			if ((this._IsActive != value))
-			{
-				this.OnIsActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsActive = value;
-				this.SendPropertyChanged("IsActive");
-				this.OnIsActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_UserOrganizationEvent", Storage="_UserOrganizationEvents", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
-	public EntitySet<UserOrganizationEvent> UserOrganizationEvents
-	{
-		get
-		{
-			return this._UserOrganizationEvents;
-		}
-		set
-		{
-			this._UserOrganizationEvents.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPhoto", Storage="_OrganizationEventPhotos", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
-	public EntitySet<OrganizationEventPhoto> OrganizationEventPhotos
-	{
-		get
-		{
-			return this._OrganizationEventPhotos;
-		}
-		set
-		{
-			this._OrganizationEventPhotos.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventProgram", Storage="_OrganizationEventPrograms", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
-	public EntitySet<OrganizationEventProgram> OrganizationEventPrograms
-	{
-		get
-		{
-			return this._OrganizationEventPrograms;
-		}
-		set
-		{
-			this._OrganizationEventPrograms.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPositionDate", Storage="_OrganizationEventPositionDates", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
-	public EntitySet<OrganizationEventPositionDate> OrganizationEventPositionDates
-	{
-		get
-		{
-			return this._OrganizationEventPositionDates;
-		}
-		set
-		{
-			this._OrganizationEventPositionDates.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPosition", Storage="_OrganizationEventPositions", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
-	public EntitySet<OrganizationEventPosition> OrganizationEventPositions
-	{
-		get
-		{
-			return this._OrganizationEventPositions;
-		}
-		set
-		{
-			this._OrganizationEventPositions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="County_OrganizationEvent", Storage="_County", ThisKey="StagingCountyId", OtherKey="CountyId", IsForeignKey=true)]
-	public County County
-	{
-		get
-		{
-			return this._County.Entity;
-		}
-		set
-		{
-			County previousValue = this._County.Entity;
-			if (((previousValue != value) 
-						|| (this._County.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._County.Entity = null;
-					previousValue.OrganizationEvents.Remove(this);
-				}
-				this._County.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEvents.Add(this);
-					this._StagingCountyId = value.CountyId;
-				}
-				else
-				{
-					this._StagingCountyId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("County");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_OrganizationEvent", Storage="_Event", ThisKey="EventId", OtherKey="EventId", IsForeignKey=true)]
-	public Event Event
-	{
-		get
-		{
-			return this._Event.Entity;
-		}
-		set
-		{
-			Event previousValue = this._Event.Entity;
-			if (((previousValue != value) 
-						|| (this._Event.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Event.Entity = null;
-					previousValue.OrganizationEvents.Remove(this);
-				}
-				this._Event.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEvents.Add(this);
-					this._EventId = value.EventId;
-				}
-				else
-				{
-					this._EventId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("Event");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEvent", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
-	public Organization Organization
-	{
-		get
-		{
-			return this._Organization.Entity;
-		}
-		set
-		{
-			Organization previousValue = this._Organization.Entity;
-			if (((previousValue != value) 
-						|| (this._Organization.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Organization.Entity = null;
-					previousValue.OrganizationEvents.Remove(this);
-				}
-				this._Organization.Entity = value;
-				if ((value != null))
-				{
-					value.OrganizationEvents.Add(this);
-					this._OrganizationId = value.OrganizationId;
-				}
-				else
-				{
-					this._OrganizationId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Organization");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_UserOrganizationEvents(UserOrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = this;
-	}
-	
-	private void detach_UserOrganizationEvents(UserOrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = null;
-	}
-	
-	private void attach_OrganizationEventPhotos(OrganizationEventPhoto entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = this;
-	}
-	
-	private void detach_OrganizationEventPhotos(OrganizationEventPhoto entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = null;
-	}
-	
-	private void attach_OrganizationEventPrograms(OrganizationEventProgram entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = this;
-	}
-	
-	private void detach_OrganizationEventPrograms(OrganizationEventProgram entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = null;
-	}
-	
-	private void attach_OrganizationEventPositionDates(OrganizationEventPositionDate entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = this;
-	}
-	
-	private void detach_OrganizationEventPositionDates(OrganizationEventPositionDate entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = null;
-	}
-	
-	private void attach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = this;
-	}
-	
-	private void detach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.OrganizationEvent = null;
 	}
 }
 
@@ -36864,13 +32789,15 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 	
 	private EntitySet<EventState> _EventStates;
 	
-	private EntitySet<UserEvent> _UserEvents;
-	
-	private EntitySet<OrganizationEvent> _OrganizationEvents;
-	
 	private EntitySet<TicketProperty> _TicketProperties;
 	
 	private EntitySet<Post> _Posts;
+	
+	private EntitySet<UserEvent> _UserEvents;
+	
+	private EntitySet<Help> _Helps;
+	
+	private EntitySet<OrganizationEvent> _OrganizationEvents;
 	
 	private EntityRef<aspnet_User> _aspnet_User;
 	
@@ -36991,10 +32918,11 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 		this._LocationProfileEvents = new EntitySet<LocationProfileEvent>(new Action<LocationProfileEvent>(this.attach_LocationProfileEvents), new Action<LocationProfileEvent>(this.detach_LocationProfileEvents));
 		this._EventCounties = new EntitySet<EventCounty>(new Action<EventCounty>(this.attach_EventCounties), new Action<EventCounty>(this.detach_EventCounties));
 		this._EventStates = new EntitySet<EventState>(new Action<EventState>(this.attach_EventStates), new Action<EventState>(this.detach_EventStates));
-		this._UserEvents = new EntitySet<UserEvent>(new Action<UserEvent>(this.attach_UserEvents), new Action<UserEvent>(this.detach_UserEvents));
-		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
 		this._TicketProperties = new EntitySet<TicketProperty>(new Action<TicketProperty>(this.attach_TicketProperties), new Action<TicketProperty>(this.detach_TicketProperties));
 		this._Posts = new EntitySet<Post>(new Action<Post>(this.attach_Posts), new Action<Post>(this.detach_Posts));
+		this._UserEvents = new EntitySet<UserEvent>(new Action<UserEvent>(this.attach_UserEvents), new Action<UserEvent>(this.detach_UserEvents));
+		this._Helps = new EntitySet<Help>(new Action<Help>(this.attach_Helps), new Action<Help>(this.detach_Helps));
+		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
 		this._aspnet_User = default(EntityRef<aspnet_User>);
 		OnCreated();
 	}
@@ -38120,32 +34048,6 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_UserEvent", Storage="_UserEvents", ThisKey="EventId", OtherKey="EventId")]
-	public EntitySet<UserEvent> UserEvents
-	{
-		get
-		{
-			return this._UserEvents;
-		}
-		set
-		{
-			this._UserEvents.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="EventId", OtherKey="EventId")]
-	public EntitySet<OrganizationEvent> OrganizationEvents
-	{
-		get
-		{
-			return this._OrganizationEvents;
-		}
-		set
-		{
-			this._OrganizationEvents.Assign(value);
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_TicketProperty", Storage="_TicketProperties", ThisKey="EventId", OtherKey="EventId")]
 	public EntitySet<TicketProperty> TicketProperties
 	{
@@ -38169,6 +34071,45 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 		set
 		{
 			this._Posts.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_UserEvent", Storage="_UserEvents", ThisKey="EventId", OtherKey="EventId")]
+	public EntitySet<UserEvent> UserEvents
+	{
+		get
+		{
+			return this._UserEvents;
+		}
+		set
+		{
+			this._UserEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_Help", Storage="_Helps", ThisKey="EventId", OtherKey="EventId")]
+	public EntitySet<Help> Helps
+	{
+		get
+		{
+			return this._Helps;
+		}
+		set
+		{
+			this._Helps.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="EventId", OtherKey="EventId")]
+	public EntitySet<OrganizationEvent> OrganizationEvents
+	{
+		get
+		{
+			return this._OrganizationEvents;
+		}
+		set
+		{
+			this._OrganizationEvents.Assign(value);
 		}
 	}
 	
@@ -38334,30 +34275,6 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 		entity.Event = null;
 	}
 	
-	private void attach_UserEvents(UserEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Event = this;
-	}
-	
-	private void detach_UserEvents(UserEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Event = null;
-	}
-	
-	private void attach_OrganizationEvents(OrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Event = this;
-	}
-	
-	private void detach_OrganizationEvents(OrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Event = null;
-	}
-	
 	private void attach_TicketProperties(TicketProperty entity)
 	{
 		this.SendPropertyChanging();
@@ -38377,6 +34294,42 @@ public partial class Event : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 	
 	private void detach_Posts(Post entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = null;
+	}
+	
+	private void attach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = this;
+	}
+	
+	private void detach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = null;
+	}
+	
+	private void attach_Helps(Help entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = this;
+	}
+	
+	private void detach_Helps(Help entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = null;
+	}
+	
+	private void attach_OrganizationEvents(OrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Event = this;
+	}
+	
+	private void detach_OrganizationEvents(OrganizationEvent entity)
 	{
 		this.SendPropertyChanging();
 		entity.Event = null;
@@ -39782,670 +35735,6 @@ public partial class OrganizationCase : INotifyPropertyChanging, INotifyProperty
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Position")]
-public partial class Position : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _PositionId;
-	
-	private string _Name;
-	
-	private string _Description;
-	
-	private System.Nullable<System.Guid> _OrganizationId;
-	
-	private string _TrainingText;
-	
-	private string _CheckListText;
-	
-	private string _PositionSummary;
-	
-	private string _JobDescriptionText;
-	
-	private string _VideoTrainingURL;
-	
-	private int _DeploymentStatus;
-	
-	private System.Nullable<bool> _IsRemote;
-	
-	private System.Nullable<bool> _IsDeleted;
-	
-	private System.Nullable<bool> _IsShared;
-	
-	private bool _RequiresTraining;
-	
-	private bool _RequiresDeployment;
-	
-	private bool _RequiresCertification;
-	
-	private System.Nullable<System.Guid> _SupervisorPositionId;
-	
-	private System.Guid _CreatedBy;
-	
-	private System.DateTime _CreatedOn;
-	
-	private EntitySet<OrganizationEventPosition> _OrganizationEventPositions;
-	
-	private EntityRef<Position> _Position2;
-	
-	private EntitySet<ProgramPosition> _ProgramPositions;
-	
-	private EntityRef<Position> _Position1;
-	
-	private EntityRef<Organization> _Organization;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnPositionIdChanging(System.Guid value);
-    partial void OnPositionIdChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnDescriptionChanging(string value);
-    partial void OnDescriptionChanged();
-    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
-    partial void OnOrganizationIdChanged();
-    partial void OnTrainingTextChanging(string value);
-    partial void OnTrainingTextChanged();
-    partial void OnCheckListTextChanging(string value);
-    partial void OnCheckListTextChanged();
-    partial void OnPositionSummaryChanging(string value);
-    partial void OnPositionSummaryChanged();
-    partial void OnJobDescriptionTextChanging(string value);
-    partial void OnJobDescriptionTextChanged();
-    partial void OnVideoTrainingURLChanging(string value);
-    partial void OnVideoTrainingURLChanged();
-    partial void OnDeploymentStatusChanging(int value);
-    partial void OnDeploymentStatusChanged();
-    partial void OnIsRemoteChanging(System.Nullable<bool> value);
-    partial void OnIsRemoteChanged();
-    partial void OnIsDeletedChanging(System.Nullable<bool> value);
-    partial void OnIsDeletedChanged();
-    partial void OnIsSharedChanging(System.Nullable<bool> value);
-    partial void OnIsSharedChanged();
-    partial void OnRequiresTrainingChanging(bool value);
-    partial void OnRequiresTrainingChanged();
-    partial void OnRequiresDeploymentChanging(bool value);
-    partial void OnRequiresDeploymentChanged();
-    partial void OnRequiresCertificationChanging(bool value);
-    partial void OnRequiresCertificationChanged();
-    partial void OnSupervisorPositionIdChanging(System.Nullable<System.Guid> value);
-    partial void OnSupervisorPositionIdChanged();
-    partial void OnCreatedByChanging(System.Guid value);
-    partial void OnCreatedByChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    #endregion
-	
-	public Position()
-	{
-		this._OrganizationEventPositions = new EntitySet<OrganizationEventPosition>(new Action<OrganizationEventPosition>(this.attach_OrganizationEventPositions), new Action<OrganizationEventPosition>(this.detach_OrganizationEventPositions));
-		this._Position2 = default(EntityRef<Position>);
-		this._ProgramPositions = new EntitySet<ProgramPosition>(new Action<ProgramPosition>(this.attach_ProgramPositions), new Action<ProgramPosition>(this.detach_ProgramPositions));
-		this._Position1 = default(EntityRef<Position>);
-		this._Organization = default(EntityRef<Organization>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid PositionId
-	{
-		get
-		{
-			return this._PositionId;
-		}
-		set
-		{
-			if ((this._PositionId != value))
-			{
-				if (this._Position1.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._PositionId = value;
-				this.SendPropertyChanged("PositionId");
-				this.OnPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
-	public string Name
-	{
-		get
-		{
-			return this._Name;
-		}
-		set
-		{
-			if ((this._Name != value))
-			{
-				this.OnNameChanging(value);
-				this.SendPropertyChanging();
-				this._Name = value;
-				this.SendPropertyChanged("Name");
-				this.OnNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
-	public string Description
-	{
-		get
-		{
-			return this._Description;
-		}
-		set
-		{
-			if ((this._Description != value))
-			{
-				this.OnDescriptionChanging(value);
-				this.SendPropertyChanging();
-				this._Description = value;
-				this.SendPropertyChanged("Description");
-				this.OnDescriptionChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> OrganizationId
-	{
-		get
-		{
-			return this._OrganizationId;
-		}
-		set
-		{
-			if ((this._OrganizationId != value))
-			{
-				if (this._Organization.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationId = value;
-				this.SendPropertyChanged("OrganizationId");
-				this.OnOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrainingText", DbType="VarChar(MAX)")]
-	public string TrainingText
-	{
-		get
-		{
-			return this._TrainingText;
-		}
-		set
-		{
-			if ((this._TrainingText != value))
-			{
-				this.OnTrainingTextChanging(value);
-				this.SendPropertyChanging();
-				this._TrainingText = value;
-				this.SendPropertyChanged("TrainingText");
-				this.OnTrainingTextChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckListText", DbType="VarChar(MAX)")]
-	public string CheckListText
-	{
-		get
-		{
-			return this._CheckListText;
-		}
-		set
-		{
-			if ((this._CheckListText != value))
-			{
-				this.OnCheckListTextChanging(value);
-				this.SendPropertyChanging();
-				this._CheckListText = value;
-				this.SendPropertyChanged("CheckListText");
-				this.OnCheckListTextChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionSummary", DbType="VarChar(5000)")]
-	public string PositionSummary
-	{
-		get
-		{
-			return this._PositionSummary;
-		}
-		set
-		{
-			if ((this._PositionSummary != value))
-			{
-				this.OnPositionSummaryChanging(value);
-				this.SendPropertyChanging();
-				this._PositionSummary = value;
-				this.SendPropertyChanged("PositionSummary");
-				this.OnPositionSummaryChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JobDescriptionText", DbType="VarChar(MAX)")]
-	public string JobDescriptionText
-	{
-		get
-		{
-			return this._JobDescriptionText;
-		}
-		set
-		{
-			if ((this._JobDescriptionText != value))
-			{
-				this.OnJobDescriptionTextChanging(value);
-				this.SendPropertyChanging();
-				this._JobDescriptionText = value;
-				this.SendPropertyChanged("JobDescriptionText");
-				this.OnJobDescriptionTextChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VideoTrainingURL", DbType="VarChar(5000)")]
-	public string VideoTrainingURL
-	{
-		get
-		{
-			return this._VideoTrainingURL;
-		}
-		set
-		{
-			if ((this._VideoTrainingURL != value))
-			{
-				this.OnVideoTrainingURLChanging(value);
-				this.SendPropertyChanging();
-				this._VideoTrainingURL = value;
-				this.SendPropertyChanged("VideoTrainingURL");
-				this.OnVideoTrainingURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeploymentStatus", DbType="Int NOT NULL")]
-	public int DeploymentStatus
-	{
-		get
-		{
-			return this._DeploymentStatus;
-		}
-		set
-		{
-			if ((this._DeploymentStatus != value))
-			{
-				this.OnDeploymentStatusChanging(value);
-				this.SendPropertyChanging();
-				this._DeploymentStatus = value;
-				this.SendPropertyChanged("DeploymentStatus");
-				this.OnDeploymentStatusChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRemote", DbType="Bit")]
-	public System.Nullable<bool> IsRemote
-	{
-		get
-		{
-			return this._IsRemote;
-		}
-		set
-		{
-			if ((this._IsRemote != value))
-			{
-				this.OnIsRemoteChanging(value);
-				this.SendPropertyChanging();
-				this._IsRemote = value;
-				this.SendPropertyChanged("IsRemote");
-				this.OnIsRemoteChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit")]
-	public System.Nullable<bool> IsDeleted
-	{
-		get
-		{
-			return this._IsDeleted;
-		}
-		set
-		{
-			if ((this._IsDeleted != value))
-			{
-				this.OnIsDeletedChanging(value);
-				this.SendPropertyChanging();
-				this._IsDeleted = value;
-				this.SendPropertyChanged("IsDeleted");
-				this.OnIsDeletedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsShared", DbType="Bit")]
-	public System.Nullable<bool> IsShared
-	{
-		get
-		{
-			return this._IsShared;
-		}
-		set
-		{
-			if ((this._IsShared != value))
-			{
-				this.OnIsSharedChanging(value);
-				this.SendPropertyChanging();
-				this._IsShared = value;
-				this.SendPropertyChanged("IsShared");
-				this.OnIsSharedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresTraining", DbType="Bit NOT NULL")]
-	public bool RequiresTraining
-	{
-		get
-		{
-			return this._RequiresTraining;
-		}
-		set
-		{
-			if ((this._RequiresTraining != value))
-			{
-				this.OnRequiresTrainingChanging(value);
-				this.SendPropertyChanging();
-				this._RequiresTraining = value;
-				this.SendPropertyChanged("RequiresTraining");
-				this.OnRequiresTrainingChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresDeployment", DbType="Bit NOT NULL")]
-	public bool RequiresDeployment
-	{
-		get
-		{
-			return this._RequiresDeployment;
-		}
-		set
-		{
-			if ((this._RequiresDeployment != value))
-			{
-				this.OnRequiresDeploymentChanging(value);
-				this.SendPropertyChanging();
-				this._RequiresDeployment = value;
-				this.SendPropertyChanged("RequiresDeployment");
-				this.OnRequiresDeploymentChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresCertification", DbType="Bit NOT NULL")]
-	public bool RequiresCertification
-	{
-		get
-		{
-			return this._RequiresCertification;
-		}
-		set
-		{
-			if ((this._RequiresCertification != value))
-			{
-				this.OnRequiresCertificationChanging(value);
-				this.SendPropertyChanging();
-				this._RequiresCertification = value;
-				this.SendPropertyChanged("RequiresCertification");
-				this.OnRequiresCertificationChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupervisorPositionId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> SupervisorPositionId
-	{
-		get
-		{
-			return this._SupervisorPositionId;
-		}
-		set
-		{
-			if ((this._SupervisorPositionId != value))
-			{
-				this.OnSupervisorPositionIdChanging(value);
-				this.SendPropertyChanging();
-				this._SupervisorPositionId = value;
-				this.SendPropertyChanged("SupervisorPositionId");
-				this.OnSupervisorPositionIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid CreatedBy
-	{
-		get
-		{
-			return this._CreatedBy;
-		}
-		set
-		{
-			if ((this._CreatedBy != value))
-			{
-				this.OnCreatedByChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedBy = value;
-				this.SendPropertyChanged("CreatedBy");
-				this.OnCreatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_OrganizationEventPosition", Storage="_OrganizationEventPositions", ThisKey="PositionId", OtherKey="PositionId")]
-	public EntitySet<OrganizationEventPosition> OrganizationEventPositions
-	{
-		get
-		{
-			return this._OrganizationEventPositions;
-		}
-		set
-		{
-			this._OrganizationEventPositions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_Position", Storage="_Position2", ThisKey="PositionId", OtherKey="PositionId", IsUnique=true, IsForeignKey=false)]
-	public Position Position2
-	{
-		get
-		{
-			return this._Position2.Entity;
-		}
-		set
-		{
-			Position previousValue = this._Position2.Entity;
-			if (((previousValue != value) 
-						|| (this._Position2.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Position2.Entity = null;
-					previousValue.Position1 = null;
-				}
-				this._Position2.Entity = value;
-				if ((value != null))
-				{
-					value.Position1 = this;
-				}
-				this.SendPropertyChanged("Position2");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_ProgramPosition", Storage="_ProgramPositions", ThisKey="PositionId", OtherKey="PositionId")]
-	public EntitySet<ProgramPosition> ProgramPositions
-	{
-		get
-		{
-			return this._ProgramPositions;
-		}
-		set
-		{
-			this._ProgramPositions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_Position", Storage="_Position1", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
-	public Position Position1
-	{
-		get
-		{
-			return this._Position1.Entity;
-		}
-		set
-		{
-			Position previousValue = this._Position1.Entity;
-			if (((previousValue != value) 
-						|| (this._Position1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Position1.Entity = null;
-					previousValue.Position2 = null;
-				}
-				this._Position1.Entity = value;
-				if ((value != null))
-				{
-					value.Position2 = this;
-					this._PositionId = value.PositionId;
-				}
-				else
-				{
-					this._PositionId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Position1");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Position", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
-	public Organization Organization
-	{
-		get
-		{
-			return this._Organization.Entity;
-		}
-		set
-		{
-			Organization previousValue = this._Organization.Entity;
-			if (((previousValue != value) 
-						|| (this._Organization.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Organization.Entity = null;
-					previousValue.Positions.Remove(this);
-				}
-				this._Organization.Entity = value;
-				if ((value != null))
-				{
-					value.Positions.Add(this);
-					this._OrganizationId = value.OrganizationId;
-				}
-				else
-				{
-					this._OrganizationId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("Organization");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Position = this;
-	}
-	
-	private void detach_OrganizationEventPositions(OrganizationEventPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Position = null;
-	}
-	
-	private void attach_ProgramPositions(ProgramPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Position = this;
-	}
-	
-	private void detach_ProgramPositions(ProgramPosition entity)
-	{
-		this.SendPropertyChanging();
-		entity.Position = null;
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.ProgramPosition")]
 public partial class ProgramPosition : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -40464,9 +35753,9 @@ public partial class ProgramPosition : INotifyPropertyChanging, INotifyPropertyC
 	
 	private bool _IsActive;
 	
-	private EntityRef<Position> _Position;
-	
 	private EntityRef<Program> _Program;
+	
+	private EntityRef<Position> _Position;
 	
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -40488,8 +35777,8 @@ public partial class ProgramPosition : INotifyPropertyChanging, INotifyPropertyC
 	
 	public ProgramPosition()
 	{
-		this._Position = default(EntityRef<Position>);
 		this._Program = default(EntityRef<Program>);
+		this._Position = default(EntityRef<Position>);
 		OnCreated();
 	}
 	
@@ -40621,40 +35910,6 @@ public partial class ProgramPosition : INotifyPropertyChanging, INotifyPropertyC
 		}
 	}
 	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_ProgramPosition", Storage="_Position", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
-	public Position Position
-	{
-		get
-		{
-			return this._Position.Entity;
-		}
-		set
-		{
-			Position previousValue = this._Position.Entity;
-			if (((previousValue != value) 
-						|| (this._Position.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Position.Entity = null;
-					previousValue.ProgramPositions.Remove(this);
-				}
-				this._Position.Entity = value;
-				if ((value != null))
-				{
-					value.ProgramPositions.Add(this);
-					this._PositionId = value.PositionId;
-				}
-				else
-				{
-					this._PositionId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Position");
-			}
-		}
-	}
-	
 	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_ProgramPosition", Storage="_Program", ThisKey="ProgramId", OtherKey="ProgramId", IsForeignKey=true)]
 	public Program Program
 	{
@@ -40685,6 +35940,40 @@ public partial class ProgramPosition : INotifyPropertyChanging, INotifyPropertyC
 					this._ProgramId = default(System.Guid);
 				}
 				this.SendPropertyChanged("Program");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_ProgramPosition", Storage="_Position", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
+	public Position Position
+	{
+		get
+		{
+			return this._Position.Entity;
+		}
+		set
+		{
+			Position previousValue = this._Position.Entity;
+			if (((previousValue != value) 
+						|| (this._Position.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Position.Entity = null;
+					previousValue.ProgramPositions.Remove(this);
+				}
+				this._Position.Entity = value;
+				if ((value != null))
+				{
+					value.ProgramPositions.Add(this);
+					this._PositionId = value.PositionId;
+				}
+				else
+				{
+					this._PositionId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Position");
 			}
 		}
 	}
@@ -40947,240 +36236,6 @@ public partial class ProgramVideoLink : INotifyPropertyChanging, INotifyProperty
 		{
 			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 		}
-	}
-}
-
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.VideoLink")]
-public partial class VideoLink : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _VideoLinkId;
-	
-	private string _URL;
-	
-	private System.DateTime _CreatedOn;
-	
-	private bool _IsActive;
-	
-	private int _ViewCount;
-	
-	private string _Title;
-	
-	private string _Description;
-	
-	private EntitySet<ProgramVideoLink> _ProgramVideoLinks;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnVideoLinkIdChanging(System.Guid value);
-    partial void OnVideoLinkIdChanged();
-    partial void OnURLChanging(string value);
-    partial void OnURLChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    partial void OnIsActiveChanging(bool value);
-    partial void OnIsActiveChanged();
-    partial void OnViewCountChanging(int value);
-    partial void OnViewCountChanged();
-    partial void OnTitleChanging(string value);
-    partial void OnTitleChanged();
-    partial void OnDescriptionChanging(string value);
-    partial void OnDescriptionChanged();
-    #endregion
-	
-	public VideoLink()
-	{
-		this._ProgramVideoLinks = new EntitySet<ProgramVideoLink>(new Action<ProgramVideoLink>(this.attach_ProgramVideoLinks), new Action<ProgramVideoLink>(this.detach_ProgramVideoLinks));
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VideoLinkId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid VideoLinkId
-	{
-		get
-		{
-			return this._VideoLinkId;
-		}
-		set
-		{
-			if ((this._VideoLinkId != value))
-			{
-				this.OnVideoLinkIdChanging(value);
-				this.SendPropertyChanging();
-				this._VideoLinkId = value;
-				this.SendPropertyChanged("VideoLinkId");
-				this.OnVideoLinkIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URL", DbType="VarChar(5000) NOT NULL", CanBeNull=false)]
-	public string URL
-	{
-		get
-		{
-			return this._URL;
-		}
-		set
-		{
-			if ((this._URL != value))
-			{
-				this.OnURLChanging(value);
-				this.SendPropertyChanging();
-				this._URL = value;
-				this.SendPropertyChanged("URL");
-				this.OnURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
-	public bool IsActive
-	{
-		get
-		{
-			return this._IsActive;
-		}
-		set
-		{
-			if ((this._IsActive != value))
-			{
-				this.OnIsActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsActive = value;
-				this.SendPropertyChanged("IsActive");
-				this.OnIsActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ViewCount", DbType="Int NOT NULL")]
-	public int ViewCount
-	{
-		get
-		{
-			return this._ViewCount;
-		}
-		set
-		{
-			if ((this._ViewCount != value))
-			{
-				this.OnViewCountChanging(value);
-				this.SendPropertyChanging();
-				this._ViewCount = value;
-				this.SendPropertyChanged("ViewCount");
-				this.OnViewCountChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="VarChar(5000)")]
-	public string Title
-	{
-		get
-		{
-			return this._Title;
-		}
-		set
-		{
-			if ((this._Title != value))
-			{
-				this.OnTitleChanging(value);
-				this.SendPropertyChanging();
-				this._Title = value;
-				this.SendPropertyChanged("Title");
-				this.OnTitleChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
-	public string Description
-	{
-		get
-		{
-			return this._Description;
-		}
-		set
-		{
-			if ((this._Description != value))
-			{
-				this.OnDescriptionChanging(value);
-				this.SendPropertyChanging();
-				this._Description = value;
-				this.SendPropertyChanged("Description");
-				this.OnDescriptionChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="VideoLink_ProgramVideoLink", Storage="_ProgramVideoLinks", ThisKey="VideoLinkId", OtherKey="VideoLinkId")]
-	public EntitySet<ProgramVideoLink> ProgramVideoLinks
-	{
-		get
-		{
-			return this._ProgramVideoLinks;
-		}
-		set
-		{
-			this._ProgramVideoLinks.Assign(value);
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_ProgramVideoLinks(ProgramVideoLink entity)
-	{
-		this.SendPropertyChanging();
-		entity.VideoLink = this;
-	}
-	
-	private void detach_ProgramVideoLinks(ProgramVideoLink entity)
-	{
-		this.SendPropertyChanging();
-		entity.VideoLink = null;
 	}
 }
 
@@ -44710,1606 +39765,6 @@ public partial class Post : INotifyPropertyChanging, INotifyPropertyChanged
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Organization")]
-public partial class Organization : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _OrganizationId;
-	
-	private string _Name;
-	
-	private string _URLFriendlyName;
-	
-	private string _Description;
-	
-	private string _PurposeMission;
-	
-	private string _History;
-	
-	private string _VolunteerInstructions;
-	
-	private string _WhoWeHelp;
-	
-	private string _ProgramsOverview;
-	
-	private string _AFewWordsAboutUs;
-	
-	private System.DateTime _CreatedOn;
-	
-	private System.Guid _CreatedBy;
-	
-	private System.Nullable<System.Guid> _OwnerId;
-	
-	private string _Address;
-	
-	private string _City;
-	
-	private string _State;
-	
-	private string _Zip;
-	
-	private string _Country;
-	
-	private string _PrimaryPhone;
-	
-	private string _SecondaryPhone;
-	
-	private System.Nullable<System.Guid> _ParentOrganizationId;
-	
-	private string _Logo;
-	
-	private string _LogoSquare;
-	
-	private string _FacebookURL;
-	
-	private string _FacebookGroupURL;
-	
-	private string _TwitterURL;
-	
-	private string _InstagramURL;
-	
-	private string _YouTubeURL;
-	
-	private string _TikTokURL;
-	
-	private System.Nullable<bool> @__501c3Status;
-	
-	private System.Nullable<bool> _IsActive;
-	
-	private System.Nullable<bool> _IsVoadMember;
-	
-	private string _PointOfContactName;
-	
-	private System.Nullable<System.Guid> _PointOfContactUserId;
-	
-	private string _PointOfContactEmail;
-	
-	private string _PointOfContactPhoneNumber;
-	
-	private string _Website;
-	
-	private string _PublicPhoneNumber;
-	
-	private string _PublicEmail;
-	
-	private string _YearFounded;
-	
-	private string _CoverImage;
-	
-	private string _EIN;
-	
-	private string _BlogURL;
-	
-	private string _DonationURL;
-	
-	private string _VolunteerURL;
-	
-	private string _HelpURL;
-	
-	private System.Nullable<bool> _IsWebsiteActive;
-	
-	private System.Nullable<bool> _RespondToTickets;
-	
-	private System.Nullable<bool> _HideTeamList;
-	
-	private System.Nullable<bool> _EnableTeamMemberVerification;
-	
-	private EntitySet<OrganizationRebuild> _OrganizationRebuilds;
-	
-	private EntitySet<OrganizationProgram> _OrganizationPrograms;
-	
-	private EntitySet<OrganizationEvent> _OrganizationEvents;
-	
-	private EntitySet<Position> _Positions;
-	
-	private EntitySet<PaymentConfiguration> _PaymentConfigurations;
-	
-	private EntitySet<UserOrganizationInvite> _UserOrganizationInvites;
-	
-	private EntitySet<EmailTemplate> _EmailTemplates;
-	
-	private EntitySet<UserOrganization> _UserOrganizations;
-	
-	private EntitySet<OrganizationUserRanking> _OrganizationUserRankings;
-	
-	private EntitySet<OrganizationRankingConfig> _OrganizationRankingConfigs;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<aspnet_User> _aspnet_User1;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnOrganizationIdChanging(System.Guid value);
-    partial void OnOrganizationIdChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnURLFriendlyNameChanging(string value);
-    partial void OnURLFriendlyNameChanged();
-    partial void OnDescriptionChanging(string value);
-    partial void OnDescriptionChanged();
-    partial void OnPurposeMissionChanging(string value);
-    partial void OnPurposeMissionChanged();
-    partial void OnHistoryChanging(string value);
-    partial void OnHistoryChanged();
-    partial void OnVolunteerInstructionsChanging(string value);
-    partial void OnVolunteerInstructionsChanged();
-    partial void OnWhoWeHelpChanging(string value);
-    partial void OnWhoWeHelpChanged();
-    partial void OnProgramsOverviewChanging(string value);
-    partial void OnProgramsOverviewChanged();
-    partial void OnAFewWordsAboutUsChanging(string value);
-    partial void OnAFewWordsAboutUsChanged();
-    partial void OnCreatedOnChanging(System.DateTime value);
-    partial void OnCreatedOnChanged();
-    partial void OnCreatedByChanging(System.Guid value);
-    partial void OnCreatedByChanged();
-    partial void OnOwnerIdChanging(System.Nullable<System.Guid> value);
-    partial void OnOwnerIdChanged();
-    partial void OnAddressChanging(string value);
-    partial void OnAddressChanged();
-    partial void OnCityChanging(string value);
-    partial void OnCityChanged();
-    partial void OnStateChanging(string value);
-    partial void OnStateChanged();
-    partial void OnZipChanging(string value);
-    partial void OnZipChanged();
-    partial void OnCountryChanging(string value);
-    partial void OnCountryChanged();
-    partial void OnPrimaryPhoneChanging(string value);
-    partial void OnPrimaryPhoneChanged();
-    partial void OnSecondaryPhoneChanging(string value);
-    partial void OnSecondaryPhoneChanged();
-    partial void OnParentOrganizationIdChanging(System.Nullable<System.Guid> value);
-    partial void OnParentOrganizationIdChanged();
-    partial void OnLogoChanging(string value);
-    partial void OnLogoChanged();
-    partial void OnLogoSquareChanging(string value);
-    partial void OnLogoSquareChanged();
-    partial void OnFacebookURLChanging(string value);
-    partial void OnFacebookURLChanged();
-    partial void OnFacebookGroupURLChanging(string value);
-    partial void OnFacebookGroupURLChanged();
-    partial void OnTwitterURLChanging(string value);
-    partial void OnTwitterURLChanged();
-    partial void OnInstagramURLChanging(string value);
-    partial void OnInstagramURLChanged();
-    partial void OnYouTubeURLChanging(string value);
-    partial void OnYouTubeURLChanged();
-    partial void OnTikTokURLChanging(string value);
-    partial void OnTikTokURLChanged();
-    partial void On_501c3StatusChanging(System.Nullable<bool> value);
-    partial void On_501c3StatusChanged();
-    partial void OnIsActiveChanging(System.Nullable<bool> value);
-    partial void OnIsActiveChanged();
-    partial void OnIsVoadMemberChanging(System.Nullable<bool> value);
-    partial void OnIsVoadMemberChanged();
-    partial void OnPointOfContactNameChanging(string value);
-    partial void OnPointOfContactNameChanged();
-    partial void OnPointOfContactUserIdChanging(System.Nullable<System.Guid> value);
-    partial void OnPointOfContactUserIdChanged();
-    partial void OnPointOfContactEmailChanging(string value);
-    partial void OnPointOfContactEmailChanged();
-    partial void OnPointOfContactPhoneNumberChanging(string value);
-    partial void OnPointOfContactPhoneNumberChanged();
-    partial void OnWebsiteChanging(string value);
-    partial void OnWebsiteChanged();
-    partial void OnPublicPhoneNumberChanging(string value);
-    partial void OnPublicPhoneNumberChanged();
-    partial void OnPublicEmailChanging(string value);
-    partial void OnPublicEmailChanged();
-    partial void OnYearFoundedChanging(string value);
-    partial void OnYearFoundedChanged();
-    partial void OnCoverImageChanging(string value);
-    partial void OnCoverImageChanged();
-    partial void OnEINChanging(string value);
-    partial void OnEINChanged();
-    partial void OnBlogURLChanging(string value);
-    partial void OnBlogURLChanged();
-    partial void OnDonationURLChanging(string value);
-    partial void OnDonationURLChanged();
-    partial void OnVolunteerURLChanging(string value);
-    partial void OnVolunteerURLChanged();
-    partial void OnHelpURLChanging(string value);
-    partial void OnHelpURLChanged();
-    partial void OnIsWebsiteActiveChanging(System.Nullable<bool> value);
-    partial void OnIsWebsiteActiveChanged();
-    partial void OnRespondToTicketsChanging(System.Nullable<bool> value);
-    partial void OnRespondToTicketsChanged();
-    partial void OnHideTeamListChanging(System.Nullable<bool> value);
-    partial void OnHideTeamListChanged();
-    partial void OnEnableTeamMemberVerificationChanging(System.Nullable<bool> value);
-    partial void OnEnableTeamMemberVerificationChanged();
-    #endregion
-	
-	public Organization()
-	{
-		this._OrganizationRebuilds = new EntitySet<OrganizationRebuild>(new Action<OrganizationRebuild>(this.attach_OrganizationRebuilds), new Action<OrganizationRebuild>(this.detach_OrganizationRebuilds));
-		this._OrganizationPrograms = new EntitySet<OrganizationProgram>(new Action<OrganizationProgram>(this.attach_OrganizationPrograms), new Action<OrganizationProgram>(this.detach_OrganizationPrograms));
-		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
-		this._Positions = new EntitySet<Position>(new Action<Position>(this.attach_Positions), new Action<Position>(this.detach_Positions));
-		this._PaymentConfigurations = new EntitySet<PaymentConfiguration>(new Action<PaymentConfiguration>(this.attach_PaymentConfigurations), new Action<PaymentConfiguration>(this.detach_PaymentConfigurations));
-		this._UserOrganizationInvites = new EntitySet<UserOrganizationInvite>(new Action<UserOrganizationInvite>(this.attach_UserOrganizationInvites), new Action<UserOrganizationInvite>(this.detach_UserOrganizationInvites));
-		this._EmailTemplates = new EntitySet<EmailTemplate>(new Action<EmailTemplate>(this.attach_EmailTemplates), new Action<EmailTemplate>(this.detach_EmailTemplates));
-		this._UserOrganizations = new EntitySet<UserOrganization>(new Action<UserOrganization>(this.attach_UserOrganizations), new Action<UserOrganization>(this.detach_UserOrganizations));
-		this._OrganizationUserRankings = new EntitySet<OrganizationUserRanking>(new Action<OrganizationUserRanking>(this.attach_OrganizationUserRankings), new Action<OrganizationUserRanking>(this.detach_OrganizationUserRankings));
-		this._OrganizationRankingConfigs = new EntitySet<OrganizationRankingConfig>(new Action<OrganizationRankingConfig>(this.attach_OrganizationRankingConfigs), new Action<OrganizationRankingConfig>(this.detach_OrganizationRankingConfigs));
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._aspnet_User1 = default(EntityRef<aspnet_User>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid OrganizationId
-	{
-		get
-		{
-			return this._OrganizationId;
-		}
-		set
-		{
-			if ((this._OrganizationId != value))
-			{
-				this.OnOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationId = value;
-				this.SendPropertyChanged("OrganizationId");
-				this.OnOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(500) NOT NULL", CanBeNull=false)]
-	public string Name
-	{
-		get
-		{
-			return this._Name;
-		}
-		set
-		{
-			if ((this._Name != value))
-			{
-				this.OnNameChanging(value);
-				this.SendPropertyChanging();
-				this._Name = value;
-				this.SendPropertyChanged("Name");
-				this.OnNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URLFriendlyName", DbType="VarChar(500)")]
-	public string URLFriendlyName
-	{
-		get
-		{
-			return this._URLFriendlyName;
-		}
-		set
-		{
-			if ((this._URLFriendlyName != value))
-			{
-				this.OnURLFriendlyNameChanging(value);
-				this.SendPropertyChanging();
-				this._URLFriendlyName = value;
-				this.SendPropertyChanged("URLFriendlyName");
-				this.OnURLFriendlyNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
-	public string Description
-	{
-		get
-		{
-			return this._Description;
-		}
-		set
-		{
-			if ((this._Description != value))
-			{
-				this.OnDescriptionChanging(value);
-				this.SendPropertyChanging();
-				this._Description = value;
-				this.SendPropertyChanged("Description");
-				this.OnDescriptionChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PurposeMission", DbType="VarChar(MAX)")]
-	public string PurposeMission
-	{
-		get
-		{
-			return this._PurposeMission;
-		}
-		set
-		{
-			if ((this._PurposeMission != value))
-			{
-				this.OnPurposeMissionChanging(value);
-				this.SendPropertyChanging();
-				this._PurposeMission = value;
-				this.SendPropertyChanged("PurposeMission");
-				this.OnPurposeMissionChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_History", DbType="VarChar(350)")]
-	public string History
-	{
-		get
-		{
-			return this._History;
-		}
-		set
-		{
-			if ((this._History != value))
-			{
-				this.OnHistoryChanging(value);
-				this.SendPropertyChanging();
-				this._History = value;
-				this.SendPropertyChanged("History");
-				this.OnHistoryChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerInstructions", DbType="VarChar(350)")]
-	public string VolunteerInstructions
-	{
-		get
-		{
-			return this._VolunteerInstructions;
-		}
-		set
-		{
-			if ((this._VolunteerInstructions != value))
-			{
-				this.OnVolunteerInstructionsChanging(value);
-				this.SendPropertyChanging();
-				this._VolunteerInstructions = value;
-				this.SendPropertyChanged("VolunteerInstructions");
-				this.OnVolunteerInstructionsChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WhoWeHelp", DbType="VarChar(350)")]
-	public string WhoWeHelp
-	{
-		get
-		{
-			return this._WhoWeHelp;
-		}
-		set
-		{
-			if ((this._WhoWeHelp != value))
-			{
-				this.OnWhoWeHelpChanging(value);
-				this.SendPropertyChanging();
-				this._WhoWeHelp = value;
-				this.SendPropertyChanged("WhoWeHelp");
-				this.OnWhoWeHelpChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramsOverview", DbType="VarChar(350)")]
-	public string ProgramsOverview
-	{
-		get
-		{
-			return this._ProgramsOverview;
-		}
-		set
-		{
-			if ((this._ProgramsOverview != value))
-			{
-				this.OnProgramsOverviewChanging(value);
-				this.SendPropertyChanging();
-				this._ProgramsOverview = value;
-				this.SendPropertyChanged("ProgramsOverview");
-				this.OnProgramsOverviewChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AFewWordsAboutUs", DbType="VarChar(350)")]
-	public string AFewWordsAboutUs
-	{
-		get
-		{
-			return this._AFewWordsAboutUs;
-		}
-		set
-		{
-			if ((this._AFewWordsAboutUs != value))
-			{
-				this.OnAFewWordsAboutUsChanging(value);
-				this.SendPropertyChanging();
-				this._AFewWordsAboutUs = value;
-				this.SendPropertyChanged("AFewWordsAboutUs");
-				this.OnAFewWordsAboutUsChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
-	public System.DateTime CreatedOn
-	{
-		get
-		{
-			return this._CreatedOn;
-		}
-		set
-		{
-			if ((this._CreatedOn != value))
-			{
-				this.OnCreatedOnChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedOn = value;
-				this.SendPropertyChanged("CreatedOn");
-				this.OnCreatedOnChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid CreatedBy
-	{
-		get
-		{
-			return this._CreatedBy;
-		}
-		set
-		{
-			if ((this._CreatedBy != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnCreatedByChanging(value);
-				this.SendPropertyChanging();
-				this._CreatedBy = value;
-				this.SendPropertyChanged("CreatedBy");
-				this.OnCreatedByChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OwnerId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> OwnerId
-	{
-		get
-		{
-			return this._OwnerId;
-		}
-		set
-		{
-			if ((this._OwnerId != value))
-			{
-				if (this._aspnet_User1.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOwnerIdChanging(value);
-				this.SendPropertyChanging();
-				this._OwnerId = value;
-				this.SendPropertyChanged("OwnerId");
-				this.OnOwnerIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Address", DbType="VarChar(500)")]
-	public string Address
-	{
-		get
-		{
-			return this._Address;
-		}
-		set
-		{
-			if ((this._Address != value))
-			{
-				this.OnAddressChanging(value);
-				this.SendPropertyChanging();
-				this._Address = value;
-				this.SendPropertyChanged("Address");
-				this.OnAddressChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_City", DbType="VarChar(50)")]
-	public string City
-	{
-		get
-		{
-			return this._City;
-		}
-		set
-		{
-			if ((this._City != value))
-			{
-				this.OnCityChanging(value);
-				this.SendPropertyChanging();
-				this._City = value;
-				this.SendPropertyChanged("City");
-				this.OnCityChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_State", DbType="VarChar(50)")]
-	public string State
-	{
-		get
-		{
-			return this._State;
-		}
-		set
-		{
-			if ((this._State != value))
-			{
-				this.OnStateChanging(value);
-				this.SendPropertyChanging();
-				this._State = value;
-				this.SendPropertyChanged("State");
-				this.OnStateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Zip", DbType="VarChar(10)")]
-	public string Zip
-	{
-		get
-		{
-			return this._Zip;
-		}
-		set
-		{
-			if ((this._Zip != value))
-			{
-				this.OnZipChanging(value);
-				this.SendPropertyChanging();
-				this._Zip = value;
-				this.SendPropertyChanged("Zip");
-				this.OnZipChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Country", DbType="VarChar(50)")]
-	public string Country
-	{
-		get
-		{
-			return this._Country;
-		}
-		set
-		{
-			if ((this._Country != value))
-			{
-				this.OnCountryChanging(value);
-				this.SendPropertyChanging();
-				this._Country = value;
-				this.SendPropertyChanged("Country");
-				this.OnCountryChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrimaryPhone", DbType="VarChar(15)")]
-	public string PrimaryPhone
-	{
-		get
-		{
-			return this._PrimaryPhone;
-		}
-		set
-		{
-			if ((this._PrimaryPhone != value))
-			{
-				this.OnPrimaryPhoneChanging(value);
-				this.SendPropertyChanging();
-				this._PrimaryPhone = value;
-				this.SendPropertyChanged("PrimaryPhone");
-				this.OnPrimaryPhoneChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SecondaryPhone", DbType="VarChar(15)")]
-	public string SecondaryPhone
-	{
-		get
-		{
-			return this._SecondaryPhone;
-		}
-		set
-		{
-			if ((this._SecondaryPhone != value))
-			{
-				this.OnSecondaryPhoneChanging(value);
-				this.SendPropertyChanging();
-				this._SecondaryPhone = value;
-				this.SendPropertyChanged("SecondaryPhone");
-				this.OnSecondaryPhoneChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentOrganizationId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> ParentOrganizationId
-	{
-		get
-		{
-			return this._ParentOrganizationId;
-		}
-		set
-		{
-			if ((this._ParentOrganizationId != value))
-			{
-				this.OnParentOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._ParentOrganizationId = value;
-				this.SendPropertyChanged("ParentOrganizationId");
-				this.OnParentOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Logo", DbType="VarChar(500)")]
-	public string Logo
-	{
-		get
-		{
-			return this._Logo;
-		}
-		set
-		{
-			if ((this._Logo != value))
-			{
-				this.OnLogoChanging(value);
-				this.SendPropertyChanging();
-				this._Logo = value;
-				this.SendPropertyChanged("Logo");
-				this.OnLogoChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogoSquare", DbType="VarChar(500)")]
-	public string LogoSquare
-	{
-		get
-		{
-			return this._LogoSquare;
-		}
-		set
-		{
-			if ((this._LogoSquare != value))
-			{
-				this.OnLogoSquareChanging(value);
-				this.SendPropertyChanging();
-				this._LogoSquare = value;
-				this.SendPropertyChanged("LogoSquare");
-				this.OnLogoSquareChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookURL", DbType="VarChar(500)")]
-	public string FacebookURL
-	{
-		get
-		{
-			return this._FacebookURL;
-		}
-		set
-		{
-			if ((this._FacebookURL != value))
-			{
-				this.OnFacebookURLChanging(value);
-				this.SendPropertyChanging();
-				this._FacebookURL = value;
-				this.SendPropertyChanged("FacebookURL");
-				this.OnFacebookURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookGroupURL", DbType="VarChar(500)")]
-	public string FacebookGroupURL
-	{
-		get
-		{
-			return this._FacebookGroupURL;
-		}
-		set
-		{
-			if ((this._FacebookGroupURL != value))
-			{
-				this.OnFacebookGroupURLChanging(value);
-				this.SendPropertyChanging();
-				this._FacebookGroupURL = value;
-				this.SendPropertyChanged("FacebookGroupURL");
-				this.OnFacebookGroupURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TwitterURL", DbType="VarChar(500)")]
-	public string TwitterURL
-	{
-		get
-		{
-			return this._TwitterURL;
-		}
-		set
-		{
-			if ((this._TwitterURL != value))
-			{
-				this.OnTwitterURLChanging(value);
-				this.SendPropertyChanging();
-				this._TwitterURL = value;
-				this.SendPropertyChanged("TwitterURL");
-				this.OnTwitterURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InstagramURL", DbType="VarChar(500)")]
-	public string InstagramURL
-	{
-		get
-		{
-			return this._InstagramURL;
-		}
-		set
-		{
-			if ((this._InstagramURL != value))
-			{
-				this.OnInstagramURLChanging(value);
-				this.SendPropertyChanging();
-				this._InstagramURL = value;
-				this.SendPropertyChanged("InstagramURL");
-				this.OnInstagramURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YouTubeURL", DbType="VarChar(500)")]
-	public string YouTubeURL
-	{
-		get
-		{
-			return this._YouTubeURL;
-		}
-		set
-		{
-			if ((this._YouTubeURL != value))
-			{
-				this.OnYouTubeURLChanging(value);
-				this.SendPropertyChanging();
-				this._YouTubeURL = value;
-				this.SendPropertyChanged("YouTubeURL");
-				this.OnYouTubeURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TikTokURL", DbType="VarChar(500)")]
-	public string TikTokURL
-	{
-		get
-		{
-			return this._TikTokURL;
-		}
-		set
-		{
-			if ((this._TikTokURL != value))
-			{
-				this.OnTikTokURLChanging(value);
-				this.SendPropertyChanging();
-				this._TikTokURL = value;
-				this.SendPropertyChanged("TikTokURL");
-				this.OnTikTokURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[501c3Status]", Storage="__501c3Status", DbType="Bit")]
-	public System.Nullable<bool> _501c3Status
-	{
-		get
-		{
-			return this.@__501c3Status;
-		}
-		set
-		{
-			if ((this.@__501c3Status != value))
-			{
-				this.On_501c3StatusChanging(value);
-				this.SendPropertyChanging();
-				this.@__501c3Status = value;
-				this.SendPropertyChanged("_501c3Status");
-				this.On_501c3StatusChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit")]
-	public System.Nullable<bool> IsActive
-	{
-		get
-		{
-			return this._IsActive;
-		}
-		set
-		{
-			if ((this._IsActive != value))
-			{
-				this.OnIsActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsActive = value;
-				this.SendPropertyChanged("IsActive");
-				this.OnIsActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVoadMember", DbType="Bit")]
-	public System.Nullable<bool> IsVoadMember
-	{
-		get
-		{
-			return this._IsVoadMember;
-		}
-		set
-		{
-			if ((this._IsVoadMember != value))
-			{
-				this.OnIsVoadMemberChanging(value);
-				this.SendPropertyChanging();
-				this._IsVoadMember = value;
-				this.SendPropertyChanged("IsVoadMember");
-				this.OnIsVoadMemberChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactName", DbType="VarChar(100)")]
-	public string PointOfContactName
-	{
-		get
-		{
-			return this._PointOfContactName;
-		}
-		set
-		{
-			if ((this._PointOfContactName != value))
-			{
-				this.OnPointOfContactNameChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactName = value;
-				this.SendPropertyChanged("PointOfContactName");
-				this.OnPointOfContactNameChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactUserId", DbType="UniqueIdentifier")]
-	public System.Nullable<System.Guid> PointOfContactUserId
-	{
-		get
-		{
-			return this._PointOfContactUserId;
-		}
-		set
-		{
-			if ((this._PointOfContactUserId != value))
-			{
-				this.OnPointOfContactUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactUserId = value;
-				this.SendPropertyChanged("PointOfContactUserId");
-				this.OnPointOfContactUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactEmail", DbType="VarChar(500)")]
-	public string PointOfContactEmail
-	{
-		get
-		{
-			return this._PointOfContactEmail;
-		}
-		set
-		{
-			if ((this._PointOfContactEmail != value))
-			{
-				this.OnPointOfContactEmailChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactEmail = value;
-				this.SendPropertyChanged("PointOfContactEmail");
-				this.OnPointOfContactEmailChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactPhoneNumber", DbType="VarChar(50)")]
-	public string PointOfContactPhoneNumber
-	{
-		get
-		{
-			return this._PointOfContactPhoneNumber;
-		}
-		set
-		{
-			if ((this._PointOfContactPhoneNumber != value))
-			{
-				this.OnPointOfContactPhoneNumberChanging(value);
-				this.SendPropertyChanging();
-				this._PointOfContactPhoneNumber = value;
-				this.SendPropertyChanged("PointOfContactPhoneNumber");
-				this.OnPointOfContactPhoneNumberChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Website", DbType="VarChar(500)")]
-	public string Website
-	{
-		get
-		{
-			return this._Website;
-		}
-		set
-		{
-			if ((this._Website != value))
-			{
-				this.OnWebsiteChanging(value);
-				this.SendPropertyChanging();
-				this._Website = value;
-				this.SendPropertyChanged("Website");
-				this.OnWebsiteChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PublicPhoneNumber", DbType="VarChar(50)")]
-	public string PublicPhoneNumber
-	{
-		get
-		{
-			return this._PublicPhoneNumber;
-		}
-		set
-		{
-			if ((this._PublicPhoneNumber != value))
-			{
-				this.OnPublicPhoneNumberChanging(value);
-				this.SendPropertyChanging();
-				this._PublicPhoneNumber = value;
-				this.SendPropertyChanged("PublicPhoneNumber");
-				this.OnPublicPhoneNumberChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PublicEmail", DbType="VarChar(500)")]
-	public string PublicEmail
-	{
-		get
-		{
-			return this._PublicEmail;
-		}
-		set
-		{
-			if ((this._PublicEmail != value))
-			{
-				this.OnPublicEmailChanging(value);
-				this.SendPropertyChanging();
-				this._PublicEmail = value;
-				this.SendPropertyChanged("PublicEmail");
-				this.OnPublicEmailChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YearFounded", DbType="VarChar(4)")]
-	public string YearFounded
-	{
-		get
-		{
-			return this._YearFounded;
-		}
-		set
-		{
-			if ((this._YearFounded != value))
-			{
-				this.OnYearFoundedChanging(value);
-				this.SendPropertyChanging();
-				this._YearFounded = value;
-				this.SendPropertyChanged("YearFounded");
-				this.OnYearFoundedChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CoverImage", DbType="VarChar(50)")]
-	public string CoverImage
-	{
-		get
-		{
-			return this._CoverImage;
-		}
-		set
-		{
-			if ((this._CoverImage != value))
-			{
-				this.OnCoverImageChanging(value);
-				this.SendPropertyChanging();
-				this._CoverImage = value;
-				this.SendPropertyChanged("CoverImage");
-				this.OnCoverImageChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EIN", DbType="VarChar(50)")]
-	public string EIN
-	{
-		get
-		{
-			return this._EIN;
-		}
-		set
-		{
-			if ((this._EIN != value))
-			{
-				this.OnEINChanging(value);
-				this.SendPropertyChanging();
-				this._EIN = value;
-				this.SendPropertyChanged("EIN");
-				this.OnEINChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlogURL", DbType="VarChar(500)")]
-	public string BlogURL
-	{
-		get
-		{
-			return this._BlogURL;
-		}
-		set
-		{
-			if ((this._BlogURL != value))
-			{
-				this.OnBlogURLChanging(value);
-				this.SendPropertyChanging();
-				this._BlogURL = value;
-				this.SendPropertyChanged("BlogURL");
-				this.OnBlogURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonationURL", DbType="VarChar(500)")]
-	public string DonationURL
-	{
-		get
-		{
-			return this._DonationURL;
-		}
-		set
-		{
-			if ((this._DonationURL != value))
-			{
-				this.OnDonationURLChanging(value);
-				this.SendPropertyChanging();
-				this._DonationURL = value;
-				this.SendPropertyChanged("DonationURL");
-				this.OnDonationURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerURL", DbType="VarChar(500)")]
-	public string VolunteerURL
-	{
-		get
-		{
-			return this._VolunteerURL;
-		}
-		set
-		{
-			if ((this._VolunteerURL != value))
-			{
-				this.OnVolunteerURLChanging(value);
-				this.SendPropertyChanging();
-				this._VolunteerURL = value;
-				this.SendPropertyChanged("VolunteerURL");
-				this.OnVolunteerURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpURL", DbType="VarChar(500)")]
-	public string HelpURL
-	{
-		get
-		{
-			return this._HelpURL;
-		}
-		set
-		{
-			if ((this._HelpURL != value))
-			{
-				this.OnHelpURLChanging(value);
-				this.SendPropertyChanging();
-				this._HelpURL = value;
-				this.SendPropertyChanged("HelpURL");
-				this.OnHelpURLChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsWebsiteActive", DbType="Bit")]
-	public System.Nullable<bool> IsWebsiteActive
-	{
-		get
-		{
-			return this._IsWebsiteActive;
-		}
-		set
-		{
-			if ((this._IsWebsiteActive != value))
-			{
-				this.OnIsWebsiteActiveChanging(value);
-				this.SendPropertyChanging();
-				this._IsWebsiteActive = value;
-				this.SendPropertyChanged("IsWebsiteActive");
-				this.OnIsWebsiteActiveChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RespondToTickets", DbType="Bit")]
-	public System.Nullable<bool> RespondToTickets
-	{
-		get
-		{
-			return this._RespondToTickets;
-		}
-		set
-		{
-			if ((this._RespondToTickets != value))
-			{
-				this.OnRespondToTicketsChanging(value);
-				this.SendPropertyChanging();
-				this._RespondToTickets = value;
-				this.SendPropertyChanged("RespondToTickets");
-				this.OnRespondToTicketsChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HideTeamList", DbType="Bit")]
-	public System.Nullable<bool> HideTeamList
-	{
-		get
-		{
-			return this._HideTeamList;
-		}
-		set
-		{
-			if ((this._HideTeamList != value))
-			{
-				this.OnHideTeamListChanging(value);
-				this.SendPropertyChanging();
-				this._HideTeamList = value;
-				this.SendPropertyChanged("HideTeamList");
-				this.OnHideTeamListChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnableTeamMemberVerification", DbType="Bit")]
-	public System.Nullable<bool> EnableTeamMemberVerification
-	{
-		get
-		{
-			return this._EnableTeamMemberVerification;
-		}
-		set
-		{
-			if ((this._EnableTeamMemberVerification != value))
-			{
-				this.OnEnableTeamMemberVerificationChanging(value);
-				this.SendPropertyChanging();
-				this._EnableTeamMemberVerification = value;
-				this.SendPropertyChanged("EnableTeamMemberVerification");
-				this.OnEnableTeamMemberVerificationChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationRebuild", Storage="_OrganizationRebuilds", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<OrganizationRebuild> OrganizationRebuilds
-	{
-		get
-		{
-			return this._OrganizationRebuilds;
-		}
-		set
-		{
-			this._OrganizationRebuilds.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationProgram", Storage="_OrganizationPrograms", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<OrganizationProgram> OrganizationPrograms
-	{
-		get
-		{
-			return this._OrganizationPrograms;
-		}
-		set
-		{
-			this._OrganizationPrograms.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<OrganizationEvent> OrganizationEvents
-	{
-		get
-		{
-			return this._OrganizationEvents;
-		}
-		set
-		{
-			this._OrganizationEvents.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Position", Storage="_Positions", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<Position> Positions
-	{
-		get
-		{
-			return this._Positions;
-		}
-		set
-		{
-			this._Positions.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_PaymentConfiguration", Storage="_PaymentConfigurations", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<PaymentConfiguration> PaymentConfigurations
-	{
-		get
-		{
-			return this._PaymentConfigurations;
-		}
-		set
-		{
-			this._PaymentConfigurations.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganizationInvite", Storage="_UserOrganizationInvites", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<UserOrganizationInvite> UserOrganizationInvites
-	{
-		get
-		{
-			return this._UserOrganizationInvites;
-		}
-		set
-		{
-			this._UserOrganizationInvites.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_EmailTemplate", Storage="_EmailTemplates", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<EmailTemplate> EmailTemplates
-	{
-		get
-		{
-			return this._EmailTemplates;
-		}
-		set
-		{
-			this._EmailTemplates.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganization", Storage="_UserOrganizations", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<UserOrganization> UserOrganizations
-	{
-		get
-		{
-			return this._UserOrganizations;
-		}
-		set
-		{
-			this._UserOrganizations.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationUserRanking", Storage="_OrganizationUserRankings", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<OrganizationUserRanking> OrganizationUserRankings
-	{
-		get
-		{
-			return this._OrganizationUserRankings;
-		}
-		set
-		{
-			this._OrganizationUserRankings.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationRankingConfig", Storage="_OrganizationRankingConfigs", ThisKey="OrganizationId", OtherKey="OrganizationId")]
-	public EntitySet<OrganizationRankingConfig> OrganizationRankingConfigs
-	{
-		get
-		{
-			return this._OrganizationRankingConfigs;
-		}
-		set
-		{
-			this._OrganizationRankingConfigs.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization", Storage="_aspnet_User", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.Organizations.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.Organizations.Add(this);
-					this._CreatedBy = value.UserId;
-				}
-				else
-				{
-					this._CreatedBy = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization1", Storage="_aspnet_User1", ThisKey="OwnerId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User1
-	{
-		get
-		{
-			return this._aspnet_User1.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User1.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User1.Entity = null;
-					previousValue.Organizations1.Remove(this);
-				}
-				this._aspnet_User1.Entity = value;
-				if ((value != null))
-				{
-					value.Organizations1.Add(this);
-					this._OwnerId = value.UserId;
-				}
-				else
-				{
-					this._OwnerId = default(Nullable<System.Guid>);
-				}
-				this.SendPropertyChanged("aspnet_User1");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_OrganizationRebuilds(OrganizationRebuild entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_OrganizationRebuilds(OrganizationRebuild entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_OrganizationPrograms(OrganizationProgram entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_OrganizationPrograms(OrganizationProgram entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_OrganizationEvents(OrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_OrganizationEvents(OrganizationEvent entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_Positions(Position entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_Positions(Position entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_PaymentConfigurations(PaymentConfiguration entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_PaymentConfigurations(PaymentConfiguration entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_UserOrganizationInvites(UserOrganizationInvite entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_UserOrganizationInvites(UserOrganizationInvite entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_EmailTemplates(EmailTemplate entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_EmailTemplates(EmailTemplate entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_UserOrganizations(UserOrganization entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_UserOrganizations(UserOrganization entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_OrganizationUserRankings(OrganizationUserRanking entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_OrganizationUserRankings(OrganizationUserRanking entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-	
-	private void attach_OrganizationRankingConfigs(OrganizationRankingConfig entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = this;
-	}
-	
-	private void detach_OrganizationRankingConfigs(OrganizationRankingConfig entity)
-	{
-		this.SendPropertyChanging();
-		entity.Organization = null;
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.City")]
 public partial class City : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -49714,394 +43169,6 @@ public partial class UserOrganizationHistory : INotifyPropertyChanging, INotifyP
 	}
 }
 
-[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserOrganization")]
-public partial class UserOrganization : INotifyPropertyChanging, INotifyPropertyChanged
-{
-	
-	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-	
-	private System.Guid _UserOrganizationId;
-	
-	private System.Guid _UserId;
-	
-	private System.Guid _OrganizationId;
-	
-	private System.Nullable<bool> _ShowTeamLogo;
-	
-	private System.Nullable<System.DateTime> _TeamVerifiedDate;
-	
-	private System.Nullable<bool> _IsPrimary;
-	
-	private bool _IsPreviousOwner;
-	
-	private System.Nullable<bool> _IsTeamAdministrator;
-	
-	private bool _IsOwner;
-	
-	private int _Status;
-	
-	private EntitySet<UserOrganizationHistory> _UserOrganizationHistories;
-	
-	private EntityRef<aspnet_User> _aspnet_User;
-	
-	private EntityRef<Organization> _Organization;
-	
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnUserOrganizationIdChanging(System.Guid value);
-    partial void OnUserOrganizationIdChanged();
-    partial void OnUserIdChanging(System.Guid value);
-    partial void OnUserIdChanged();
-    partial void OnOrganizationIdChanging(System.Guid value);
-    partial void OnOrganizationIdChanged();
-    partial void OnShowTeamLogoChanging(System.Nullable<bool> value);
-    partial void OnShowTeamLogoChanged();
-    partial void OnTeamVerifiedDateChanging(System.Nullable<System.DateTime> value);
-    partial void OnTeamVerifiedDateChanged();
-    partial void OnIsPrimaryChanging(System.Nullable<bool> value);
-    partial void OnIsPrimaryChanged();
-    partial void OnIsPreviousOwnerChanging(bool value);
-    partial void OnIsPreviousOwnerChanged();
-    partial void OnIsTeamAdministratorChanging(System.Nullable<bool> value);
-    partial void OnIsTeamAdministratorChanged();
-    partial void OnIsOwnerChanging(bool value);
-    partial void OnIsOwnerChanged();
-    partial void OnStatusChanging(int value);
-    partial void OnStatusChanged();
-    #endregion
-	
-	public UserOrganization()
-	{
-		this._UserOrganizationHistories = new EntitySet<UserOrganizationHistory>(new Action<UserOrganizationHistory>(this.attach_UserOrganizationHistories), new Action<UserOrganizationHistory>(this.detach_UserOrganizationHistories));
-		this._aspnet_User = default(EntityRef<aspnet_User>);
-		this._Organization = default(EntityRef<Organization>);
-		OnCreated();
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
-	public System.Guid UserOrganizationId
-	{
-		get
-		{
-			return this._UserOrganizationId;
-		}
-		set
-		{
-			if ((this._UserOrganizationId != value))
-			{
-				this.OnUserOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserOrganizationId = value;
-				this.SendPropertyChanged("UserOrganizationId");
-				this.OnUserOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid UserId
-	{
-		get
-		{
-			return this._UserId;
-		}
-		set
-		{
-			if ((this._UserId != value))
-			{
-				if (this._aspnet_User.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnUserIdChanging(value);
-				this.SendPropertyChanging();
-				this._UserId = value;
-				this.SendPropertyChanged("UserId");
-				this.OnUserIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
-	public System.Guid OrganizationId
-	{
-		get
-		{
-			return this._OrganizationId;
-		}
-		set
-		{
-			if ((this._OrganizationId != value))
-			{
-				if (this._Organization.HasLoadedOrAssignedValue)
-				{
-					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-				}
-				this.OnOrganizationIdChanging(value);
-				this.SendPropertyChanging();
-				this._OrganizationId = value;
-				this.SendPropertyChanged("OrganizationId");
-				this.OnOrganizationIdChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowTeamLogo", DbType="Bit")]
-	public System.Nullable<bool> ShowTeamLogo
-	{
-		get
-		{
-			return this._ShowTeamLogo;
-		}
-		set
-		{
-			if ((this._ShowTeamLogo != value))
-			{
-				this.OnShowTeamLogoChanging(value);
-				this.SendPropertyChanging();
-				this._ShowTeamLogo = value;
-				this.SendPropertyChanged("ShowTeamLogo");
-				this.OnShowTeamLogoChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamVerifiedDate", DbType="DateTime")]
-	public System.Nullable<System.DateTime> TeamVerifiedDate
-	{
-		get
-		{
-			return this._TeamVerifiedDate;
-		}
-		set
-		{
-			if ((this._TeamVerifiedDate != value))
-			{
-				this.OnTeamVerifiedDateChanging(value);
-				this.SendPropertyChanging();
-				this._TeamVerifiedDate = value;
-				this.SendPropertyChanged("TeamVerifiedDate");
-				this.OnTeamVerifiedDateChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPrimary", DbType="Bit")]
-	public System.Nullable<bool> IsPrimary
-	{
-		get
-		{
-			return this._IsPrimary;
-		}
-		set
-		{
-			if ((this._IsPrimary != value))
-			{
-				this.OnIsPrimaryChanging(value);
-				this.SendPropertyChanging();
-				this._IsPrimary = value;
-				this.SendPropertyChanged("IsPrimary");
-				this.OnIsPrimaryChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPreviousOwner", DbType="Bit NOT NULL")]
-	public bool IsPreviousOwner
-	{
-		get
-		{
-			return this._IsPreviousOwner;
-		}
-		set
-		{
-			if ((this._IsPreviousOwner != value))
-			{
-				this.OnIsPreviousOwnerChanging(value);
-				this.SendPropertyChanging();
-				this._IsPreviousOwner = value;
-				this.SendPropertyChanged("IsPreviousOwner");
-				this.OnIsPreviousOwnerChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTeamAdministrator", DbType="Bit")]
-	public System.Nullable<bool> IsTeamAdministrator
-	{
-		get
-		{
-			return this._IsTeamAdministrator;
-		}
-		set
-		{
-			if ((this._IsTeamAdministrator != value))
-			{
-				this.OnIsTeamAdministratorChanging(value);
-				this.SendPropertyChanging();
-				this._IsTeamAdministrator = value;
-				this.SendPropertyChanged("IsTeamAdministrator");
-				this.OnIsTeamAdministratorChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOwner", DbType="Bit NOT NULL")]
-	public bool IsOwner
-	{
-		get
-		{
-			return this._IsOwner;
-		}
-		set
-		{
-			if ((this._IsOwner != value))
-			{
-				this.OnIsOwnerChanging(value);
-				this.SendPropertyChanging();
-				this._IsOwner = value;
-				this.SendPropertyChanged("IsOwner");
-				this.OnIsOwnerChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Status", DbType="Int NOT NULL")]
-	public int Status
-	{
-		get
-		{
-			return this._Status;
-		}
-		set
-		{
-			if ((this._Status != value))
-			{
-				this.OnStatusChanging(value);
-				this.SendPropertyChanging();
-				this._Status = value;
-				this.SendPropertyChanged("Status");
-				this.OnStatusChanged();
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserOrganization_UserOrganizationHistory", Storage="_UserOrganizationHistories", ThisKey="UserOrganizationId", OtherKey="UserOrganizationId")]
-	public EntitySet<UserOrganizationHistory> UserOrganizationHistories
-	{
-		get
-		{
-			return this._UserOrganizationHistories;
-		}
-		set
-		{
-			this._UserOrganizationHistories.Assign(value);
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganization", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
-	public aspnet_User aspnet_User
-	{
-		get
-		{
-			return this._aspnet_User.Entity;
-		}
-		set
-		{
-			aspnet_User previousValue = this._aspnet_User.Entity;
-			if (((previousValue != value) 
-						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._aspnet_User.Entity = null;
-					previousValue.UserOrganizations.Remove(this);
-				}
-				this._aspnet_User.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizations.Add(this);
-					this._UserId = value.UserId;
-				}
-				else
-				{
-					this._UserId = default(System.Guid);
-				}
-				this.SendPropertyChanged("aspnet_User");
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganization", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
-	public Organization Organization
-	{
-		get
-		{
-			return this._Organization.Entity;
-		}
-		set
-		{
-			Organization previousValue = this._Organization.Entity;
-			if (((previousValue != value) 
-						|| (this._Organization.HasLoadedOrAssignedValue == false)))
-			{
-				this.SendPropertyChanging();
-				if ((previousValue != null))
-				{
-					this._Organization.Entity = null;
-					previousValue.UserOrganizations.Remove(this);
-				}
-				this._Organization.Entity = value;
-				if ((value != null))
-				{
-					value.UserOrganizations.Add(this);
-					this._OrganizationId = value.OrganizationId;
-				}
-				else
-				{
-					this._OrganizationId = default(System.Guid);
-				}
-				this.SendPropertyChanged("Organization");
-			}
-		}
-	}
-	
-	public event PropertyChangingEventHandler PropertyChanging;
-	
-	public event PropertyChangedEventHandler PropertyChanged;
-	
-	protected virtual void SendPropertyChanging()
-	{
-		if ((this.PropertyChanging != null))
-		{
-			this.PropertyChanging(this, emptyChangingEventArgs);
-		}
-	}
-	
-	protected virtual void SendPropertyChanged(String propertyName)
-	{
-		if ((this.PropertyChanged != null))
-		{
-			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-		}
-	}
-	
-	private void attach_UserOrganizationHistories(UserOrganizationHistory entity)
-	{
-		this.SendPropertyChanging();
-		entity.UserOrganization = this;
-	}
-	
-	private void detach_UserOrganizationHistories(UserOrganizationHistory entity)
-	{
-		this.SendPropertyChanging();
-		entity.UserOrganization = null;
-	}
-}
-
 [global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationUserRanking")]
 public partial class OrganizationUserRanking : INotifyPropertyChanging, INotifyPropertyChanged
 {
@@ -51357,6 +44424,11700 @@ public partial class OrganizationRankingConfig : INotifyPropertyChanging, INotif
 	}
 }
 
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.HelpHelpStatus")]
+public partial class HelpHelpStatus : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _HelpHelpStatusId;
+	
+	private System.Guid _HelpId;
+	
+	private System.Guid _HelpStatusId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<HelpStatus> _HelpStatus;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnHelpHelpStatusIdChanging(System.Guid value);
+    partial void OnHelpHelpStatusIdChanged();
+    partial void OnHelpIdChanging(System.Guid value);
+    partial void OnHelpIdChanged();
+    partial void OnHelpStatusIdChanging(System.Guid value);
+    partial void OnHelpStatusIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    #endregion
+	
+	public HelpHelpStatus()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._HelpStatus = default(EntityRef<HelpStatus>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpHelpStatusId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid HelpHelpStatusId
+	{
+		get
+		{
+			return this._HelpHelpStatusId;
+		}
+		set
+		{
+			if ((this._HelpHelpStatusId != value))
+			{
+				this.OnHelpHelpStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpHelpStatusId = value;
+				this.SendPropertyChanged("HelpHelpStatusId");
+				this.OnHelpHelpStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpStatusId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid HelpStatusId
+	{
+		get
+		{
+			return this._HelpStatusId;
+		}
+		set
+		{
+			if ((this._HelpStatusId != value))
+			{
+				if (this._HelpStatus.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpStatusId = value;
+				this.SendPropertyChanged("HelpStatusId");
+				this.OnHelpStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_HelpHelpStatus", Storage="_aspnet_User", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.HelpHelpStatus.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.HelpHelpStatus.Add(this);
+					this._CreatedBy = value.UserId;
+				}
+				else
+				{
+					this._CreatedBy = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HelpStatus_HelpHelpStatus", Storage="_HelpStatus", ThisKey="HelpStatusId", OtherKey="HelpStatusId", IsForeignKey=true)]
+	public HelpStatus HelpStatus
+	{
+		get
+		{
+			return this._HelpStatus.Entity;
+		}
+		set
+		{
+			HelpStatus previousValue = this._HelpStatus.Entity;
+			if (((previousValue != value) 
+						|| (this._HelpStatus.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._HelpStatus.Entity = null;
+					previousValue.HelpHelpStatus.Remove(this);
+				}
+				this._HelpStatus.Entity = value;
+				if ((value != null))
+				{
+					value.HelpHelpStatus.Add(this);
+					this._HelpStatusId = value.HelpStatusId;
+				}
+				else
+				{
+					this._HelpStatusId = default(System.Guid);
+				}
+				this.SendPropertyChanged("HelpStatus");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_HelpHelpStatus", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.HelpHelpStatus.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.HelpHelpStatus.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.HelpStatus")]
+public partial class HelpStatus : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _HelpStatusId;
+	
+	private string _Name;
+	
+	private int _Rank;
+	
+	private EntitySet<HelpHelpStatus> _HelpHelpStatus;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnHelpStatusIdChanging(System.Guid value);
+    partial void OnHelpStatusIdChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnRankChanging(int value);
+    partial void OnRankChanged();
+    #endregion
+	
+	public HelpStatus()
+	{
+		this._HelpHelpStatus = new EntitySet<HelpHelpStatus>(new Action<HelpHelpStatus>(this.attach_HelpHelpStatus), new Action<HelpHelpStatus>(this.detach_HelpHelpStatus));
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpStatusId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid HelpStatusId
+	{
+		get
+		{
+			return this._HelpStatusId;
+		}
+		set
+		{
+			if ((this._HelpStatusId != value))
+			{
+				this.OnHelpStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpStatusId = value;
+				this.SendPropertyChanged("HelpStatusId");
+				this.OnHelpStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+	public string Name
+	{
+		get
+		{
+			return this._Name;
+		}
+		set
+		{
+			if ((this._Name != value))
+			{
+				this.OnNameChanging(value);
+				this.SendPropertyChanging();
+				this._Name = value;
+				this.SendPropertyChanged("Name");
+				this.OnNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Rank", DbType="Int NOT NULL")]
+	public int Rank
+	{
+		get
+		{
+			return this._Rank;
+		}
+		set
+		{
+			if ((this._Rank != value))
+			{
+				this.OnRankChanging(value);
+				this.SendPropertyChanging();
+				this._Rank = value;
+				this.SendPropertyChanged("Rank");
+				this.OnRankChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="HelpStatus_HelpHelpStatus", Storage="_HelpHelpStatus", ThisKey="HelpStatusId", OtherKey="HelpStatusId")]
+	public EntitySet<HelpHelpStatus> HelpHelpStatus
+	{
+		get
+		{
+			return this._HelpHelpStatus;
+		}
+		set
+		{
+			this._HelpHelpStatus.Assign(value);
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.HelpStatus = this;
+	}
+	
+	private void detach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.HelpStatus = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.HelpTask")]
+public partial class HelpTask : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _HelpTaskId;
+	
+	private System.Guid _HelpId;
+	
+	private System.Guid _TaskId;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnHelpTaskIdChanging(System.Guid value);
+    partial void OnHelpTaskIdChanged();
+    partial void OnHelpIdChanging(System.Guid value);
+    partial void OnHelpIdChanged();
+    partial void OnTaskIdChanging(System.Guid value);
+    partial void OnTaskIdChanged();
+    #endregion
+	
+	public HelpTask()
+	{
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpTaskId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid HelpTaskId
+	{
+		get
+		{
+			return this._HelpTaskId;
+		}
+		set
+		{
+			if ((this._HelpTaskId != value))
+			{
+				this.OnHelpTaskIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpTaskId = value;
+				this.SendPropertyChanged("HelpTaskId");
+				this.OnHelpTaskIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TaskId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid TaskId
+	{
+		get
+		{
+			return this._TaskId;
+		}
+		set
+		{
+			if ((this._TaskId != value))
+			{
+				this.OnTaskIdChanging(value);
+				this.SendPropertyChanging();
+				this._TaskId = value;
+				this.SendPropertyChanged("TaskId");
+				this.OnTaskIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_HelpTask", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.HelpTasks.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.HelpTasks.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationHelp")]
+public partial class OrganizationHelp : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationHelpId;
+	
+	private System.Guid _OrganizationId;
+	
+	private System.Guid _HelpId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private EntityRef<Help> _Help;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationHelpIdChanging(System.Guid value);
+    partial void OnOrganizationHelpIdChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnHelpIdChanging(System.Guid value);
+    partial void OnHelpIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    #endregion
+	
+	public OrganizationHelp()
+	{
+		this._Help = default(EntityRef<Help>);
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationHelpId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationHelpId
+	{
+		get
+		{
+			return this._OrganizationHelpId;
+		}
+		set
+		{
+			if ((this._OrganizationHelpId != value))
+			{
+				this.OnOrganizationHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationHelpId = value;
+				this.SendPropertyChanged("OrganizationHelpId");
+				this.OnOrganizationHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_OrganizationHelp", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.OrganizationHelps.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationHelps.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationHelp", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.OrganizationHelps.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationHelps.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserHousing")]
+public partial class UserHousing : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserHousingId;
+	
+	private System.Guid _UserId;
+	
+	private System.Guid _HousingId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<aspnet_User> _aspnet_User1;
+	
+	private EntityRef<Housing> _Housing;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserHousingIdChanging(System.Guid value);
+    partial void OnUserHousingIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnHousingIdChanging(System.Guid value);
+    partial void OnHousingIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserHousing()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._aspnet_User1 = default(EntityRef<aspnet_User>);
+		this._Housing = default(EntityRef<Housing>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserHousingId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserHousingId
+	{
+		get
+		{
+			return this._UserHousingId;
+		}
+		set
+		{
+			if ((this._UserHousingId != value))
+			{
+				this.OnUserHousingIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserHousingId = value;
+				this.SendPropertyChanged("UserHousingId");
+				this.OnUserHousingIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HousingId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid HousingId
+	{
+		get
+		{
+			return this._HousingId;
+		}
+		set
+		{
+			if ((this._HousingId != value))
+			{
+				if (this._Housing.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHousingIdChanging(value);
+				this.SendPropertyChanging();
+				this._HousingId = value;
+				this.SendPropertyChanged("HousingId");
+				this.OnHousingIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				if (this._aspnet_User1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserHousings.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserHousings.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserHousing1", Storage="_aspnet_User1", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User1
+	{
+		get
+		{
+			return this._aspnet_User1.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User1.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User1.Entity = null;
+					previousValue.UserHousings1.Remove(this);
+				}
+				this._aspnet_User1.Entity = value;
+				if ((value != null))
+				{
+					value.UserHousings1.Add(this);
+					this._CreatedBy = value.UserId;
+				}
+				else
+				{
+					this._CreatedBy = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User1");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Housing_UserHousing", Storage="_Housing", ThisKey="HousingId", OtherKey="HousingId", IsForeignKey=true)]
+	public Housing Housing
+	{
+		get
+		{
+			return this._Housing.Entity;
+		}
+		set
+		{
+			Housing previousValue = this._Housing.Entity;
+			if (((previousValue != value) 
+						|| (this._Housing.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Housing.Entity = null;
+					previousValue.UserHousings.Remove(this);
+				}
+				this._Housing.Entity = value;
+				if ((value != null))
+				{
+					value.UserHousings.Add(this);
+					this._HousingId = value.HousingId;
+				}
+				else
+				{
+					this._HousingId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Housing");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserHousing", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserHousings.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserHousings.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserQualifier")]
+public partial class UserQualifier : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserQualifierId;
+	
+	private System.Guid _UserId;
+	
+	private System.Guid _QualifierId;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<RebuildStatus> _RebuildStatus;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserQualifierIdChanging(System.Guid value);
+    partial void OnUserQualifierIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnQualifierIdChanging(System.Guid value);
+    partial void OnQualifierIdChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserQualifier()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._RebuildStatus = default(EntityRef<RebuildStatus>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserQualifierId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserQualifierId
+	{
+		get
+		{
+			return this._UserQualifierId;
+		}
+		set
+		{
+			if ((this._UserQualifierId != value))
+			{
+				this.OnUserQualifierIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserQualifierId = value;
+				this.SendPropertyChanged("UserQualifierId");
+				this.OnUserQualifierIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_QualifierId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid QualifierId
+	{
+		get
+		{
+			return this._QualifierId;
+		}
+		set
+		{
+			if ((this._QualifierId != value))
+			{
+				if (this._RebuildStatus.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnQualifierIdChanging(value);
+				this.SendPropertyChanging();
+				this._QualifierId = value;
+				this.SendPropertyChanged("QualifierId");
+				this.OnQualifierIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserQualifier", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserQualifiers.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserQualifiers.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserQualifier", Storage="_RebuildStatus", ThisKey="QualifierId", OtherKey="RebuildStatusId", IsForeignKey=true)]
+	public RebuildStatus RebuildStatus
+	{
+		get
+		{
+			return this._RebuildStatus.Entity;
+		}
+		set
+		{
+			RebuildStatus previousValue = this._RebuildStatus.Entity;
+			if (((previousValue != value) 
+						|| (this._RebuildStatus.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._RebuildStatus.Entity = null;
+					previousValue.UserQualifiers.Remove(this);
+				}
+				this._RebuildStatus.Entity = value;
+				if ((value != null))
+				{
+					value.UserQualifiers.Add(this);
+					this._QualifierId = value.RebuildStatusId;
+				}
+				else
+				{
+					this._QualifierId = default(System.Guid);
+				}
+				this.SendPropertyChanged("RebuildStatus");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserQualifier", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserQualifiers.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserQualifiers.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserUser")]
+public partial class UserUser : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserUserId;
+	
+	private System.Guid _UserUserRelationshipId;
+	
+	private System.Guid _RequestingUserId;
+	
+	private System.Nullable<System.Guid> _UserUserStatusId;
+	
+	private System.Guid _AcceptingUserId;
+	
+	private bool _IsActive;
+	
+	private System.DateTime _RequestedOn;
+	
+	private System.Nullable<System.DateTime> _AcceptedOn;
+	
+	private System.Nullable<System.DateTime> _RemovedOn;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<UserUserStatus> _UserUserStatus;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<UserUserRelationship> _UserUserRelationship;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserUserIdChanging(System.Guid value);
+    partial void OnUserUserIdChanged();
+    partial void OnUserUserRelationshipIdChanging(System.Guid value);
+    partial void OnUserUserRelationshipIdChanged();
+    partial void OnRequestingUserIdChanging(System.Guid value);
+    partial void OnRequestingUserIdChanged();
+    partial void OnUserUserStatusIdChanging(System.Nullable<System.Guid> value);
+    partial void OnUserUserStatusIdChanged();
+    partial void OnAcceptingUserIdChanging(System.Guid value);
+    partial void OnAcceptingUserIdChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnRequestedOnChanging(System.DateTime value);
+    partial void OnRequestedOnChanged();
+    partial void OnAcceptedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnAcceptedOnChanged();
+    partial void OnRemovedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnRemovedOnChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserUser()
+	{
+		this._UserUserStatus = default(EntityRef<UserUserStatus>);
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._UserUserRelationship = default(EntityRef<UserUserRelationship>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserUserId
+	{
+		get
+		{
+			return this._UserUserId;
+		}
+		set
+		{
+			if ((this._UserUserId != value))
+			{
+				this.OnUserUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserUserId = value;
+				this.SendPropertyChanged("UserUserId");
+				this.OnUserUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserRelationshipId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserUserRelationshipId
+	{
+		get
+		{
+			return this._UserUserRelationshipId;
+		}
+		set
+		{
+			if ((this._UserUserRelationshipId != value))
+			{
+				if (this._UserUserRelationship.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserUserRelationshipIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserUserRelationshipId = value;
+				this.SendPropertyChanged("UserUserRelationshipId");
+				this.OnUserUserRelationshipIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestingUserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid RequestingUserId
+	{
+		get
+		{
+			return this._RequestingUserId;
+		}
+		set
+		{
+			if ((this._RequestingUserId != value))
+			{
+				this.OnRequestingUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._RequestingUserId = value;
+				this.SendPropertyChanged("RequestingUserId");
+				this.OnRequestingUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserUserStatusId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> UserUserStatusId
+	{
+		get
+		{
+			return this._UserUserStatusId;
+		}
+		set
+		{
+			if ((this._UserUserStatusId != value))
+			{
+				if (this._UserUserStatus.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserUserStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserUserStatusId = value;
+				this.SendPropertyChanged("UserUserStatusId");
+				this.OnUserUserStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptingUserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid AcceptingUserId
+	{
+		get
+		{
+			return this._AcceptingUserId;
+		}
+		set
+		{
+			if ((this._AcceptingUserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnAcceptingUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._AcceptingUserId = value;
+				this.SendPropertyChanged("AcceptingUserId");
+				this.OnAcceptingUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime RequestedOn
+	{
+		get
+		{
+			return this._RequestedOn;
+		}
+		set
+		{
+			if ((this._RequestedOn != value))
+			{
+				this.OnRequestedOnChanging(value);
+				this.SendPropertyChanging();
+				this._RequestedOn = value;
+				this.SendPropertyChanged("RequestedOn");
+				this.OnRequestedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> AcceptedOn
+	{
+		get
+		{
+			return this._AcceptedOn;
+		}
+		set
+		{
+			if ((this._AcceptedOn != value))
+			{
+				this.OnAcceptedOnChanging(value);
+				this.SendPropertyChanging();
+				this._AcceptedOn = value;
+				this.SendPropertyChanged("AcceptedOn");
+				this.OnAcceptedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RemovedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> RemovedOn
+	{
+		get
+		{
+			return this._RemovedOn;
+		}
+		set
+		{
+			if ((this._RemovedOn != value))
+			{
+				this.OnRemovedOnChanging(value);
+				this.SendPropertyChanging();
+				this._RemovedOn = value;
+				this.SendPropertyChanged("RemovedOn");
+				this.OnRemovedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserUserStatus_UserUser", Storage="_UserUserStatus", ThisKey="UserUserStatusId", OtherKey="UserUserStatusId", IsForeignKey=true)]
+	public UserUserStatus UserUserStatus
+	{
+		get
+		{
+			return this._UserUserStatus.Entity;
+		}
+		set
+		{
+			UserUserStatus previousValue = this._UserUserStatus.Entity;
+			if (((previousValue != value) 
+						|| (this._UserUserStatus.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._UserUserStatus.Entity = null;
+					previousValue.UserUsers.Remove(this);
+				}
+				this._UserUserStatus.Entity = value;
+				if ((value != null))
+				{
+					value.UserUsers.Add(this);
+					this._UserUserStatusId = value.UserUserStatusId;
+				}
+				else
+				{
+					this._UserUserStatusId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("UserUserStatus");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserUser", Storage="_aspnet_User", ThisKey="AcceptingUserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserUsers.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserUsers.Add(this);
+					this._AcceptingUserId = value.UserId;
+				}
+				else
+				{
+					this._AcceptingUserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserUserRelationship_UserUser", Storage="_UserUserRelationship", ThisKey="UserUserRelationshipId", OtherKey="UserUserRelationshipId", IsForeignKey=true)]
+	public UserUserRelationship UserUserRelationship
+	{
+		get
+		{
+			return this._UserUserRelationship.Entity;
+		}
+		set
+		{
+			UserUserRelationship previousValue = this._UserUserRelationship.Entity;
+			if (((previousValue != value) 
+						|| (this._UserUserRelationship.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._UserUserRelationship.Entity = null;
+					previousValue.UserUsers.Remove(this);
+				}
+				this._UserUserRelationship.Entity = value;
+				if ((value != null))
+				{
+					value.UserUsers.Add(this);
+					this._UserUserRelationshipId = value.UserUserRelationshipId;
+				}
+				else
+				{
+					this._UserUserRelationshipId = default(System.Guid);
+				}
+				this.SendPropertyChanged("UserUserRelationship");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserUser", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserUsers.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserUsers.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserEvent")]
+public partial class UserEvent : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserEventId;
+	
+	private System.Guid _UserId;
+	
+	private System.Guid _EventId;
+	
+	private System.Nullable<bool> _IsVictim;
+	
+	private System.Nullable<System.Guid> _CreatedBy;
+	
+	private System.Nullable<System.DateTime> _CreatedOn;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<Event> _Event;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserEventIdChanging(System.Guid value);
+    partial void OnUserEventIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnEventIdChanging(System.Guid value);
+    partial void OnEventIdChanged();
+    partial void OnIsVictimChanging(System.Nullable<bool> value);
+    partial void OnIsVictimChanged();
+    partial void OnCreatedByChanging(System.Nullable<System.Guid> value);
+    partial void OnCreatedByChanged();
+    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnCreatedOnChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserEvent()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._Event = default(EntityRef<Event>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserEventId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserEventId
+	{
+		get
+		{
+			return this._UserEventId;
+		}
+		set
+		{
+			if ((this._UserEventId != value))
+			{
+				this.OnUserEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserEventId = value;
+				this.SendPropertyChanged("UserEventId");
+				this.OnUserEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid EventId
+	{
+		get
+		{
+			return this._EventId;
+		}
+		set
+		{
+			if ((this._EventId != value))
+			{
+				if (this._Event.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._EventId = value;
+				this.SendPropertyChanged("EventId");
+				this.OnEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVictim", DbType="Bit")]
+	public System.Nullable<bool> IsVictim
+	{
+		get
+		{
+			return this._IsVictim;
+		}
+		set
+		{
+			if ((this._IsVictim != value))
+			{
+				this.OnIsVictimChanging(value);
+				this.SendPropertyChanging();
+				this._IsVictim = value;
+				this.SendPropertyChanged("IsVictim");
+				this.OnIsVictimChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserEvent", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserEvents.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserEvents.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_UserEvent", Storage="_Event", ThisKey="EventId", OtherKey="EventId", IsForeignKey=true)]
+	public Event Event
+	{
+		get
+		{
+			return this._Event.Entity;
+		}
+		set
+		{
+			Event previousValue = this._Event.Entity;
+			if (((previousValue != value) 
+						|| (this._Event.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Event.Entity = null;
+					previousValue.UserEvents.Remove(this);
+				}
+				this._Event.Entity = value;
+				if ((value != null))
+				{
+					value.UserEvents.Add(this);
+					this._EventId = value.EventId;
+				}
+				else
+				{
+					this._EventId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Event");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserEvent", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserEvents.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserEvents.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserSliderTick")]
+public partial class UserSliderTick : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserSliderTickId;
+	
+	private System.Guid _SliderId;
+	
+	private System.Guid _SliderTickId;
+	
+	private System.Guid _UserId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Nullable<System.Guid> _RebuildId;
+	
+	private System.Nullable<System.Guid> _SurvivorId;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<SliderTick> _SliderTick;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserSliderTickIdChanging(System.Guid value);
+    partial void OnUserSliderTickIdChanged();
+    partial void OnSliderIdChanging(System.Guid value);
+    partial void OnSliderIdChanged();
+    partial void OnSliderTickIdChanging(System.Guid value);
+    partial void OnSliderTickIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnRebuildIdChanging(System.Nullable<System.Guid> value);
+    partial void OnRebuildIdChanged();
+    partial void OnSurvivorIdChanging(System.Nullable<System.Guid> value);
+    partial void OnSurvivorIdChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserSliderTick()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._SliderTick = default(EntityRef<SliderTick>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserSliderTickId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserSliderTickId
+	{
+		get
+		{
+			return this._UserSliderTickId;
+		}
+		set
+		{
+			if ((this._UserSliderTickId != value))
+			{
+				this.OnUserSliderTickIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserSliderTickId = value;
+				this.SendPropertyChanged("UserSliderTickId");
+				this.OnUserSliderTickIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SliderId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid SliderId
+	{
+		get
+		{
+			return this._SliderId;
+		}
+		set
+		{
+			if ((this._SliderId != value))
+			{
+				this.OnSliderIdChanging(value);
+				this.SendPropertyChanging();
+				this._SliderId = value;
+				this.SendPropertyChanged("SliderId");
+				this.OnSliderIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SliderTickId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid SliderTickId
+	{
+		get
+		{
+			return this._SliderTickId;
+		}
+		set
+		{
+			if ((this._SliderTickId != value))
+			{
+				if (this._SliderTick.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnSliderTickIdChanging(value);
+				this.SendPropertyChanging();
+				this._SliderTickId = value;
+				this.SendPropertyChanged("SliderTickId");
+				this.OnSliderTickIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RebuildId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> RebuildId
+	{
+		get
+		{
+			return this._RebuildId;
+		}
+		set
+		{
+			if ((this._RebuildId != value))
+			{
+				this.OnRebuildIdChanging(value);
+				this.SendPropertyChanging();
+				this._RebuildId = value;
+				this.SendPropertyChanged("RebuildId");
+				this.OnRebuildIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SurvivorId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> SurvivorId
+	{
+		get
+		{
+			return this._SurvivorId;
+		}
+		set
+		{
+			if ((this._SurvivorId != value))
+			{
+				this.OnSurvivorIdChanging(value);
+				this.SendPropertyChanging();
+				this._SurvivorId = value;
+				this.SendPropertyChanged("SurvivorId");
+				this.OnSurvivorIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserSliderTick", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserSliderTicks.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserSliderTicks.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="SliderTick_UserSliderTick", Storage="_SliderTick", ThisKey="SliderTickId", OtherKey="SliderTickId", IsForeignKey=true)]
+	public SliderTick SliderTick
+	{
+		get
+		{
+			return this._SliderTick.Entity;
+		}
+		set
+		{
+			SliderTick previousValue = this._SliderTick.Entity;
+			if (((previousValue != value) 
+						|| (this._SliderTick.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._SliderTick.Entity = null;
+					previousValue.UserSliderTicks.Remove(this);
+				}
+				this._SliderTick.Entity = value;
+				if ((value != null))
+				{
+					value.UserSliderTicks.Add(this);
+					this._SliderTickId = value.SliderTickId;
+				}
+				else
+				{
+					this._SliderTickId = default(System.Guid);
+				}
+				this.SendPropertyChanged("SliderTick");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserSliderTick", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserSliderTicks.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserSliderTicks.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserBasicNeed")]
+public partial class UserBasicNeed : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserBasicNeedId;
+	
+	private System.Guid _RebuildStatusId;
+	
+	private System.Guid _UserId;
+	
+	private System.Nullable<System.Guid> _HelpId;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<RebuildStatus> _RebuildStatus;
+	
+	private EntityRef<Help> _Help;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserBasicNeedIdChanging(System.Guid value);
+    partial void OnUserBasicNeedIdChanged();
+    partial void OnRebuildStatusIdChanging(System.Guid value);
+    partial void OnRebuildStatusIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnHelpIdChanging(System.Nullable<System.Guid> value);
+    partial void OnHelpIdChanged();
+    #endregion
+	
+	public UserBasicNeed()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._RebuildStatus = default(EntityRef<RebuildStatus>);
+		this._Help = default(EntityRef<Help>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserBasicNeedId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserBasicNeedId
+	{
+		get
+		{
+			return this._UserBasicNeedId;
+		}
+		set
+		{
+			if ((this._UserBasicNeedId != value))
+			{
+				this.OnUserBasicNeedIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserBasicNeedId = value;
+				this.SendPropertyChanged("UserBasicNeedId");
+				this.OnUserBasicNeedIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RebuildStatusId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid RebuildStatusId
+	{
+		get
+		{
+			return this._RebuildStatusId;
+		}
+		set
+		{
+			if ((this._RebuildStatusId != value))
+			{
+				if (this._RebuildStatus.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnRebuildStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._RebuildStatusId = value;
+				this.SendPropertyChanged("RebuildStatusId");
+				this.OnRebuildStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				if (this._Help.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserBasicNeed", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserBasicNeeds.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserBasicNeeds.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="RebuildStatus_UserBasicNeed", Storage="_RebuildStatus", ThisKey="RebuildStatusId", OtherKey="RebuildStatusId", IsForeignKey=true)]
+	public RebuildStatus RebuildStatus
+	{
+		get
+		{
+			return this._RebuildStatus.Entity;
+		}
+		set
+		{
+			RebuildStatus previousValue = this._RebuildStatus.Entity;
+			if (((previousValue != value) 
+						|| (this._RebuildStatus.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._RebuildStatus.Entity = null;
+					previousValue.UserBasicNeeds.Remove(this);
+				}
+				this._RebuildStatus.Entity = value;
+				if ((value != null))
+				{
+					value.UserBasicNeeds.Add(this);
+					this._RebuildStatusId = value.RebuildStatusId;
+				}
+				else
+				{
+					this._RebuildStatusId = default(System.Guid);
+				}
+				this.SendPropertyChanged("RebuildStatus");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserBasicNeed", Storage="_Help", ThisKey="HelpId", OtherKey="HelpId", IsForeignKey=true)]
+	public Help Help
+	{
+		get
+		{
+			return this._Help.Entity;
+		}
+		set
+		{
+			Help previousValue = this._Help.Entity;
+			if (((previousValue != value) 
+						|| (this._Help.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Help.Entity = null;
+					previousValue.UserBasicNeeds.Remove(this);
+				}
+				this._Help.Entity = value;
+				if ((value != null))
+				{
+					value.UserBasicNeeds.Add(this);
+					this._HelpId = value.HelpId;
+				}
+				else
+				{
+					this._HelpId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Help");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.WaiverUser")]
+public partial class WaiverUser : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _WaiverUserId;
+	
+	private System.Guid _WaiverId;
+	
+	private System.Guid _UserId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<Waiver> _Waiver;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnWaiverUserIdChanging(System.Guid value);
+    partial void OnWaiverUserIdChanged();
+    partial void OnWaiverIdChanging(System.Guid value);
+    partial void OnWaiverIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    #endregion
+	
+	public WaiverUser()
+	{
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._Waiver = default(EntityRef<Waiver>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WaiverUserId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid WaiverUserId
+	{
+		get
+		{
+			return this._WaiverUserId;
+		}
+		set
+		{
+			if ((this._WaiverUserId != value))
+			{
+				this.OnWaiverUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._WaiverUserId = value;
+				this.SendPropertyChanged("WaiverUserId");
+				this.OnWaiverUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WaiverId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid WaiverId
+	{
+		get
+		{
+			return this._WaiverId;
+		}
+		set
+		{
+			if ((this._WaiverId != value))
+			{
+				if (this._Waiver.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnWaiverIdChanging(value);
+				this.SendPropertyChanging();
+				this._WaiverId = value;
+				this.SendPropertyChanged("WaiverId");
+				this.OnWaiverIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_WaiverUser", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.WaiverUsers.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.WaiverUsers.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Waiver_WaiverUser", Storage="_Waiver", ThisKey="WaiverId", OtherKey="WaiverId", IsForeignKey=true)]
+	public Waiver Waiver
+	{
+		get
+		{
+			return this._Waiver.Entity;
+		}
+		set
+		{
+			Waiver previousValue = this._Waiver.Entity;
+			if (((previousValue != value) 
+						|| (this._Waiver.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Waiver.Entity = null;
+					previousValue.WaiverUsers.Remove(this);
+				}
+				this._Waiver.Entity = value;
+				if ((value != null))
+				{
+					value.WaiverUsers.Add(this);
+					this._WaiverId = value.WaiverId;
+				}
+				else
+				{
+					this._WaiverId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Waiver");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Waiver")]
+public partial class Waiver : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _WaiverId;
+	
+	private string _Title;
+	
+	private string _Body;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private bool _IsActive;
+	
+	private System.Guid _OrganizationId;
+	
+	private EntitySet<WaiverUser> _WaiverUsers;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnWaiverIdChanging(System.Guid value);
+    partial void OnWaiverIdChanged();
+    partial void OnTitleChanging(string value);
+    partial void OnTitleChanged();
+    partial void OnBodyChanging(string value);
+    partial void OnBodyChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    #endregion
+	
+	public Waiver()
+	{
+		this._WaiverUsers = new EntitySet<WaiverUser>(new Action<WaiverUser>(this.attach_WaiverUsers), new Action<WaiverUser>(this.detach_WaiverUsers));
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WaiverId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid WaiverId
+	{
+		get
+		{
+			return this._WaiverId;
+		}
+		set
+		{
+			if ((this._WaiverId != value))
+			{
+				this.OnWaiverIdChanging(value);
+				this.SendPropertyChanging();
+				this._WaiverId = value;
+				this.SendPropertyChanged("WaiverId");
+				this.OnWaiverIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="VarChar(2000) NOT NULL", CanBeNull=false)]
+	public string Title
+	{
+		get
+		{
+			return this._Title;
+		}
+		set
+		{
+			if ((this._Title != value))
+			{
+				this.OnTitleChanging(value);
+				this.SendPropertyChanging();
+				this._Title = value;
+				this.SendPropertyChanged("Title");
+				this.OnTitleChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Body", DbType="VarChar(MAX) NOT NULL", CanBeNull=false)]
+	public string Body
+	{
+		get
+		{
+			return this._Body;
+		}
+		set
+		{
+			if ((this._Body != value))
+			{
+				this.OnBodyChanging(value);
+				this.SendPropertyChanging();
+				this._Body = value;
+				this.SendPropertyChanged("Body");
+				this.OnBodyChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Waiver_WaiverUser", Storage="_WaiverUsers", ThisKey="WaiverId", OtherKey="WaiverId")]
+	public EntitySet<WaiverUser> WaiverUsers
+	{
+		get
+		{
+			return this._WaiverUsers;
+		}
+		set
+		{
+			this._WaiverUsers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Waiver", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.Waivers.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.Waivers.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_WaiverUsers(WaiverUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.Waiver = this;
+	}
+	
+	private void detach_WaiverUsers(WaiverUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.Waiver = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Help")]
+public partial class Help : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _HelpId;
+	
+	private string _Description;
+	
+	private System.Guid _UserId;
+	
+	private System.Nullable<System.Guid> _EventId;
+	
+	private bool _IsActive;
+	
+	private int _HelpNumber;
+	
+	private System.Nullable<bool> _IsUrgent;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Nullable<System.Guid> _CreatedBy;
+	
+	private System.Nullable<bool> _IsPublic;
+	
+	private System.Nullable<System.Guid> _UpdatedBy;
+	
+	private System.Nullable<System.DateTime> _UpdatedOn;
+	
+	private EntitySet<HelpHelpStatus> _HelpHelpStatus;
+	
+	private EntitySet<HelpTask> _HelpTasks;
+	
+	private EntitySet<OrganizationHelp> _OrganizationHelps;
+	
+	private EntitySet<UserHousing> _UserHousings;
+	
+	private EntitySet<UserQualifier> _UserQualifiers;
+	
+	private EntitySet<UserUser> _UserUsers;
+	
+	private EntitySet<UserEvent> _UserEvents;
+	
+	private EntitySet<UserSliderTick> _UserSliderTicks;
+	
+	private EntitySet<UserBasicNeed> _UserBasicNeeds;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<Event> _Event;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnHelpIdChanging(System.Guid value);
+    partial void OnHelpIdChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnEventIdChanging(System.Nullable<System.Guid> value);
+    partial void OnEventIdChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnHelpNumberChanging(int value);
+    partial void OnHelpNumberChanged();
+    partial void OnIsUrgentChanging(System.Nullable<bool> value);
+    partial void OnIsUrgentChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Nullable<System.Guid> value);
+    partial void OnCreatedByChanged();
+    partial void OnIsPublicChanging(System.Nullable<bool> value);
+    partial void OnIsPublicChanged();
+    partial void OnUpdatedByChanging(System.Nullable<System.Guid> value);
+    partial void OnUpdatedByChanged();
+    partial void OnUpdatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnUpdatedOnChanged();
+    #endregion
+	
+	public Help()
+	{
+		this._HelpHelpStatus = new EntitySet<HelpHelpStatus>(new Action<HelpHelpStatus>(this.attach_HelpHelpStatus), new Action<HelpHelpStatus>(this.detach_HelpHelpStatus));
+		this._HelpTasks = new EntitySet<HelpTask>(new Action<HelpTask>(this.attach_HelpTasks), new Action<HelpTask>(this.detach_HelpTasks));
+		this._OrganizationHelps = new EntitySet<OrganizationHelp>(new Action<OrganizationHelp>(this.attach_OrganizationHelps), new Action<OrganizationHelp>(this.detach_OrganizationHelps));
+		this._UserHousings = new EntitySet<UserHousing>(new Action<UserHousing>(this.attach_UserHousings), new Action<UserHousing>(this.detach_UserHousings));
+		this._UserQualifiers = new EntitySet<UserQualifier>(new Action<UserQualifier>(this.attach_UserQualifiers), new Action<UserQualifier>(this.detach_UserQualifiers));
+		this._UserUsers = new EntitySet<UserUser>(new Action<UserUser>(this.attach_UserUsers), new Action<UserUser>(this.detach_UserUsers));
+		this._UserEvents = new EntitySet<UserEvent>(new Action<UserEvent>(this.attach_UserEvents), new Action<UserEvent>(this.detach_UserEvents));
+		this._UserSliderTicks = new EntitySet<UserSliderTick>(new Action<UserSliderTick>(this.attach_UserSliderTicks), new Action<UserSliderTick>(this.detach_UserSliderTicks));
+		this._UserBasicNeeds = new EntitySet<UserBasicNeed>(new Action<UserBasicNeed>(this.attach_UserBasicNeeds), new Action<UserBasicNeed>(this.detach_UserBasicNeeds));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._Event = default(EntityRef<Event>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid HelpId
+	{
+		get
+		{
+			return this._HelpId;
+		}
+		set
+		{
+			if ((this._HelpId != value))
+			{
+				this.OnHelpIdChanging(value);
+				this.SendPropertyChanging();
+				this._HelpId = value;
+				this.SendPropertyChanged("HelpId");
+				this.OnHelpIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX) NOT NULL", CanBeNull=false)]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> EventId
+	{
+		get
+		{
+			return this._EventId;
+		}
+		set
+		{
+			if ((this._EventId != value))
+			{
+				if (this._Event.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._EventId = value;
+				this.SendPropertyChanged("EventId");
+				this.OnEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpNumber", AutoSync=AutoSync.Always, DbType="Int NOT NULL IDENTITY", IsDbGenerated=true)]
+	public int HelpNumber
+	{
+		get
+		{
+			return this._HelpNumber;
+		}
+		set
+		{
+			if ((this._HelpNumber != value))
+			{
+				this.OnHelpNumberChanging(value);
+				this.SendPropertyChanging();
+				this._HelpNumber = value;
+				this.SendPropertyChanged("HelpNumber");
+				this.OnHelpNumberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsUrgent", DbType="Bit")]
+	public System.Nullable<bool> IsUrgent
+	{
+		get
+		{
+			return this._IsUrgent;
+		}
+		set
+		{
+			if ((this._IsUrgent != value))
+			{
+				this.OnIsUrgentChanging(value);
+				this.SendPropertyChanging();
+				this._IsUrgent = value;
+				this.SendPropertyChanged("IsUrgent");
+				this.OnIsUrgentChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPublic", DbType="Bit")]
+	public System.Nullable<bool> IsPublic
+	{
+		get
+		{
+			return this._IsPublic;
+		}
+		set
+		{
+			if ((this._IsPublic != value))
+			{
+				this.OnIsPublicChanging(value);
+				this.SendPropertyChanging();
+				this._IsPublic = value;
+				this.SendPropertyChanged("IsPublic");
+				this.OnIsPublicChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> UpdatedBy
+	{
+		get
+		{
+			return this._UpdatedBy;
+		}
+		set
+		{
+			if ((this._UpdatedBy != value))
+			{
+				this.OnUpdatedByChanging(value);
+				this.SendPropertyChanging();
+				this._UpdatedBy = value;
+				this.SendPropertyChanged("UpdatedBy");
+				this.OnUpdatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> UpdatedOn
+	{
+		get
+		{
+			return this._UpdatedOn;
+		}
+		set
+		{
+			if ((this._UpdatedOn != value))
+			{
+				this.OnUpdatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._UpdatedOn = value;
+				this.SendPropertyChanged("UpdatedOn");
+				this.OnUpdatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_HelpHelpStatus", Storage="_HelpHelpStatus", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<HelpHelpStatus> HelpHelpStatus
+	{
+		get
+		{
+			return this._HelpHelpStatus;
+		}
+		set
+		{
+			this._HelpHelpStatus.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_HelpTask", Storage="_HelpTasks", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<HelpTask> HelpTasks
+	{
+		get
+		{
+			return this._HelpTasks;
+		}
+		set
+		{
+			this._HelpTasks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_OrganizationHelp", Storage="_OrganizationHelps", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<OrganizationHelp> OrganizationHelps
+	{
+		get
+		{
+			return this._OrganizationHelps;
+		}
+		set
+		{
+			this._OrganizationHelps.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserHousing", Storage="_UserHousings", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserHousing> UserHousings
+	{
+		get
+		{
+			return this._UserHousings;
+		}
+		set
+		{
+			this._UserHousings.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserQualifier", Storage="_UserQualifiers", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserQualifier> UserQualifiers
+	{
+		get
+		{
+			return this._UserQualifiers;
+		}
+		set
+		{
+			this._UserQualifiers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserUser", Storage="_UserUsers", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserUser> UserUsers
+	{
+		get
+		{
+			return this._UserUsers;
+		}
+		set
+		{
+			this._UserUsers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserEvent", Storage="_UserEvents", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserEvent> UserEvents
+	{
+		get
+		{
+			return this._UserEvents;
+		}
+		set
+		{
+			this._UserEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserSliderTick", Storage="_UserSliderTicks", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserSliderTick> UserSliderTicks
+	{
+		get
+		{
+			return this._UserSliderTicks;
+		}
+		set
+		{
+			this._UserSliderTicks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Help_UserBasicNeed", Storage="_UserBasicNeeds", ThisKey="HelpId", OtherKey="HelpId")]
+	public EntitySet<UserBasicNeed> UserBasicNeeds
+	{
+		get
+		{
+			return this._UserBasicNeeds;
+		}
+		set
+		{
+			this._UserBasicNeeds.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Help", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.Helps.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.Helps.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_Help", Storage="_Event", ThisKey="EventId", OtherKey="EventId", IsForeignKey=true)]
+	public Event Event
+	{
+		get
+		{
+			return this._Event.Entity;
+		}
+		set
+		{
+			Event previousValue = this._Event.Entity;
+			if (((previousValue != value) 
+						|| (this._Event.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Event.Entity = null;
+					previousValue.Helps.Remove(this);
+				}
+				this._Event.Entity = value;
+				if ((value != null))
+				{
+					value.Helps.Add(this);
+					this._EventId = value.EventId;
+				}
+				else
+				{
+					this._EventId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Event");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_HelpHelpStatus(HelpHelpStatus entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_HelpTasks(HelpTask entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_HelpTasks(HelpTask entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_OrganizationHelps(OrganizationHelp entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_OrganizationHelps(OrganizationHelp entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserHousings(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserHousings(UserHousing entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserQualifiers(UserQualifier entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserUsers(UserUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserUsers(UserUser entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserEvents(UserEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserSliderTicks(UserSliderTick entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserSliderTicks(UserSliderTick entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+	
+	private void attach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = this;
+	}
+	
+	private void detach_UserBasicNeeds(UserBasicNeed entity)
+	{
+		this.SendPropertyChanging();
+		entity.Help = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationOrganizationStatus")]
+public partial class OrganizationOrganizationStatus : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationOrganizationStatusId;
+	
+	private string _Status;
+	
+	private EntitySet<OrganizationOrganization> _OrganizationOrganizations;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationOrganizationStatusIdChanging(System.Guid value);
+    partial void OnOrganizationOrganizationStatusIdChanged();
+    partial void OnStatusChanging(string value);
+    partial void OnStatusChanged();
+    #endregion
+	
+	public OrganizationOrganizationStatus()
+	{
+		this._OrganizationOrganizations = new EntitySet<OrganizationOrganization>(new Action<OrganizationOrganization>(this.attach_OrganizationOrganizations), new Action<OrganizationOrganization>(this.detach_OrganizationOrganizations));
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationOrganizationStatusId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationOrganizationStatusId
+	{
+		get
+		{
+			return this._OrganizationOrganizationStatusId;
+		}
+		set
+		{
+			if ((this._OrganizationOrganizationStatusId != value))
+			{
+				this.OnOrganizationOrganizationStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationOrganizationStatusId = value;
+				this.SendPropertyChanged("OrganizationOrganizationStatusId");
+				this.OnOrganizationOrganizationStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Status", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+	public string Status
+	{
+		get
+		{
+			return this._Status;
+		}
+		set
+		{
+			if ((this._Status != value))
+			{
+				this.OnStatusChanging(value);
+				this.SendPropertyChanging();
+				this._Status = value;
+				this.SendPropertyChanged("Status");
+				this.OnStatusChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationOrganizationStatus_OrganizationOrganization", Storage="_OrganizationOrganizations", ThisKey="OrganizationOrganizationStatusId", OtherKey="OrganizationOrganizationStatusId")]
+	public EntitySet<OrganizationOrganization> OrganizationOrganizations
+	{
+		get
+		{
+			return this._OrganizationOrganizations;
+		}
+		set
+		{
+			this._OrganizationOrganizations.Assign(value);
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_OrganizationOrganizations(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationOrganizationStatus = this;
+	}
+	
+	private void detach_OrganizationOrganizations(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationOrganizationStatus = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationOrganization")]
+public partial class OrganizationOrganization : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationOrganizationId;
+	
+	private System.Guid _RequestingOrganizationId;
+	
+	private System.Guid _AcceptingOrganizationId;
+	
+	private System.Nullable<System.Guid> _OrganizationOrganizationStatusId;
+	
+	private System.DateTime _RequestedOn;
+	
+	private System.Nullable<System.DateTime> _AcceptedOn;
+	
+	private System.Nullable<System.DateTime> _RemovedOn;
+	
+	private System.Nullable<bool> _IsDonatedResourceShare;
+	
+	private bool _IsActive;
+	
+	private EntityRef<OrganizationOrganizationStatus> _OrganizationOrganizationStatus;
+	
+	private EntityRef<Organization> _Organization;
+	
+	private EntityRef<Organization> _Organization1;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationOrganizationIdChanged();
+    partial void OnRequestingOrganizationIdChanging(System.Guid value);
+    partial void OnRequestingOrganizationIdChanged();
+    partial void OnAcceptingOrganizationIdChanging(System.Guid value);
+    partial void OnAcceptingOrganizationIdChanged();
+    partial void OnOrganizationOrganizationStatusIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationOrganizationStatusIdChanged();
+    partial void OnRequestedOnChanging(System.DateTime value);
+    partial void OnRequestedOnChanged();
+    partial void OnAcceptedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnAcceptedOnChanged();
+    partial void OnRemovedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnRemovedOnChanged();
+    partial void OnIsDonatedResourceShareChanging(System.Nullable<bool> value);
+    partial void OnIsDonatedResourceShareChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    #endregion
+	
+	public OrganizationOrganization()
+	{
+		this._OrganizationOrganizationStatus = default(EntityRef<OrganizationOrganizationStatus>);
+		this._Organization = default(EntityRef<Organization>);
+		this._Organization1 = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationOrganizationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationOrganizationId
+	{
+		get
+		{
+			return this._OrganizationOrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationOrganizationId != value))
+			{
+				this.OnOrganizationOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationOrganizationId = value;
+				this.SendPropertyChanged("OrganizationOrganizationId");
+				this.OnOrganizationOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestingOrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid RequestingOrganizationId
+	{
+		get
+		{
+			return this._RequestingOrganizationId;
+		}
+		set
+		{
+			if ((this._RequestingOrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnRequestingOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._RequestingOrganizationId = value;
+				this.SendPropertyChanged("RequestingOrganizationId");
+				this.OnRequestingOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptingOrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid AcceptingOrganizationId
+	{
+		get
+		{
+			return this._AcceptingOrganizationId;
+		}
+		set
+		{
+			if ((this._AcceptingOrganizationId != value))
+			{
+				if (this._Organization1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnAcceptingOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._AcceptingOrganizationId = value;
+				this.SendPropertyChanged("AcceptingOrganizationId");
+				this.OnAcceptingOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationOrganizationStatusId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationOrganizationStatusId
+	{
+		get
+		{
+			return this._OrganizationOrganizationStatusId;
+		}
+		set
+		{
+			if ((this._OrganizationOrganizationStatusId != value))
+			{
+				if (this._OrganizationOrganizationStatus.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationOrganizationStatusIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationOrganizationStatusId = value;
+				this.SendPropertyChanged("OrganizationOrganizationStatusId");
+				this.OnOrganizationOrganizationStatusIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequestedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime RequestedOn
+	{
+		get
+		{
+			return this._RequestedOn;
+		}
+		set
+		{
+			if ((this._RequestedOn != value))
+			{
+				this.OnRequestedOnChanging(value);
+				this.SendPropertyChanging();
+				this._RequestedOn = value;
+				this.SendPropertyChanged("RequestedOn");
+				this.OnRequestedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> AcceptedOn
+	{
+		get
+		{
+			return this._AcceptedOn;
+		}
+		set
+		{
+			if ((this._AcceptedOn != value))
+			{
+				this.OnAcceptedOnChanging(value);
+				this.SendPropertyChanging();
+				this._AcceptedOn = value;
+				this.SendPropertyChanged("AcceptedOn");
+				this.OnAcceptedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RemovedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> RemovedOn
+	{
+		get
+		{
+			return this._RemovedOn;
+		}
+		set
+		{
+			if ((this._RemovedOn != value))
+			{
+				this.OnRemovedOnChanging(value);
+				this.SendPropertyChanging();
+				this._RemovedOn = value;
+				this.SendPropertyChanged("RemovedOn");
+				this.OnRemovedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDonatedResourceShare", DbType="Bit")]
+	public System.Nullable<bool> IsDonatedResourceShare
+	{
+		get
+		{
+			return this._IsDonatedResourceShare;
+		}
+		set
+		{
+			if ((this._IsDonatedResourceShare != value))
+			{
+				this.OnIsDonatedResourceShareChanging(value);
+				this.SendPropertyChanging();
+				this._IsDonatedResourceShare = value;
+				this.SendPropertyChanged("IsDonatedResourceShare");
+				this.OnIsDonatedResourceShareChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationOrganizationStatus_OrganizationOrganization", Storage="_OrganizationOrganizationStatus", ThisKey="OrganizationOrganizationStatusId", OtherKey="OrganizationOrganizationStatusId", IsForeignKey=true)]
+	public OrganizationOrganizationStatus OrganizationOrganizationStatus
+	{
+		get
+		{
+			return this._OrganizationOrganizationStatus.Entity;
+		}
+		set
+		{
+			OrganizationOrganizationStatus previousValue = this._OrganizationOrganizationStatus.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationOrganizationStatus.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationOrganizationStatus.Entity = null;
+					previousValue.OrganizationOrganizations.Remove(this);
+				}
+				this._OrganizationOrganizationStatus.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationOrganizations.Add(this);
+					this._OrganizationOrganizationStatusId = value.OrganizationOrganizationStatusId;
+				}
+				else
+				{
+					this._OrganizationOrganizationStatusId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OrganizationOrganizationStatus");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationOrganization", Storage="_Organization", ThisKey="RequestingOrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.OrganizationOrganizations.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationOrganizations.Add(this);
+					this._RequestingOrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._RequestingOrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationOrganization1", Storage="_Organization1", ThisKey="AcceptingOrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization1
+	{
+		get
+		{
+			return this._Organization1.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization1.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization1.Entity = null;
+					previousValue.OrganizationOrganizations1.Remove(this);
+				}
+				this._Organization1.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationOrganizations1.Add(this);
+					this._AcceptingOrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._AcceptingOrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization1");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationLocation")]
+public partial class OrganizationLocation : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationLocationId;
+	
+	private System.Guid _OrganizationId;
+	
+	private System.Guid _CountyId;
+	
+	private bool _IsActive;
+	
+	private System.DateTime _CreatedOn;
+	
+	private EntityRef<County> _County;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationLocationIdChanging(System.Guid value);
+    partial void OnOrganizationLocationIdChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnCountyIdChanging(System.Guid value);
+    partial void OnCountyIdChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    #endregion
+	
+	public OrganizationLocation()
+	{
+		this._County = default(EntityRef<County>);
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationLocationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationLocationId
+	{
+		get
+		{
+			return this._OrganizationLocationId;
+		}
+		set
+		{
+			if ((this._OrganizationLocationId != value))
+			{
+				this.OnOrganizationLocationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationLocationId = value;
+				this.SendPropertyChanged("OrganizationLocationId");
+				this.OnOrganizationLocationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CountyId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CountyId
+	{
+		get
+		{
+			return this._CountyId;
+		}
+		set
+		{
+			if ((this._CountyId != value))
+			{
+				if (this._County.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnCountyIdChanging(value);
+				this.SendPropertyChanging();
+				this._CountyId = value;
+				this.SendPropertyChanged("CountyId");
+				this.OnCountyIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="County_OrganizationLocation", Storage="_County", ThisKey="CountyId", OtherKey="CountyId", IsForeignKey=true)]
+	public County County
+	{
+		get
+		{
+			return this._County.Entity;
+		}
+		set
+		{
+			County previousValue = this._County.Entity;
+			if (((previousValue != value) 
+						|| (this._County.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._County.Entity = null;
+					previousValue.OrganizationLocations.Remove(this);
+				}
+				this._County.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationLocations.Add(this);
+					this._CountyId = value.CountyId;
+				}
+				else
+				{
+					this._CountyId = default(System.Guid);
+				}
+				this.SendPropertyChanged("County");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationLocation", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.OrganizationLocations.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationLocations.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserOrganization")]
+public partial class UserOrganization : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserOrganizationId;
+	
+	private System.Guid _UserId;
+	
+	private System.Guid _OrganizationId;
+	
+	private bool _ShowTeamLogo;
+	
+	private System.Nullable<System.DateTime> _TeamVerifiedDate;
+	
+	private bool _IsPrimary;
+	
+	private bool _IsEnabled;
+	
+	private bool _IsPreviousOwner;
+	
+	private bool _IsTeamAdministrator;
+	
+	private bool _IsVolunteerCoordinator;
+	
+	private bool _IsOwner;
+	
+	private int _Status;
+	
+	private System.Nullable<System.DateTime> _CreatedOn;
+	
+	private EntitySet<UserOrganizationHistory> _UserOrganizationHistories;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserOrganizationIdChanging(System.Guid value);
+    partial void OnUserOrganizationIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnShowTeamLogoChanging(bool value);
+    partial void OnShowTeamLogoChanged();
+    partial void OnTeamVerifiedDateChanging(System.Nullable<System.DateTime> value);
+    partial void OnTeamVerifiedDateChanged();
+    partial void OnIsPrimaryChanging(bool value);
+    partial void OnIsPrimaryChanged();
+    partial void OnIsEnabledChanging(bool value);
+    partial void OnIsEnabledChanged();
+    partial void OnIsPreviousOwnerChanging(bool value);
+    partial void OnIsPreviousOwnerChanged();
+    partial void OnIsTeamAdministratorChanging(bool value);
+    partial void OnIsTeamAdministratorChanged();
+    partial void OnIsVolunteerCoordinatorChanging(bool value);
+    partial void OnIsVolunteerCoordinatorChanged();
+    partial void OnIsOwnerChanging(bool value);
+    partial void OnIsOwnerChanged();
+    partial void OnStatusChanging(int value);
+    partial void OnStatusChanged();
+    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnCreatedOnChanged();
+    #endregion
+	
+	public UserOrganization()
+	{
+		this._UserOrganizationHistories = new EntitySet<UserOrganizationHistory>(new Action<UserOrganizationHistory>(this.attach_UserOrganizationHistories), new Action<UserOrganizationHistory>(this.detach_UserOrganizationHistories));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserOrganizationId
+	{
+		get
+		{
+			return this._UserOrganizationId;
+		}
+		set
+		{
+			if ((this._UserOrganizationId != value))
+			{
+				this.OnUserOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserOrganizationId = value;
+				this.SendPropertyChanged("UserOrganizationId");
+				this.OnUserOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowTeamLogo", DbType="Bit NOT NULL")]
+	public bool ShowTeamLogo
+	{
+		get
+		{
+			return this._ShowTeamLogo;
+		}
+		set
+		{
+			if ((this._ShowTeamLogo != value))
+			{
+				this.OnShowTeamLogoChanging(value);
+				this.SendPropertyChanging();
+				this._ShowTeamLogo = value;
+				this.SendPropertyChanged("ShowTeamLogo");
+				this.OnShowTeamLogoChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TeamVerifiedDate", DbType="DateTime")]
+	public System.Nullable<System.DateTime> TeamVerifiedDate
+	{
+		get
+		{
+			return this._TeamVerifiedDate;
+		}
+		set
+		{
+			if ((this._TeamVerifiedDate != value))
+			{
+				this.OnTeamVerifiedDateChanging(value);
+				this.SendPropertyChanging();
+				this._TeamVerifiedDate = value;
+				this.SendPropertyChanged("TeamVerifiedDate");
+				this.OnTeamVerifiedDateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPrimary", DbType="Bit NOT NULL")]
+	public bool IsPrimary
+	{
+		get
+		{
+			return this._IsPrimary;
+		}
+		set
+		{
+			if ((this._IsPrimary != value))
+			{
+				this.OnIsPrimaryChanging(value);
+				this.SendPropertyChanging();
+				this._IsPrimary = value;
+				this.SendPropertyChanged("IsPrimary");
+				this.OnIsPrimaryChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsEnabled", DbType="Bit NOT NULL")]
+	public bool IsEnabled
+	{
+		get
+		{
+			return this._IsEnabled;
+		}
+		set
+		{
+			if ((this._IsEnabled != value))
+			{
+				this.OnIsEnabledChanging(value);
+				this.SendPropertyChanging();
+				this._IsEnabled = value;
+				this.SendPropertyChanged("IsEnabled");
+				this.OnIsEnabledChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPreviousOwner", DbType="Bit NOT NULL")]
+	public bool IsPreviousOwner
+	{
+		get
+		{
+			return this._IsPreviousOwner;
+		}
+		set
+		{
+			if ((this._IsPreviousOwner != value))
+			{
+				this.OnIsPreviousOwnerChanging(value);
+				this.SendPropertyChanging();
+				this._IsPreviousOwner = value;
+				this.SendPropertyChanged("IsPreviousOwner");
+				this.OnIsPreviousOwnerChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsTeamAdministrator", DbType="Bit NOT NULL")]
+	public bool IsTeamAdministrator
+	{
+		get
+		{
+			return this._IsTeamAdministrator;
+		}
+		set
+		{
+			if ((this._IsTeamAdministrator != value))
+			{
+				this.OnIsTeamAdministratorChanging(value);
+				this.SendPropertyChanging();
+				this._IsTeamAdministrator = value;
+				this.SendPropertyChanged("IsTeamAdministrator");
+				this.OnIsTeamAdministratorChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVolunteerCoordinator", DbType="Bit NOT NULL")]
+	public bool IsVolunteerCoordinator
+	{
+		get
+		{
+			return this._IsVolunteerCoordinator;
+		}
+		set
+		{
+			if ((this._IsVolunteerCoordinator != value))
+			{
+				this.OnIsVolunteerCoordinatorChanging(value);
+				this.SendPropertyChanging();
+				this._IsVolunteerCoordinator = value;
+				this.SendPropertyChanged("IsVolunteerCoordinator");
+				this.OnIsVolunteerCoordinatorChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsOwner", DbType="Bit NOT NULL")]
+	public bool IsOwner
+	{
+		get
+		{
+			return this._IsOwner;
+		}
+		set
+		{
+			if ((this._IsOwner != value))
+			{
+				this.OnIsOwnerChanging(value);
+				this.SendPropertyChanging();
+				this._IsOwner = value;
+				this.SendPropertyChanged("IsOwner");
+				this.OnIsOwnerChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Status", DbType="Int NOT NULL")]
+	public int Status
+	{
+		get
+		{
+			return this._Status;
+		}
+		set
+		{
+			if ((this._Status != value))
+			{
+				this.OnStatusChanging(value);
+				this.SendPropertyChanging();
+				this._Status = value;
+				this.SendPropertyChanged("Status");
+				this.OnStatusChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="UserOrganization_UserOrganizationHistory", Storage="_UserOrganizationHistories", ThisKey="UserOrganizationId", OtherKey="UserOrganizationId")]
+	public EntitySet<UserOrganizationHistory> UserOrganizationHistories
+	{
+		get
+		{
+			return this._UserOrganizationHistories;
+		}
+		set
+		{
+			this._UserOrganizationHistories.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_UserOrganization", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.UserOrganizations.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.UserOrganizations.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganization", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.UserOrganizations.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.UserOrganizations.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_UserOrganizationHistories(UserOrganizationHistory entity)
+	{
+		this.SendPropertyChanging();
+		entity.UserOrganization = this;
+	}
+	
+	private void detach_UserOrganizationHistories(UserOrganizationHistory entity)
+	{
+		this.SendPropertyChanging();
+		entity.UserOrganization = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.VideoLink")]
+public partial class VideoLink : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _VideoLinkId;
+	
+	private System.Guid _OrganizationId;
+	
+	private int _VideoTypeId;
+	
+	private string _URL;
+	
+	private System.DateTime _CreatedOn;
+	
+	private bool _IsActive;
+	
+	private int _ViewCount;
+	
+	private string _Title;
+	
+	private string _Description;
+	
+	private EntitySet<ProgramVideoLink> _ProgramVideoLinks;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnVideoLinkIdChanging(System.Guid value);
+    partial void OnVideoLinkIdChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnVideoTypeIdChanging(int value);
+    partial void OnVideoTypeIdChanged();
+    partial void OnURLChanging(string value);
+    partial void OnURLChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnViewCountChanging(int value);
+    partial void OnViewCountChanged();
+    partial void OnTitleChanging(string value);
+    partial void OnTitleChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    #endregion
+	
+	public VideoLink()
+	{
+		this._ProgramVideoLinks = new EntitySet<ProgramVideoLink>(new Action<ProgramVideoLink>(this.attach_ProgramVideoLinks), new Action<ProgramVideoLink>(this.detach_ProgramVideoLinks));
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VideoLinkId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid VideoLinkId
+	{
+		get
+		{
+			return this._VideoLinkId;
+		}
+		set
+		{
+			if ((this._VideoLinkId != value))
+			{
+				this.OnVideoLinkIdChanging(value);
+				this.SendPropertyChanging();
+				this._VideoLinkId = value;
+				this.SendPropertyChanged("VideoLinkId");
+				this.OnVideoLinkIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VideoTypeId", DbType="Int NOT NULL")]
+	public int VideoTypeId
+	{
+		get
+		{
+			return this._VideoTypeId;
+		}
+		set
+		{
+			if ((this._VideoTypeId != value))
+			{
+				this.OnVideoTypeIdChanging(value);
+				this.SendPropertyChanging();
+				this._VideoTypeId = value;
+				this.SendPropertyChanged("VideoTypeId");
+				this.OnVideoTypeIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URL", DbType="VarChar(5000) NOT NULL", CanBeNull=false)]
+	public string URL
+	{
+		get
+		{
+			return this._URL;
+		}
+		set
+		{
+			if ((this._URL != value))
+			{
+				this.OnURLChanging(value);
+				this.SendPropertyChanging();
+				this._URL = value;
+				this.SendPropertyChanged("URL");
+				this.OnURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ViewCount", DbType="Int NOT NULL")]
+	public int ViewCount
+	{
+		get
+		{
+			return this._ViewCount;
+		}
+		set
+		{
+			if ((this._ViewCount != value))
+			{
+				this.OnViewCountChanging(value);
+				this.SendPropertyChanging();
+				this._ViewCount = value;
+				this.SendPropertyChanged("ViewCount");
+				this.OnViewCountChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title", DbType="VarChar(5000)")]
+	public string Title
+	{
+		get
+		{
+			return this._Title;
+		}
+		set
+		{
+			if ((this._Title != value))
+			{
+				this.OnTitleChanging(value);
+				this.SendPropertyChanging();
+				this._Title = value;
+				this.SendPropertyChanged("Title");
+				this.OnTitleChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="VideoLink_ProgramVideoLink", Storage="_ProgramVideoLinks", ThisKey="VideoLinkId", OtherKey="VideoLinkId")]
+	public EntitySet<ProgramVideoLink> ProgramVideoLinks
+	{
+		get
+		{
+			return this._ProgramVideoLinks;
+		}
+		set
+		{
+			this._ProgramVideoLinks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_VideoLink", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.VideoLinks.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.VideoLinks.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_ProgramVideoLinks(ProgramVideoLink entity)
+	{
+		this.SendPropertyChanging();
+		entity.VideoLink = this;
+	}
+	
+	private void detach_ProgramVideoLinks(ProgramVideoLink entity)
+	{
+		this.SendPropertyChanging();
+		entity.VideoLink = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEventType")]
+public partial class OrganizationEventType : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationEventTypeId;
+	
+	private string _Name;
+	
+	private string _Description;
+	
+	private System.Nullable<System.Guid> _OrganizationId;
+	
+	private string _EventScope;
+	
+	private bool _IsDefault;
+	
+	private bool _IsReimburseable;
+	
+	private System.Guid _CreatedBy;
+	
+	private System.DateTime _CreatedOn;
+	
+	private EntitySet<OrganizationEvent> _OrganizationEvents;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationEventTypeIdChanging(System.Guid value);
+    partial void OnOrganizationEventTypeIdChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationIdChanged();
+    partial void OnEventScopeChanging(string value);
+    partial void OnEventScopeChanged();
+    partial void OnIsDefaultChanging(bool value);
+    partial void OnIsDefaultChanged();
+    partial void OnIsReimburseableChanging(bool value);
+    partial void OnIsReimburseableChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    #endregion
+	
+	public OrganizationEventType()
+	{
+		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventTypeId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationEventTypeId
+	{
+		get
+		{
+			return this._OrganizationEventTypeId;
+		}
+		set
+		{
+			if ((this._OrganizationEventTypeId != value))
+			{
+				this.OnOrganizationEventTypeIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventTypeId = value;
+				this.SendPropertyChanged("OrganizationEventTypeId");
+				this.OnOrganizationEventTypeIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+	public string Name
+	{
+		get
+		{
+			return this._Name;
+		}
+		set
+		{
+			if ((this._Name != value))
+			{
+				this.OnNameChanging(value);
+				this.SendPropertyChanging();
+				this._Name = value;
+				this.SendPropertyChanged("Name");
+				this.OnNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(1500)")]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventScope", DbType="VarChar(50) NOT NULL", CanBeNull=false)]
+	public string EventScope
+	{
+		get
+		{
+			return this._EventScope;
+		}
+		set
+		{
+			if ((this._EventScope != value))
+			{
+				this.OnEventScopeChanging(value);
+				this.SendPropertyChanging();
+				this._EventScope = value;
+				this.SendPropertyChanged("EventScope");
+				this.OnEventScopeChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDefault", DbType="Bit NOT NULL")]
+	public bool IsDefault
+	{
+		get
+		{
+			return this._IsDefault;
+		}
+		set
+		{
+			if ((this._IsDefault != value))
+			{
+				this.OnIsDefaultChanging(value);
+				this.SendPropertyChanging();
+				this._IsDefault = value;
+				this.SendPropertyChanged("IsDefault");
+				this.OnIsDefaultChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsReimburseable", DbType="Bit NOT NULL")]
+	public bool IsReimburseable
+	{
+		get
+		{
+			return this._IsReimburseable;
+		}
+		set
+		{
+			if ((this._IsReimburseable != value))
+			{
+				this.OnIsReimburseableChanging(value);
+				this.SendPropertyChanging();
+				this._IsReimburseable = value;
+				this.SendPropertyChanged("IsReimburseable");
+				this.OnIsReimburseableChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventType_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="OrganizationEventTypeId", OtherKey="OrganizationEventTypeId")]
+	public EntitySet<OrganizationEvent> OrganizationEvents
+	{
+		get
+		{
+			return this._OrganizationEvents;
+		}
+		set
+		{
+			this._OrganizationEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEventType", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.OrganizationEventTypes.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEventTypes.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_OrganizationEvents(OrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEventType = this;
+	}
+	
+	private void detach_OrganizationEvents(OrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEventType = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEvent")]
+public partial class OrganizationEvent : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationEventId;
+	
+	private System.Guid _OrganizationId;
+	
+	private System.Nullable<System.Guid> _OrganizationEventTypeId;
+	
+	private System.Nullable<System.Guid> _EventId;
+	
+	private System.Nullable<System.Guid> _AddressId;
+	
+	private System.Nullable<System.Guid> _ProgramId;
+	
+	private string _Email;
+	
+	private string _PhoneNumber;
+	
+	private string _Website;
+	
+	private System.Nullable<System.DateTime> _BeginDate;
+	
+	private System.Nullable<System.DateTime> _EndDate;
+	
+	private string _PointOfContactName;
+	
+	private System.Nullable<System.Guid> _PointOfContactUserId;
+	
+	private System.Nullable<decimal> _VolunteerHourlyRate;
+	
+	private string _StagingAddress;
+	
+	private string _StagingCity;
+	
+	private System.Nullable<System.Guid> _StagingCountyId;
+	
+	private System.Nullable<System.Guid> _StagingStateId;
+	
+	private string _StagingZipCode;
+	
+	private string _StagingCountry;
+	
+	private string _ZelloChannel;
+	
+	private System.Nullable<System.DateTime> _CreatedOn;
+	
+	private System.Nullable<System.Guid> _Createdby;
+	
+	private System.Nullable<bool> _IsVoadMember;
+	
+	private string _MissionPurpose;
+	
+	private string _FacebookGroup;
+	
+	private string _FacebookPage;
+	
+	private string _DonationURL;
+	
+	private string _VolunteerURL;
+	
+	private string _HelpURL;
+	
+	private System.Nullable<bool> _AcceptsVolunteers;
+	
+	private string _VolunteerInstructions;
+	
+	private string _LogoFileName;
+	
+	private string _URLFriendlyCampaignName;
+	
+	private string _CampaignName;
+	
+	private string _BlogURL;
+	
+	private System.Nullable<bool> _IsActive;
+	
+	private EntitySet<UserOrganizationEvent> _UserOrganizationEvents;
+	
+	private EntitySet<OrganizationEventPhoto> _OrganizationEventPhotos;
+	
+	private EntitySet<OrganizationEventProgram> _OrganizationEventPrograms;
+	
+	private EntitySet<OrganizationEventPositionDate> _OrganizationEventPositionDates;
+	
+	private EntitySet<ClaimedPosition> _ClaimedPositions;
+	
+	private EntitySet<Timesheet> _Timesheets;
+	
+	private EntitySet<OpenPosition> _OpenPositions;
+	
+	private EntityRef<County> _County;
+	
+	private EntityRef<Event> _Event;
+	
+	private EntityRef<OrganizationEventType> _OrganizationEventType;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationEventIdChanging(System.Guid value);
+    partial void OnOrganizationEventIdChanged();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnOrganizationEventTypeIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationEventTypeIdChanged();
+    partial void OnEventIdChanging(System.Nullable<System.Guid> value);
+    partial void OnEventIdChanged();
+    partial void OnAddressIdChanging(System.Nullable<System.Guid> value);
+    partial void OnAddressIdChanged();
+    partial void OnProgramIdChanging(System.Nullable<System.Guid> value);
+    partial void OnProgramIdChanged();
+    partial void OnEmailChanging(string value);
+    partial void OnEmailChanged();
+    partial void OnPhoneNumberChanging(string value);
+    partial void OnPhoneNumberChanged();
+    partial void OnWebsiteChanging(string value);
+    partial void OnWebsiteChanged();
+    partial void OnBeginDateChanging(System.Nullable<System.DateTime> value);
+    partial void OnBeginDateChanged();
+    partial void OnEndDateChanging(System.Nullable<System.DateTime> value);
+    partial void OnEndDateChanged();
+    partial void OnPointOfContactNameChanging(string value);
+    partial void OnPointOfContactNameChanged();
+    partial void OnPointOfContactUserIdChanging(System.Nullable<System.Guid> value);
+    partial void OnPointOfContactUserIdChanged();
+    partial void OnVolunteerHourlyRateChanging(System.Nullable<decimal> value);
+    partial void OnVolunteerHourlyRateChanged();
+    partial void OnStagingAddressChanging(string value);
+    partial void OnStagingAddressChanged();
+    partial void OnStagingCityChanging(string value);
+    partial void OnStagingCityChanged();
+    partial void OnStagingCountyIdChanging(System.Nullable<System.Guid> value);
+    partial void OnStagingCountyIdChanged();
+    partial void OnStagingStateIdChanging(System.Nullable<System.Guid> value);
+    partial void OnStagingStateIdChanged();
+    partial void OnStagingZipCodeChanging(string value);
+    partial void OnStagingZipCodeChanged();
+    partial void OnStagingCountryChanging(string value);
+    partial void OnStagingCountryChanged();
+    partial void OnZelloChannelChanging(string value);
+    partial void OnZelloChannelChanged();
+    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedbyChanging(System.Nullable<System.Guid> value);
+    partial void OnCreatedbyChanged();
+    partial void OnIsVoadMemberChanging(System.Nullable<bool> value);
+    partial void OnIsVoadMemberChanged();
+    partial void OnMissionPurposeChanging(string value);
+    partial void OnMissionPurposeChanged();
+    partial void OnFacebookGroupChanging(string value);
+    partial void OnFacebookGroupChanged();
+    partial void OnFacebookPageChanging(string value);
+    partial void OnFacebookPageChanged();
+    partial void OnDonationURLChanging(string value);
+    partial void OnDonationURLChanged();
+    partial void OnVolunteerURLChanging(string value);
+    partial void OnVolunteerURLChanged();
+    partial void OnHelpURLChanging(string value);
+    partial void OnHelpURLChanged();
+    partial void OnAcceptsVolunteersChanging(System.Nullable<bool> value);
+    partial void OnAcceptsVolunteersChanged();
+    partial void OnVolunteerInstructionsChanging(string value);
+    partial void OnVolunteerInstructionsChanged();
+    partial void OnLogoFileNameChanging(string value);
+    partial void OnLogoFileNameChanged();
+    partial void OnURLFriendlyCampaignNameChanging(string value);
+    partial void OnURLFriendlyCampaignNameChanged();
+    partial void OnCampaignNameChanging(string value);
+    partial void OnCampaignNameChanged();
+    partial void OnBlogURLChanging(string value);
+    partial void OnBlogURLChanged();
+    partial void OnIsActiveChanging(System.Nullable<bool> value);
+    partial void OnIsActiveChanged();
+    #endregion
+	
+	public OrganizationEvent()
+	{
+		this._UserOrganizationEvents = new EntitySet<UserOrganizationEvent>(new Action<UserOrganizationEvent>(this.attach_UserOrganizationEvents), new Action<UserOrganizationEvent>(this.detach_UserOrganizationEvents));
+		this._OrganizationEventPhotos = new EntitySet<OrganizationEventPhoto>(new Action<OrganizationEventPhoto>(this.attach_OrganizationEventPhotos), new Action<OrganizationEventPhoto>(this.detach_OrganizationEventPhotos));
+		this._OrganizationEventPrograms = new EntitySet<OrganizationEventProgram>(new Action<OrganizationEventProgram>(this.attach_OrganizationEventPrograms), new Action<OrganizationEventProgram>(this.detach_OrganizationEventPrograms));
+		this._OrganizationEventPositionDates = new EntitySet<OrganizationEventPositionDate>(new Action<OrganizationEventPositionDate>(this.attach_OrganizationEventPositionDates), new Action<OrganizationEventPositionDate>(this.detach_OrganizationEventPositionDates));
+		this._ClaimedPositions = new EntitySet<ClaimedPosition>(new Action<ClaimedPosition>(this.attach_ClaimedPositions), new Action<ClaimedPosition>(this.detach_ClaimedPositions));
+		this._Timesheets = new EntitySet<Timesheet>(new Action<Timesheet>(this.attach_Timesheets), new Action<Timesheet>(this.detach_Timesheets));
+		this._OpenPositions = new EntitySet<OpenPosition>(new Action<OpenPosition>(this.attach_OpenPositions), new Action<OpenPosition>(this.detach_OpenPositions));
+		this._County = default(EntityRef<County>);
+		this._Event = default(EntityRef<Event>);
+		this._OrganizationEventType = default(EntityRef<OrganizationEventType>);
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationEventId
+	{
+		get
+		{
+			return this._OrganizationEventId;
+		}
+		set
+		{
+			if ((this._OrganizationEventId != value))
+			{
+				this.OnOrganizationEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventId = value;
+				this.SendPropertyChanged("OrganizationEventId");
+				this.OnOrganizationEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventTypeId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationEventTypeId
+	{
+		get
+		{
+			return this._OrganizationEventTypeId;
+		}
+		set
+		{
+			if ((this._OrganizationEventTypeId != value))
+			{
+				if (this._OrganizationEventType.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventTypeIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventTypeId = value;
+				this.SendPropertyChanged("OrganizationEventTypeId");
+				this.OnOrganizationEventTypeIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EventId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> EventId
+	{
+		get
+		{
+			return this._EventId;
+		}
+		set
+		{
+			if ((this._EventId != value))
+			{
+				if (this._Event.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._EventId = value;
+				this.SendPropertyChanged("EventId");
+				this.OnEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AddressId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> AddressId
+	{
+		get
+		{
+			return this._AddressId;
+		}
+		set
+		{
+			if ((this._AddressId != value))
+			{
+				this.OnAddressIdChanging(value);
+				this.SendPropertyChanging();
+				this._AddressId = value;
+				this.SendPropertyChanged("AddressId");
+				this.OnAddressIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> ProgramId
+	{
+		get
+		{
+			return this._ProgramId;
+		}
+		set
+		{
+			if ((this._ProgramId != value))
+			{
+				this.OnProgramIdChanging(value);
+				this.SendPropertyChanging();
+				this._ProgramId = value;
+				this.SendPropertyChanged("ProgramId");
+				this.OnProgramIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(500)")]
+	public string Email
+	{
+		get
+		{
+			return this._Email;
+		}
+		set
+		{
+			if ((this._Email != value))
+			{
+				this.OnEmailChanging(value);
+				this.SendPropertyChanging();
+				this._Email = value;
+				this.SendPropertyChanged("Email");
+				this.OnEmailChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(50)")]
+	public string PhoneNumber
+	{
+		get
+		{
+			return this._PhoneNumber;
+		}
+		set
+		{
+			if ((this._PhoneNumber != value))
+			{
+				this.OnPhoneNumberChanging(value);
+				this.SendPropertyChanging();
+				this._PhoneNumber = value;
+				this.SendPropertyChanged("PhoneNumber");
+				this.OnPhoneNumberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Website", DbType="VarChar(500)")]
+	public string Website
+	{
+		get
+		{
+			return this._Website;
+		}
+		set
+		{
+			if ((this._Website != value))
+			{
+				this.OnWebsiteChanging(value);
+				this.SendPropertyChanging();
+				this._Website = value;
+				this.SendPropertyChanged("Website");
+				this.OnWebsiteChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BeginDate", DbType="DateTime")]
+	public System.Nullable<System.DateTime> BeginDate
+	{
+		get
+		{
+			return this._BeginDate;
+		}
+		set
+		{
+			if ((this._BeginDate != value))
+			{
+				this.OnBeginDateChanging(value);
+				this.SendPropertyChanging();
+				this._BeginDate = value;
+				this.SendPropertyChanged("BeginDate");
+				this.OnBeginDateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EndDate", DbType="DateTime")]
+	public System.Nullable<System.DateTime> EndDate
+	{
+		get
+		{
+			return this._EndDate;
+		}
+		set
+		{
+			if ((this._EndDate != value))
+			{
+				this.OnEndDateChanging(value);
+				this.SendPropertyChanging();
+				this._EndDate = value;
+				this.SendPropertyChanged("EndDate");
+				this.OnEndDateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactName", DbType="VarChar(100)")]
+	public string PointOfContactName
+	{
+		get
+		{
+			return this._PointOfContactName;
+		}
+		set
+		{
+			if ((this._PointOfContactName != value))
+			{
+				this.OnPointOfContactNameChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactName = value;
+				this.SendPropertyChanged("PointOfContactName");
+				this.OnPointOfContactNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactUserId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> PointOfContactUserId
+	{
+		get
+		{
+			return this._PointOfContactUserId;
+		}
+		set
+		{
+			if ((this._PointOfContactUserId != value))
+			{
+				this.OnPointOfContactUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactUserId = value;
+				this.SendPropertyChanged("PointOfContactUserId");
+				this.OnPointOfContactUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerHourlyRate", DbType="Money")]
+	public System.Nullable<decimal> VolunteerHourlyRate
+	{
+		get
+		{
+			return this._VolunteerHourlyRate;
+		}
+		set
+		{
+			if ((this._VolunteerHourlyRate != value))
+			{
+				this.OnVolunteerHourlyRateChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerHourlyRate = value;
+				this.SendPropertyChanged("VolunteerHourlyRate");
+				this.OnVolunteerHourlyRateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingAddress", DbType="VarChar(500)")]
+	public string StagingAddress
+	{
+		get
+		{
+			return this._StagingAddress;
+		}
+		set
+		{
+			if ((this._StagingAddress != value))
+			{
+				this.OnStagingAddressChanging(value);
+				this.SendPropertyChanging();
+				this._StagingAddress = value;
+				this.SendPropertyChanged("StagingAddress");
+				this.OnStagingAddressChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCity", DbType="VarChar(50)")]
+	public string StagingCity
+	{
+		get
+		{
+			return this._StagingCity;
+		}
+		set
+		{
+			if ((this._StagingCity != value))
+			{
+				this.OnStagingCityChanging(value);
+				this.SendPropertyChanging();
+				this._StagingCity = value;
+				this.SendPropertyChanged("StagingCity");
+				this.OnStagingCityChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCountyId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> StagingCountyId
+	{
+		get
+		{
+			return this._StagingCountyId;
+		}
+		set
+		{
+			if ((this._StagingCountyId != value))
+			{
+				if (this._County.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnStagingCountyIdChanging(value);
+				this.SendPropertyChanging();
+				this._StagingCountyId = value;
+				this.SendPropertyChanged("StagingCountyId");
+				this.OnStagingCountyIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingStateId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> StagingStateId
+	{
+		get
+		{
+			return this._StagingStateId;
+		}
+		set
+		{
+			if ((this._StagingStateId != value))
+			{
+				this.OnStagingStateIdChanging(value);
+				this.SendPropertyChanging();
+				this._StagingStateId = value;
+				this.SendPropertyChanged("StagingStateId");
+				this.OnStagingStateIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingZipCode", DbType="VarChar(50)")]
+	public string StagingZipCode
+	{
+		get
+		{
+			return this._StagingZipCode;
+		}
+		set
+		{
+			if ((this._StagingZipCode != value))
+			{
+				this.OnStagingZipCodeChanging(value);
+				this.SendPropertyChanging();
+				this._StagingZipCode = value;
+				this.SendPropertyChanged("StagingZipCode");
+				this.OnStagingZipCodeChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StagingCountry", DbType="VarChar(50)")]
+	public string StagingCountry
+	{
+		get
+		{
+			return this._StagingCountry;
+		}
+		set
+		{
+			if ((this._StagingCountry != value))
+			{
+				this.OnStagingCountryChanging(value);
+				this.SendPropertyChanging();
+				this._StagingCountry = value;
+				this.SendPropertyChanged("StagingCountry");
+				this.OnStagingCountryChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ZelloChannel", DbType="VarChar(250)")]
+	public string ZelloChannel
+	{
+		get
+		{
+			return this._ZelloChannel;
+		}
+		set
+		{
+			if ((this._ZelloChannel != value))
+			{
+				this.OnZelloChannelChanging(value);
+				this.SendPropertyChanging();
+				this._ZelloChannel = value;
+				this.SendPropertyChanged("ZelloChannel");
+				this.OnZelloChannelChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Createdby", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> Createdby
+	{
+		get
+		{
+			return this._Createdby;
+		}
+		set
+		{
+			if ((this._Createdby != value))
+			{
+				this.OnCreatedbyChanging(value);
+				this.SendPropertyChanging();
+				this._Createdby = value;
+				this.SendPropertyChanged("Createdby");
+				this.OnCreatedbyChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVoadMember", DbType="Bit")]
+	public System.Nullable<bool> IsVoadMember
+	{
+		get
+		{
+			return this._IsVoadMember;
+		}
+		set
+		{
+			if ((this._IsVoadMember != value))
+			{
+				this.OnIsVoadMemberChanging(value);
+				this.SendPropertyChanging();
+				this._IsVoadMember = value;
+				this.SendPropertyChanged("IsVoadMember");
+				this.OnIsVoadMemberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MissionPurpose", DbType="VarChar(MAX)")]
+	public string MissionPurpose
+	{
+		get
+		{
+			return this._MissionPurpose;
+		}
+		set
+		{
+			if ((this._MissionPurpose != value))
+			{
+				this.OnMissionPurposeChanging(value);
+				this.SendPropertyChanging();
+				this._MissionPurpose = value;
+				this.SendPropertyChanged("MissionPurpose");
+				this.OnMissionPurposeChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookGroup", DbType="VarChar(500)")]
+	public string FacebookGroup
+	{
+		get
+		{
+			return this._FacebookGroup;
+		}
+		set
+		{
+			if ((this._FacebookGroup != value))
+			{
+				this.OnFacebookGroupChanging(value);
+				this.SendPropertyChanging();
+				this._FacebookGroup = value;
+				this.SendPropertyChanged("FacebookGroup");
+				this.OnFacebookGroupChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookPage", DbType="VarChar(500)")]
+	public string FacebookPage
+	{
+		get
+		{
+			return this._FacebookPage;
+		}
+		set
+		{
+			if ((this._FacebookPage != value))
+			{
+				this.OnFacebookPageChanging(value);
+				this.SendPropertyChanging();
+				this._FacebookPage = value;
+				this.SendPropertyChanged("FacebookPage");
+				this.OnFacebookPageChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonationURL", DbType="VarChar(500)")]
+	public string DonationURL
+	{
+		get
+		{
+			return this._DonationURL;
+		}
+		set
+		{
+			if ((this._DonationURL != value))
+			{
+				this.OnDonationURLChanging(value);
+				this.SendPropertyChanging();
+				this._DonationURL = value;
+				this.SendPropertyChanged("DonationURL");
+				this.OnDonationURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerURL", DbType="VarChar(500)")]
+	public string VolunteerURL
+	{
+		get
+		{
+			return this._VolunteerURL;
+		}
+		set
+		{
+			if ((this._VolunteerURL != value))
+			{
+				this.OnVolunteerURLChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerURL = value;
+				this.SendPropertyChanged("VolunteerURL");
+				this.OnVolunteerURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpURL", DbType="VarChar(500)")]
+	public string HelpURL
+	{
+		get
+		{
+			return this._HelpURL;
+		}
+		set
+		{
+			if ((this._HelpURL != value))
+			{
+				this.OnHelpURLChanging(value);
+				this.SendPropertyChanging();
+				this._HelpURL = value;
+				this.SendPropertyChanged("HelpURL");
+				this.OnHelpURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AcceptsVolunteers", DbType="Bit")]
+	public System.Nullable<bool> AcceptsVolunteers
+	{
+		get
+		{
+			return this._AcceptsVolunteers;
+		}
+		set
+		{
+			if ((this._AcceptsVolunteers != value))
+			{
+				this.OnAcceptsVolunteersChanging(value);
+				this.SendPropertyChanging();
+				this._AcceptsVolunteers = value;
+				this.SendPropertyChanged("AcceptsVolunteers");
+				this.OnAcceptsVolunteersChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerInstructions", DbType="VarChar(MAX)")]
+	public string VolunteerInstructions
+	{
+		get
+		{
+			return this._VolunteerInstructions;
+		}
+		set
+		{
+			if ((this._VolunteerInstructions != value))
+			{
+				this.OnVolunteerInstructionsChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerInstructions = value;
+				this.SendPropertyChanged("VolunteerInstructions");
+				this.OnVolunteerInstructionsChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogoFileName", DbType="VarChar(100)")]
+	public string LogoFileName
+	{
+		get
+		{
+			return this._LogoFileName;
+		}
+		set
+		{
+			if ((this._LogoFileName != value))
+			{
+				this.OnLogoFileNameChanging(value);
+				this.SendPropertyChanging();
+				this._LogoFileName = value;
+				this.SendPropertyChanged("LogoFileName");
+				this.OnLogoFileNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URLFriendlyCampaignName", DbType="VarChar(250)")]
+	public string URLFriendlyCampaignName
+	{
+		get
+		{
+			return this._URLFriendlyCampaignName;
+		}
+		set
+		{
+			if ((this._URLFriendlyCampaignName != value))
+			{
+				this.OnURLFriendlyCampaignNameChanging(value);
+				this.SendPropertyChanging();
+				this._URLFriendlyCampaignName = value;
+				this.SendPropertyChanged("URLFriendlyCampaignName");
+				this.OnURLFriendlyCampaignNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CampaignName", DbType="VarChar(1000)")]
+	public string CampaignName
+	{
+		get
+		{
+			return this._CampaignName;
+		}
+		set
+		{
+			if ((this._CampaignName != value))
+			{
+				this.OnCampaignNameChanging(value);
+				this.SendPropertyChanging();
+				this._CampaignName = value;
+				this.SendPropertyChanged("CampaignName");
+				this.OnCampaignNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlogURL", DbType="VarChar(1000)")]
+	public string BlogURL
+	{
+		get
+		{
+			return this._BlogURL;
+		}
+		set
+		{
+			if ((this._BlogURL != value))
+			{
+				this.OnBlogURLChanging(value);
+				this.SendPropertyChanging();
+				this._BlogURL = value;
+				this.SendPropertyChanged("BlogURL");
+				this.OnBlogURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit")]
+	public System.Nullable<bool> IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_UserOrganizationEvent", Storage="_UserOrganizationEvents", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<UserOrganizationEvent> UserOrganizationEvents
+	{
+		get
+		{
+			return this._UserOrganizationEvents;
+		}
+		set
+		{
+			this._UserOrganizationEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPhoto", Storage="_OrganizationEventPhotos", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<OrganizationEventPhoto> OrganizationEventPhotos
+	{
+		get
+		{
+			return this._OrganizationEventPhotos;
+		}
+		set
+		{
+			this._OrganizationEventPhotos.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventProgram", Storage="_OrganizationEventPrograms", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<OrganizationEventProgram> OrganizationEventPrograms
+	{
+		get
+		{
+			return this._OrganizationEventPrograms;
+		}
+		set
+		{
+			this._OrganizationEventPrograms.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPositionDate", Storage="_OrganizationEventPositionDates", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<OrganizationEventPositionDate> OrganizationEventPositionDates
+	{
+		get
+		{
+			return this._OrganizationEventPositionDates;
+		}
+		set
+		{
+			this._OrganizationEventPositionDates.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_ClaimedPosition", Storage="_ClaimedPositions", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<ClaimedPosition> ClaimedPositions
+	{
+		get
+		{
+			return this._ClaimedPositions;
+		}
+		set
+		{
+			this._ClaimedPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_Timesheet", Storage="_Timesheets", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<Timesheet> Timesheets
+	{
+		get
+		{
+			return this._Timesheets;
+		}
+		set
+		{
+			this._Timesheets.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPosition", Storage="_OpenPositions", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId")]
+	public EntitySet<OpenPosition> OpenPositions
+	{
+		get
+		{
+			return this._OpenPositions;
+		}
+		set
+		{
+			this._OpenPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="County_OrganizationEvent", Storage="_County", ThisKey="StagingCountyId", OtherKey="CountyId", IsForeignKey=true)]
+	public County County
+	{
+		get
+		{
+			return this._County.Entity;
+		}
+		set
+		{
+			County previousValue = this._County.Entity;
+			if (((previousValue != value) 
+						|| (this._County.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._County.Entity = null;
+					previousValue.OrganizationEvents.Remove(this);
+				}
+				this._County.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEvents.Add(this);
+					this._StagingCountyId = value.CountyId;
+				}
+				else
+				{
+					this._StagingCountyId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("County");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Event_OrganizationEvent", Storage="_Event", ThisKey="EventId", OtherKey="EventId", IsForeignKey=true)]
+	public Event Event
+	{
+		get
+		{
+			return this._Event.Entity;
+		}
+		set
+		{
+			Event previousValue = this._Event.Entity;
+			if (((previousValue != value) 
+						|| (this._Event.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Event.Entity = null;
+					previousValue.OrganizationEvents.Remove(this);
+				}
+				this._Event.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEvents.Add(this);
+					this._EventId = value.EventId;
+				}
+				else
+				{
+					this._EventId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Event");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventType_OrganizationEvent", Storage="_OrganizationEventType", ThisKey="OrganizationEventTypeId", OtherKey="OrganizationEventTypeId", IsForeignKey=true)]
+	public OrganizationEventType OrganizationEventType
+	{
+		get
+		{
+			return this._OrganizationEventType.Entity;
+		}
+		set
+		{
+			OrganizationEventType previousValue = this._OrganizationEventType.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationEventType.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationEventType.Entity = null;
+					previousValue.OrganizationEvents.Remove(this);
+				}
+				this._OrganizationEventType.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEvents.Add(this);
+					this._OrganizationEventTypeId = value.OrganizationEventTypeId;
+				}
+				else
+				{
+					this._OrganizationEventTypeId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OrganizationEventType");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEvent", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.OrganizationEvents.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEvents.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_UserOrganizationEvents(UserOrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_UserOrganizationEvents(UserOrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_OrganizationEventPhotos(OrganizationEventPhoto entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_OrganizationEventPhotos(OrganizationEventPhoto entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_OrganizationEventPrograms(OrganizationEventProgram entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_OrganizationEventPrograms(OrganizationEventProgram entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_OrganizationEventPositionDates(OrganizationEventPositionDate entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_OrganizationEventPositionDates(OrganizationEventPositionDate entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+	
+	private void attach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = this;
+	}
+	
+	private void detach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OrganizationEvent = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.UserOrganizationEventPosition")]
+public partial class ClaimedPosition : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _UserOrganizationEventPositionId;
+	
+	private System.Nullable<System.Guid> _OrganizationEventPositionDateId;
+	
+	private System.Guid _OrganizationEventPositionId;
+	
+	private System.Nullable<System.Guid> _OrganizationEventId;
+	
+	private System.Nullable<System.Guid> _OrganizationId;
+	
+	private System.Guid _UserId;
+	
+	private System.DateTime _CreatedOn;
+	
+	private bool _IsActive;
+	
+	private EntityRef<ClaimedPosition> _ClaimedPosition1;
+	
+	private EntitySet<Timesheet> _Timesheets;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<OrganizationEvent> _OrganizationEvent;
+	
+	private EntityRef<OrganizationEventPositionDate> _OrganizationEventPositionDate;
+	
+	private EntityRef<ClaimedPosition> _UserOrganizationEventPosition1;
+	
+	private EntityRef<Organization> _Organization;
+	
+	private EntityRef<OpenPosition> _OpenPosition;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserOrganizationEventPositionIdChanging(System.Guid value);
+    partial void OnUserOrganizationEventPositionIdChanged();
+    partial void OnOrganizationEventPositionDateIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationEventPositionDateIdChanged();
+    partial void OnOrganizationEventPositionIdChanging(System.Guid value);
+    partial void OnOrganizationEventPositionIdChanged();
+    partial void OnOrganizationEventIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationEventIdChanged();
+    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    #endregion
+	
+	public ClaimedPosition()
+	{
+		this._ClaimedPosition1 = default(EntityRef<ClaimedPosition>);
+		this._Timesheets = new EntitySet<Timesheet>(new Action<Timesheet>(this.attach_Timesheets), new Action<Timesheet>(this.detach_Timesheets));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._OrganizationEvent = default(EntityRef<OrganizationEvent>);
+		this._OrganizationEventPositionDate = default(EntityRef<OrganizationEventPositionDate>);
+		this._UserOrganizationEventPosition1 = default(EntityRef<ClaimedPosition>);
+		this._Organization = default(EntityRef<Organization>);
+		this._OpenPosition = default(EntityRef<OpenPosition>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid UserOrganizationEventPositionId
+	{
+		get
+		{
+			return this._UserOrganizationEventPositionId;
+		}
+		set
+		{
+			if ((this._UserOrganizationEventPositionId != value))
+			{
+				if (this._UserOrganizationEventPosition1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserOrganizationEventPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserOrganizationEventPositionId = value;
+				this.SendPropertyChanged("UserOrganizationEventPositionId");
+				this.OnUserOrganizationEventPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionDateId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationEventPositionDateId
+	{
+		get
+		{
+			return this._OrganizationEventPositionDateId;
+		}
+		set
+		{
+			if ((this._OrganizationEventPositionDateId != value))
+			{
+				if (this._OrganizationEventPositionDate.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventPositionDateIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventPositionDateId = value;
+				this.SendPropertyChanged("OrganizationEventPositionDateId");
+				this.OnOrganizationEventPositionDateIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationEventPositionId
+	{
+		get
+		{
+			return this._OrganizationEventPositionId;
+		}
+		set
+		{
+			if ((this._OrganizationEventPositionId != value))
+			{
+				if (this._OpenPosition.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventPositionId = value;
+				this.SendPropertyChanged("OrganizationEventPositionId");
+				this.OnOrganizationEventPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationEventId
+	{
+		get
+		{
+			return this._OrganizationEventId;
+		}
+		set
+		{
+			if ((this._OrganizationEventId != value))
+			{
+				if (this._OrganizationEvent.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventId = value;
+				this.SendPropertyChanged("OrganizationEventId");
+				this.OnOrganizationEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+	public bool IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ClaimedPosition_ClaimedPosition", Storage="_ClaimedPosition1", ThisKey="UserOrganizationEventPositionId", OtherKey="UserOrganizationEventPositionId", IsUnique=true, IsForeignKey=false)]
+	public ClaimedPosition ClaimedPosition1
+	{
+		get
+		{
+			return this._ClaimedPosition1.Entity;
+		}
+		set
+		{
+			ClaimedPosition previousValue = this._ClaimedPosition1.Entity;
+			if (((previousValue != value) 
+						|| (this._ClaimedPosition1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._ClaimedPosition1.Entity = null;
+					previousValue.UserOrganizationEventPosition1 = null;
+				}
+				this._ClaimedPosition1.Entity = value;
+				if ((value != null))
+				{
+					value.UserOrganizationEventPosition1 = this;
+				}
+				this.SendPropertyChanged("ClaimedPosition1");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ClaimedPosition_Timesheet", Storage="_Timesheets", ThisKey="UserOrganizationEventPositionId", OtherKey="UserOrganizationEventPositionId")]
+	public EntitySet<Timesheet> Timesheets
+	{
+		get
+		{
+			return this._Timesheets;
+		}
+		set
+		{
+			this._Timesheets.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_ClaimedPosition", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.ClaimedPositions.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPositions.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_ClaimedPosition", Storage="_OrganizationEvent", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId", IsForeignKey=true)]
+	public OrganizationEvent OrganizationEvent
+	{
+		get
+		{
+			return this._OrganizationEvent.Entity;
+		}
+		set
+		{
+			OrganizationEvent previousValue = this._OrganizationEvent.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationEvent.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationEvent.Entity = null;
+					previousValue.ClaimedPositions.Remove(this);
+				}
+				this._OrganizationEvent.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPositions.Add(this);
+					this._OrganizationEventId = value.OrganizationEventId;
+				}
+				else
+				{
+					this._OrganizationEventId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OrganizationEvent");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPositionDate_ClaimedPosition", Storage="_OrganizationEventPositionDate", ThisKey="OrganizationEventPositionDateId", OtherKey="OrganizationEventPositionDateId", IsForeignKey=true)]
+	public OrganizationEventPositionDate OrganizationEventPositionDate
+	{
+		get
+		{
+			return this._OrganizationEventPositionDate.Entity;
+		}
+		set
+		{
+			OrganizationEventPositionDate previousValue = this._OrganizationEventPositionDate.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationEventPositionDate.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationEventPositionDate.Entity = null;
+					previousValue.ClaimedPositions.Remove(this);
+				}
+				this._OrganizationEventPositionDate.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPositions.Add(this);
+					this._OrganizationEventPositionDateId = value.OrganizationEventPositionDateId;
+				}
+				else
+				{
+					this._OrganizationEventPositionDateId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OrganizationEventPositionDate");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ClaimedPosition_ClaimedPosition", Storage="_UserOrganizationEventPosition1", ThisKey="UserOrganizationEventPositionId", OtherKey="UserOrganizationEventPositionId", IsForeignKey=true)]
+	public ClaimedPosition UserOrganizationEventPosition1
+	{
+		get
+		{
+			return this._UserOrganizationEventPosition1.Entity;
+		}
+		set
+		{
+			ClaimedPosition previousValue = this._UserOrganizationEventPosition1.Entity;
+			if (((previousValue != value) 
+						|| (this._UserOrganizationEventPosition1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._UserOrganizationEventPosition1.Entity = null;
+					previousValue.ClaimedPosition1 = null;
+				}
+				this._UserOrganizationEventPosition1.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPosition1 = this;
+					this._UserOrganizationEventPositionId = value.UserOrganizationEventPositionId;
+				}
+				else
+				{
+					this._UserOrganizationEventPositionId = default(System.Guid);
+				}
+				this.SendPropertyChanged("UserOrganizationEventPosition1");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_ClaimedPosition", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.ClaimedPositions.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPositions.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_ClaimedPosition", Storage="_OpenPosition", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId", IsForeignKey=true)]
+	public OpenPosition OpenPosition
+	{
+		get
+		{
+			return this._OpenPosition.Entity;
+		}
+		set
+		{
+			OpenPosition previousValue = this._OpenPosition.Entity;
+			if (((previousValue != value) 
+						|| (this._OpenPosition.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OpenPosition.Entity = null;
+					previousValue.ClaimedPositions.Remove(this);
+				}
+				this._OpenPosition.Entity = value;
+				if ((value != null))
+				{
+					value.ClaimedPositions.Add(this);
+					this._OrganizationEventPositionId = value.OrganizationEventPositionId;
+				}
+				else
+				{
+					this._OrganizationEventPositionId = default(System.Guid);
+				}
+				this.SendPropertyChanged("OpenPosition");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.ClaimedPosition = this;
+	}
+	
+	private void detach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.ClaimedPosition = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Organization")]
+public partial class Organization : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationId;
+	
+	private string _Name;
+	
+	private string _URLFriendlyName;
+	
+	private string _Description;
+	
+	private string _PurposeMission;
+	
+	private string _History;
+	
+	private string _VolunteerInstructions;
+	
+	private string _WhoWeHelp;
+	
+	private string _ProgramsOverview;
+	
+	private string _AFewWordsAboutUs;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private System.Nullable<System.Guid> _OwnerId;
+	
+	private string _Address;
+	
+	private string _City;
+	
+	private string _State;
+	
+	private string _Zip;
+	
+	private string _Country;
+	
+	private string _PrimaryPhone;
+	
+	private string _SecondaryPhone;
+	
+	private System.Nullable<System.Guid> _ParentOrganizationId;
+	
+	private string _Logo;
+	
+	private string _LogoSquare;
+	
+	private string _FacebookURL;
+	
+	private string _FacebookGroupURL;
+	
+	private string _TwitterURL;
+	
+	private string _InstagramURL;
+	
+	private string _YouTubeURL;
+	
+	private string _TikTokURL;
+	
+	private System.Nullable<bool> @__501c3Status;
+	
+	private System.Nullable<bool> _IsActive;
+	
+	private System.Nullable<bool> _IsVoadMember;
+	
+	private string _PointOfContactName;
+	
+	private System.Nullable<System.Guid> _PointOfContactUserId;
+	
+	private string _PointOfContactEmail;
+	
+	private string _PointOfContactPhoneNumber;
+	
+	private string _Website;
+	
+	private string _ProxyWebsiteURL;
+	
+	private string _PublicPhoneNumber;
+	
+	private string _PublicEmail;
+	
+	private string _YearFounded;
+	
+	private string _CoverImage;
+	
+	private string _EIN;
+	
+	private string _BlogURL;
+	
+	private string _DonationURL;
+	
+	private string _VolunteerURL;
+	
+	private string _HelpURL;
+	
+	private System.Nullable<bool> _IsWebsiteActive;
+	
+	private System.Nullable<bool> _RespondToTickets;
+	
+	private System.Nullable<bool> _HideTeamList;
+	
+	private bool _ShowTeamLogo;
+	
+	private System.Nullable<bool> _EnableTeamMemberVerification;
+	
+	private EntitySet<OrganizationRebuild> _OrganizationRebuilds;
+	
+	private EntitySet<OrganizationProgram> _OrganizationPrograms;
+	
+	private EntitySet<PaymentConfiguration> _PaymentConfigurations;
+	
+	private EntitySet<UserOrganizationInvite> _UserOrganizationInvites;
+	
+	private EntitySet<EmailTemplate> _EmailTemplates;
+	
+	private EntitySet<OrganizationUserRanking> _OrganizationUserRankings;
+	
+	private EntitySet<OrganizationRankingConfig> _OrganizationRankingConfigs;
+	
+	private EntitySet<OrganizationHelp> _OrganizationHelps;
+	
+	private EntitySet<Waiver> _Waivers;
+	
+	private EntitySet<OrganizationOrganization> _OrganizationOrganizations;
+	
+	private EntitySet<OrganizationOrganization> _OrganizationOrganizations1;
+	
+	private EntitySet<OrganizationLocation> _OrganizationLocations;
+	
+	private EntitySet<UserOrganization> _UserOrganizations;
+	
+	private EntitySet<VideoLink> _VideoLinks;
+	
+	private EntitySet<OrganizationEventType> _OrganizationEventTypes;
+	
+	private EntitySet<OrganizationEvent> _OrganizationEvents;
+	
+	private EntitySet<ClaimedPosition> _ClaimedPositions;
+	
+	private EntitySet<Position> _Positions;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<aspnet_User> _aspnet_User1;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationIdChanging(System.Guid value);
+    partial void OnOrganizationIdChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnURLFriendlyNameChanging(string value);
+    partial void OnURLFriendlyNameChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    partial void OnPurposeMissionChanging(string value);
+    partial void OnPurposeMissionChanged();
+    partial void OnHistoryChanging(string value);
+    partial void OnHistoryChanged();
+    partial void OnVolunteerInstructionsChanging(string value);
+    partial void OnVolunteerInstructionsChanged();
+    partial void OnWhoWeHelpChanging(string value);
+    partial void OnWhoWeHelpChanged();
+    partial void OnProgramsOverviewChanging(string value);
+    partial void OnProgramsOverviewChanged();
+    partial void OnAFewWordsAboutUsChanging(string value);
+    partial void OnAFewWordsAboutUsChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnOwnerIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOwnerIdChanged();
+    partial void OnAddressChanging(string value);
+    partial void OnAddressChanged();
+    partial void OnCityChanging(string value);
+    partial void OnCityChanged();
+    partial void OnStateChanging(string value);
+    partial void OnStateChanged();
+    partial void OnZipChanging(string value);
+    partial void OnZipChanged();
+    partial void OnCountryChanging(string value);
+    partial void OnCountryChanged();
+    partial void OnPrimaryPhoneChanging(string value);
+    partial void OnPrimaryPhoneChanged();
+    partial void OnSecondaryPhoneChanging(string value);
+    partial void OnSecondaryPhoneChanged();
+    partial void OnParentOrganizationIdChanging(System.Nullable<System.Guid> value);
+    partial void OnParentOrganizationIdChanged();
+    partial void OnLogoChanging(string value);
+    partial void OnLogoChanged();
+    partial void OnLogoSquareChanging(string value);
+    partial void OnLogoSquareChanged();
+    partial void OnFacebookURLChanging(string value);
+    partial void OnFacebookURLChanged();
+    partial void OnFacebookGroupURLChanging(string value);
+    partial void OnFacebookGroupURLChanged();
+    partial void OnTwitterURLChanging(string value);
+    partial void OnTwitterURLChanged();
+    partial void OnInstagramURLChanging(string value);
+    partial void OnInstagramURLChanged();
+    partial void OnYouTubeURLChanging(string value);
+    partial void OnYouTubeURLChanged();
+    partial void OnTikTokURLChanging(string value);
+    partial void OnTikTokURLChanged();
+    partial void On_501c3StatusChanging(System.Nullable<bool> value);
+    partial void On_501c3StatusChanged();
+    partial void OnIsActiveChanging(System.Nullable<bool> value);
+    partial void OnIsActiveChanged();
+    partial void OnIsVoadMemberChanging(System.Nullable<bool> value);
+    partial void OnIsVoadMemberChanged();
+    partial void OnPointOfContactNameChanging(string value);
+    partial void OnPointOfContactNameChanged();
+    partial void OnPointOfContactUserIdChanging(System.Nullable<System.Guid> value);
+    partial void OnPointOfContactUserIdChanged();
+    partial void OnPointOfContactEmailChanging(string value);
+    partial void OnPointOfContactEmailChanged();
+    partial void OnPointOfContactPhoneNumberChanging(string value);
+    partial void OnPointOfContactPhoneNumberChanged();
+    partial void OnWebsiteChanging(string value);
+    partial void OnWebsiteChanged();
+    partial void OnProxyWebsiteURLChanging(string value);
+    partial void OnProxyWebsiteURLChanged();
+    partial void OnPublicPhoneNumberChanging(string value);
+    partial void OnPublicPhoneNumberChanged();
+    partial void OnPublicEmailChanging(string value);
+    partial void OnPublicEmailChanged();
+    partial void OnYearFoundedChanging(string value);
+    partial void OnYearFoundedChanged();
+    partial void OnCoverImageChanging(string value);
+    partial void OnCoverImageChanged();
+    partial void OnEINChanging(string value);
+    partial void OnEINChanged();
+    partial void OnBlogURLChanging(string value);
+    partial void OnBlogURLChanged();
+    partial void OnDonationURLChanging(string value);
+    partial void OnDonationURLChanged();
+    partial void OnVolunteerURLChanging(string value);
+    partial void OnVolunteerURLChanged();
+    partial void OnHelpURLChanging(string value);
+    partial void OnHelpURLChanged();
+    partial void OnIsWebsiteActiveChanging(System.Nullable<bool> value);
+    partial void OnIsWebsiteActiveChanged();
+    partial void OnRespondToTicketsChanging(System.Nullable<bool> value);
+    partial void OnRespondToTicketsChanged();
+    partial void OnHideTeamListChanging(System.Nullable<bool> value);
+    partial void OnHideTeamListChanged();
+    partial void OnShowTeamLogoChanging(bool value);
+    partial void OnShowTeamLogoChanged();
+    partial void OnEnableTeamMemberVerificationChanging(System.Nullable<bool> value);
+    partial void OnEnableTeamMemberVerificationChanged();
+    #endregion
+	
+	public Organization()
+	{
+		this._OrganizationRebuilds = new EntitySet<OrganizationRebuild>(new Action<OrganizationRebuild>(this.attach_OrganizationRebuilds), new Action<OrganizationRebuild>(this.detach_OrganizationRebuilds));
+		this._OrganizationPrograms = new EntitySet<OrganizationProgram>(new Action<OrganizationProgram>(this.attach_OrganizationPrograms), new Action<OrganizationProgram>(this.detach_OrganizationPrograms));
+		this._PaymentConfigurations = new EntitySet<PaymentConfiguration>(new Action<PaymentConfiguration>(this.attach_PaymentConfigurations), new Action<PaymentConfiguration>(this.detach_PaymentConfigurations));
+		this._UserOrganizationInvites = new EntitySet<UserOrganizationInvite>(new Action<UserOrganizationInvite>(this.attach_UserOrganizationInvites), new Action<UserOrganizationInvite>(this.detach_UserOrganizationInvites));
+		this._EmailTemplates = new EntitySet<EmailTemplate>(new Action<EmailTemplate>(this.attach_EmailTemplates), new Action<EmailTemplate>(this.detach_EmailTemplates));
+		this._OrganizationUserRankings = new EntitySet<OrganizationUserRanking>(new Action<OrganizationUserRanking>(this.attach_OrganizationUserRankings), new Action<OrganizationUserRanking>(this.detach_OrganizationUserRankings));
+		this._OrganizationRankingConfigs = new EntitySet<OrganizationRankingConfig>(new Action<OrganizationRankingConfig>(this.attach_OrganizationRankingConfigs), new Action<OrganizationRankingConfig>(this.detach_OrganizationRankingConfigs));
+		this._OrganizationHelps = new EntitySet<OrganizationHelp>(new Action<OrganizationHelp>(this.attach_OrganizationHelps), new Action<OrganizationHelp>(this.detach_OrganizationHelps));
+		this._Waivers = new EntitySet<Waiver>(new Action<Waiver>(this.attach_Waivers), new Action<Waiver>(this.detach_Waivers));
+		this._OrganizationOrganizations = new EntitySet<OrganizationOrganization>(new Action<OrganizationOrganization>(this.attach_OrganizationOrganizations), new Action<OrganizationOrganization>(this.detach_OrganizationOrganizations));
+		this._OrganizationOrganizations1 = new EntitySet<OrganizationOrganization>(new Action<OrganizationOrganization>(this.attach_OrganizationOrganizations1), new Action<OrganizationOrganization>(this.detach_OrganizationOrganizations1));
+		this._OrganizationLocations = new EntitySet<OrganizationLocation>(new Action<OrganizationLocation>(this.attach_OrganizationLocations), new Action<OrganizationLocation>(this.detach_OrganizationLocations));
+		this._UserOrganizations = new EntitySet<UserOrganization>(new Action<UserOrganization>(this.attach_UserOrganizations), new Action<UserOrganization>(this.detach_UserOrganizations));
+		this._VideoLinks = new EntitySet<VideoLink>(new Action<VideoLink>(this.attach_VideoLinks), new Action<VideoLink>(this.detach_VideoLinks));
+		this._OrganizationEventTypes = new EntitySet<OrganizationEventType>(new Action<OrganizationEventType>(this.attach_OrganizationEventTypes), new Action<OrganizationEventType>(this.detach_OrganizationEventTypes));
+		this._OrganizationEvents = new EntitySet<OrganizationEvent>(new Action<OrganizationEvent>(this.attach_OrganizationEvents), new Action<OrganizationEvent>(this.detach_OrganizationEvents));
+		this._ClaimedPositions = new EntitySet<ClaimedPosition>(new Action<ClaimedPosition>(this.attach_ClaimedPositions), new Action<ClaimedPosition>(this.detach_ClaimedPositions));
+		this._Positions = new EntitySet<Position>(new Action<Position>(this.attach_Positions), new Action<Position>(this.detach_Positions));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._aspnet_User1 = default(EntityRef<aspnet_User>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(500) NOT NULL", CanBeNull=false)]
+	public string Name
+	{
+		get
+		{
+			return this._Name;
+		}
+		set
+		{
+			if ((this._Name != value))
+			{
+				this.OnNameChanging(value);
+				this.SendPropertyChanging();
+				this._Name = value;
+				this.SendPropertyChanged("Name");
+				this.OnNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_URLFriendlyName", DbType="VarChar(500)")]
+	public string URLFriendlyName
+	{
+		get
+		{
+			return this._URLFriendlyName;
+		}
+		set
+		{
+			if ((this._URLFriendlyName != value))
+			{
+				this.OnURLFriendlyNameChanging(value);
+				this.SendPropertyChanging();
+				this._URLFriendlyName = value;
+				this.SendPropertyChanged("URLFriendlyName");
+				this.OnURLFriendlyNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PurposeMission", DbType="VarChar(MAX)")]
+	public string PurposeMission
+	{
+		get
+		{
+			return this._PurposeMission;
+		}
+		set
+		{
+			if ((this._PurposeMission != value))
+			{
+				this.OnPurposeMissionChanging(value);
+				this.SendPropertyChanging();
+				this._PurposeMission = value;
+				this.SendPropertyChanged("PurposeMission");
+				this.OnPurposeMissionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_History", DbType="VarChar(350)")]
+	public string History
+	{
+		get
+		{
+			return this._History;
+		}
+		set
+		{
+			if ((this._History != value))
+			{
+				this.OnHistoryChanging(value);
+				this.SendPropertyChanging();
+				this._History = value;
+				this.SendPropertyChanged("History");
+				this.OnHistoryChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerInstructions", DbType="VarChar(350)")]
+	public string VolunteerInstructions
+	{
+		get
+		{
+			return this._VolunteerInstructions;
+		}
+		set
+		{
+			if ((this._VolunteerInstructions != value))
+			{
+				this.OnVolunteerInstructionsChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerInstructions = value;
+				this.SendPropertyChanged("VolunteerInstructions");
+				this.OnVolunteerInstructionsChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WhoWeHelp", DbType="VarChar(350)")]
+	public string WhoWeHelp
+	{
+		get
+		{
+			return this._WhoWeHelp;
+		}
+		set
+		{
+			if ((this._WhoWeHelp != value))
+			{
+				this.OnWhoWeHelpChanging(value);
+				this.SendPropertyChanging();
+				this._WhoWeHelp = value;
+				this.SendPropertyChanged("WhoWeHelp");
+				this.OnWhoWeHelpChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramsOverview", DbType="VarChar(350)")]
+	public string ProgramsOverview
+	{
+		get
+		{
+			return this._ProgramsOverview;
+		}
+		set
+		{
+			if ((this._ProgramsOverview != value))
+			{
+				this.OnProgramsOverviewChanging(value);
+				this.SendPropertyChanging();
+				this._ProgramsOverview = value;
+				this.SendPropertyChanged("ProgramsOverview");
+				this.OnProgramsOverviewChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AFewWordsAboutUs", DbType="VarChar(350)")]
+	public string AFewWordsAboutUs
+	{
+		get
+		{
+			return this._AFewWordsAboutUs;
+		}
+		set
+		{
+			if ((this._AFewWordsAboutUs != value))
+			{
+				this.OnAFewWordsAboutUsChanging(value);
+				this.SendPropertyChanging();
+				this._AFewWordsAboutUs = value;
+				this.SendPropertyChanged("AFewWordsAboutUs");
+				this.OnAFewWordsAboutUsChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OwnerId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OwnerId
+	{
+		get
+		{
+			return this._OwnerId;
+		}
+		set
+		{
+			if ((this._OwnerId != value))
+			{
+				if (this._aspnet_User1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOwnerIdChanging(value);
+				this.SendPropertyChanging();
+				this._OwnerId = value;
+				this.SendPropertyChanged("OwnerId");
+				this.OnOwnerIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Address", DbType="VarChar(500)")]
+	public string Address
+	{
+		get
+		{
+			return this._Address;
+		}
+		set
+		{
+			if ((this._Address != value))
+			{
+				this.OnAddressChanging(value);
+				this.SendPropertyChanging();
+				this._Address = value;
+				this.SendPropertyChanged("Address");
+				this.OnAddressChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_City", DbType="VarChar(50)")]
+	public string City
+	{
+		get
+		{
+			return this._City;
+		}
+		set
+		{
+			if ((this._City != value))
+			{
+				this.OnCityChanging(value);
+				this.SendPropertyChanging();
+				this._City = value;
+				this.SendPropertyChanged("City");
+				this.OnCityChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_State", DbType="VarChar(50)")]
+	public string State
+	{
+		get
+		{
+			return this._State;
+		}
+		set
+		{
+			if ((this._State != value))
+			{
+				this.OnStateChanging(value);
+				this.SendPropertyChanging();
+				this._State = value;
+				this.SendPropertyChanged("State");
+				this.OnStateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Zip", DbType="VarChar(10)")]
+	public string Zip
+	{
+		get
+		{
+			return this._Zip;
+		}
+		set
+		{
+			if ((this._Zip != value))
+			{
+				this.OnZipChanging(value);
+				this.SendPropertyChanging();
+				this._Zip = value;
+				this.SendPropertyChanged("Zip");
+				this.OnZipChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Country", DbType="VarChar(50)")]
+	public string Country
+	{
+		get
+		{
+			return this._Country;
+		}
+		set
+		{
+			if ((this._Country != value))
+			{
+				this.OnCountryChanging(value);
+				this.SendPropertyChanging();
+				this._Country = value;
+				this.SendPropertyChanged("Country");
+				this.OnCountryChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PrimaryPhone", DbType="VarChar(15)")]
+	public string PrimaryPhone
+	{
+		get
+		{
+			return this._PrimaryPhone;
+		}
+		set
+		{
+			if ((this._PrimaryPhone != value))
+			{
+				this.OnPrimaryPhoneChanging(value);
+				this.SendPropertyChanging();
+				this._PrimaryPhone = value;
+				this.SendPropertyChanged("PrimaryPhone");
+				this.OnPrimaryPhoneChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SecondaryPhone", DbType="VarChar(15)")]
+	public string SecondaryPhone
+	{
+		get
+		{
+			return this._SecondaryPhone;
+		}
+		set
+		{
+			if ((this._SecondaryPhone != value))
+			{
+				this.OnSecondaryPhoneChanging(value);
+				this.SendPropertyChanging();
+				this._SecondaryPhone = value;
+				this.SendPropertyChanged("SecondaryPhone");
+				this.OnSecondaryPhoneChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ParentOrganizationId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> ParentOrganizationId
+	{
+		get
+		{
+			return this._ParentOrganizationId;
+		}
+		set
+		{
+			if ((this._ParentOrganizationId != value))
+			{
+				this.OnParentOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._ParentOrganizationId = value;
+				this.SendPropertyChanged("ParentOrganizationId");
+				this.OnParentOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Logo", DbType="VarChar(500)")]
+	public string Logo
+	{
+		get
+		{
+			return this._Logo;
+		}
+		set
+		{
+			if ((this._Logo != value))
+			{
+				this.OnLogoChanging(value);
+				this.SendPropertyChanging();
+				this._Logo = value;
+				this.SendPropertyChanged("Logo");
+				this.OnLogoChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LogoSquare", DbType="VarChar(500)")]
+	public string LogoSquare
+	{
+		get
+		{
+			return this._LogoSquare;
+		}
+		set
+		{
+			if ((this._LogoSquare != value))
+			{
+				this.OnLogoSquareChanging(value);
+				this.SendPropertyChanging();
+				this._LogoSquare = value;
+				this.SendPropertyChanged("LogoSquare");
+				this.OnLogoSquareChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookURL", DbType="VarChar(500)")]
+	public string FacebookURL
+	{
+		get
+		{
+			return this._FacebookURL;
+		}
+		set
+		{
+			if ((this._FacebookURL != value))
+			{
+				this.OnFacebookURLChanging(value);
+				this.SendPropertyChanging();
+				this._FacebookURL = value;
+				this.SendPropertyChanged("FacebookURL");
+				this.OnFacebookURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookGroupURL", DbType="VarChar(500)")]
+	public string FacebookGroupURL
+	{
+		get
+		{
+			return this._FacebookGroupURL;
+		}
+		set
+		{
+			if ((this._FacebookGroupURL != value))
+			{
+				this.OnFacebookGroupURLChanging(value);
+				this.SendPropertyChanging();
+				this._FacebookGroupURL = value;
+				this.SendPropertyChanged("FacebookGroupURL");
+				this.OnFacebookGroupURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TwitterURL", DbType="VarChar(500)")]
+	public string TwitterURL
+	{
+		get
+		{
+			return this._TwitterURL;
+		}
+		set
+		{
+			if ((this._TwitterURL != value))
+			{
+				this.OnTwitterURLChanging(value);
+				this.SendPropertyChanging();
+				this._TwitterURL = value;
+				this.SendPropertyChanged("TwitterURL");
+				this.OnTwitterURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_InstagramURL", DbType="VarChar(500)")]
+	public string InstagramURL
+	{
+		get
+		{
+			return this._InstagramURL;
+		}
+		set
+		{
+			if ((this._InstagramURL != value))
+			{
+				this.OnInstagramURLChanging(value);
+				this.SendPropertyChanging();
+				this._InstagramURL = value;
+				this.SendPropertyChanged("InstagramURL");
+				this.OnInstagramURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YouTubeURL", DbType="VarChar(500)")]
+	public string YouTubeURL
+	{
+		get
+		{
+			return this._YouTubeURL;
+		}
+		set
+		{
+			if ((this._YouTubeURL != value))
+			{
+				this.OnYouTubeURLChanging(value);
+				this.SendPropertyChanging();
+				this._YouTubeURL = value;
+				this.SendPropertyChanged("YouTubeURL");
+				this.OnYouTubeURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TikTokURL", DbType="VarChar(500)")]
+	public string TikTokURL
+	{
+		get
+		{
+			return this._TikTokURL;
+		}
+		set
+		{
+			if ((this._TikTokURL != value))
+			{
+				this.OnTikTokURLChanging(value);
+				this.SendPropertyChanging();
+				this._TikTokURL = value;
+				this.SendPropertyChanged("TikTokURL");
+				this.OnTikTokURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Name="[501c3Status]", Storage="__501c3Status", DbType="Bit")]
+	public System.Nullable<bool> _501c3Status
+	{
+		get
+		{
+			return this.@__501c3Status;
+		}
+		set
+		{
+			if ((this.@__501c3Status != value))
+			{
+				this.On_501c3StatusChanging(value);
+				this.SendPropertyChanging();
+				this.@__501c3Status = value;
+				this.SendPropertyChanged("_501c3Status");
+				this.On_501c3StatusChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit")]
+	public System.Nullable<bool> IsActive
+	{
+		get
+		{
+			return this._IsActive;
+		}
+		set
+		{
+			if ((this._IsActive != value))
+			{
+				this.OnIsActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsActive = value;
+				this.SendPropertyChanged("IsActive");
+				this.OnIsActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsVoadMember", DbType="Bit")]
+	public System.Nullable<bool> IsVoadMember
+	{
+		get
+		{
+			return this._IsVoadMember;
+		}
+		set
+		{
+			if ((this._IsVoadMember != value))
+			{
+				this.OnIsVoadMemberChanging(value);
+				this.SendPropertyChanging();
+				this._IsVoadMember = value;
+				this.SendPropertyChanged("IsVoadMember");
+				this.OnIsVoadMemberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactName", DbType="VarChar(100)")]
+	public string PointOfContactName
+	{
+		get
+		{
+			return this._PointOfContactName;
+		}
+		set
+		{
+			if ((this._PointOfContactName != value))
+			{
+				this.OnPointOfContactNameChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactName = value;
+				this.SendPropertyChanged("PointOfContactName");
+				this.OnPointOfContactNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactUserId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> PointOfContactUserId
+	{
+		get
+		{
+			return this._PointOfContactUserId;
+		}
+		set
+		{
+			if ((this._PointOfContactUserId != value))
+			{
+				this.OnPointOfContactUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactUserId = value;
+				this.SendPropertyChanged("PointOfContactUserId");
+				this.OnPointOfContactUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactEmail", DbType="VarChar(500)")]
+	public string PointOfContactEmail
+	{
+		get
+		{
+			return this._PointOfContactEmail;
+		}
+		set
+		{
+			if ((this._PointOfContactEmail != value))
+			{
+				this.OnPointOfContactEmailChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactEmail = value;
+				this.SendPropertyChanged("PointOfContactEmail");
+				this.OnPointOfContactEmailChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PointOfContactPhoneNumber", DbType="VarChar(50)")]
+	public string PointOfContactPhoneNumber
+	{
+		get
+		{
+			return this._PointOfContactPhoneNumber;
+		}
+		set
+		{
+			if ((this._PointOfContactPhoneNumber != value))
+			{
+				this.OnPointOfContactPhoneNumberChanging(value);
+				this.SendPropertyChanging();
+				this._PointOfContactPhoneNumber = value;
+				this.SendPropertyChanged("PointOfContactPhoneNumber");
+				this.OnPointOfContactPhoneNumberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Website", DbType="VarChar(500)")]
+	public string Website
+	{
+		get
+		{
+			return this._Website;
+		}
+		set
+		{
+			if ((this._Website != value))
+			{
+				this.OnWebsiteChanging(value);
+				this.SendPropertyChanging();
+				this._Website = value;
+				this.SendPropertyChanged("Website");
+				this.OnWebsiteChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProxyWebsiteURL", DbType="VarChar(500)")]
+	public string ProxyWebsiteURL
+	{
+		get
+		{
+			return this._ProxyWebsiteURL;
+		}
+		set
+		{
+			if ((this._ProxyWebsiteURL != value))
+			{
+				this.OnProxyWebsiteURLChanging(value);
+				this.SendPropertyChanging();
+				this._ProxyWebsiteURL = value;
+				this.SendPropertyChanged("ProxyWebsiteURL");
+				this.OnProxyWebsiteURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PublicPhoneNumber", DbType="VarChar(50)")]
+	public string PublicPhoneNumber
+	{
+		get
+		{
+			return this._PublicPhoneNumber;
+		}
+		set
+		{
+			if ((this._PublicPhoneNumber != value))
+			{
+				this.OnPublicPhoneNumberChanging(value);
+				this.SendPropertyChanging();
+				this._PublicPhoneNumber = value;
+				this.SendPropertyChanged("PublicPhoneNumber");
+				this.OnPublicPhoneNumberChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PublicEmail", DbType="VarChar(500)")]
+	public string PublicEmail
+	{
+		get
+		{
+			return this._PublicEmail;
+		}
+		set
+		{
+			if ((this._PublicEmail != value))
+			{
+				this.OnPublicEmailChanging(value);
+				this.SendPropertyChanging();
+				this._PublicEmail = value;
+				this.SendPropertyChanged("PublicEmail");
+				this.OnPublicEmailChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_YearFounded", DbType="VarChar(4)")]
+	public string YearFounded
+	{
+		get
+		{
+			return this._YearFounded;
+		}
+		set
+		{
+			if ((this._YearFounded != value))
+			{
+				this.OnYearFoundedChanging(value);
+				this.SendPropertyChanging();
+				this._YearFounded = value;
+				this.SendPropertyChanged("YearFounded");
+				this.OnYearFoundedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CoverImage", DbType="VarChar(50)")]
+	public string CoverImage
+	{
+		get
+		{
+			return this._CoverImage;
+		}
+		set
+		{
+			if ((this._CoverImage != value))
+			{
+				this.OnCoverImageChanging(value);
+				this.SendPropertyChanging();
+				this._CoverImage = value;
+				this.SendPropertyChanged("CoverImage");
+				this.OnCoverImageChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EIN", DbType="VarChar(50)")]
+	public string EIN
+	{
+		get
+		{
+			return this._EIN;
+		}
+		set
+		{
+			if ((this._EIN != value))
+			{
+				this.OnEINChanging(value);
+				this.SendPropertyChanging();
+				this._EIN = value;
+				this.SendPropertyChanged("EIN");
+				this.OnEINChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_BlogURL", DbType="VarChar(500)")]
+	public string BlogURL
+	{
+		get
+		{
+			return this._BlogURL;
+		}
+		set
+		{
+			if ((this._BlogURL != value))
+			{
+				this.OnBlogURLChanging(value);
+				this.SendPropertyChanging();
+				this._BlogURL = value;
+				this.SendPropertyChanged("BlogURL");
+				this.OnBlogURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DonationURL", DbType="VarChar(500)")]
+	public string DonationURL
+	{
+		get
+		{
+			return this._DonationURL;
+		}
+		set
+		{
+			if ((this._DonationURL != value))
+			{
+				this.OnDonationURLChanging(value);
+				this.SendPropertyChanging();
+				this._DonationURL = value;
+				this.SendPropertyChanged("DonationURL");
+				this.OnDonationURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerURL", DbType="VarChar(500)")]
+	public string VolunteerURL
+	{
+		get
+		{
+			return this._VolunteerURL;
+		}
+		set
+		{
+			if ((this._VolunteerURL != value))
+			{
+				this.OnVolunteerURLChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerURL = value;
+				this.SendPropertyChanged("VolunteerURL");
+				this.OnVolunteerURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HelpURL", DbType="VarChar(500)")]
+	public string HelpURL
+	{
+		get
+		{
+			return this._HelpURL;
+		}
+		set
+		{
+			if ((this._HelpURL != value))
+			{
+				this.OnHelpURLChanging(value);
+				this.SendPropertyChanging();
+				this._HelpURL = value;
+				this.SendPropertyChanged("HelpURL");
+				this.OnHelpURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsWebsiteActive", DbType="Bit")]
+	public System.Nullable<bool> IsWebsiteActive
+	{
+		get
+		{
+			return this._IsWebsiteActive;
+		}
+		set
+		{
+			if ((this._IsWebsiteActive != value))
+			{
+				this.OnIsWebsiteActiveChanging(value);
+				this.SendPropertyChanging();
+				this._IsWebsiteActive = value;
+				this.SendPropertyChanged("IsWebsiteActive");
+				this.OnIsWebsiteActiveChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RespondToTickets", DbType="Bit")]
+	public System.Nullable<bool> RespondToTickets
+	{
+		get
+		{
+			return this._RespondToTickets;
+		}
+		set
+		{
+			if ((this._RespondToTickets != value))
+			{
+				this.OnRespondToTicketsChanging(value);
+				this.SendPropertyChanging();
+				this._RespondToTickets = value;
+				this.SendPropertyChanged("RespondToTickets");
+				this.OnRespondToTicketsChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HideTeamList", DbType="Bit")]
+	public System.Nullable<bool> HideTeamList
+	{
+		get
+		{
+			return this._HideTeamList;
+		}
+		set
+		{
+			if ((this._HideTeamList != value))
+			{
+				this.OnHideTeamListChanging(value);
+				this.SendPropertyChanging();
+				this._HideTeamList = value;
+				this.SendPropertyChanged("HideTeamList");
+				this.OnHideTeamListChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ShowTeamLogo", DbType="Bit NOT NULL")]
+	public bool ShowTeamLogo
+	{
+		get
+		{
+			return this._ShowTeamLogo;
+		}
+		set
+		{
+			if ((this._ShowTeamLogo != value))
+			{
+				this.OnShowTeamLogoChanging(value);
+				this.SendPropertyChanging();
+				this._ShowTeamLogo = value;
+				this.SendPropertyChanged("ShowTeamLogo");
+				this.OnShowTeamLogoChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EnableTeamMemberVerification", DbType="Bit")]
+	public System.Nullable<bool> EnableTeamMemberVerification
+	{
+		get
+		{
+			return this._EnableTeamMemberVerification;
+		}
+		set
+		{
+			if ((this._EnableTeamMemberVerification != value))
+			{
+				this.OnEnableTeamMemberVerificationChanging(value);
+				this.SendPropertyChanging();
+				this._EnableTeamMemberVerification = value;
+				this.SendPropertyChanged("EnableTeamMemberVerification");
+				this.OnEnableTeamMemberVerificationChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationRebuild", Storage="_OrganizationRebuilds", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationRebuild> OrganizationRebuilds
+	{
+		get
+		{
+			return this._OrganizationRebuilds;
+		}
+		set
+		{
+			this._OrganizationRebuilds.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationProgram", Storage="_OrganizationPrograms", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationProgram> OrganizationPrograms
+	{
+		get
+		{
+			return this._OrganizationPrograms;
+		}
+		set
+		{
+			this._OrganizationPrograms.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_PaymentConfiguration", Storage="_PaymentConfigurations", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<PaymentConfiguration> PaymentConfigurations
+	{
+		get
+		{
+			return this._PaymentConfigurations;
+		}
+		set
+		{
+			this._PaymentConfigurations.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganizationInvite", Storage="_UserOrganizationInvites", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<UserOrganizationInvite> UserOrganizationInvites
+	{
+		get
+		{
+			return this._UserOrganizationInvites;
+		}
+		set
+		{
+			this._UserOrganizationInvites.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_EmailTemplate", Storage="_EmailTemplates", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<EmailTemplate> EmailTemplates
+	{
+		get
+		{
+			return this._EmailTemplates;
+		}
+		set
+		{
+			this._EmailTemplates.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationUserRanking", Storage="_OrganizationUserRankings", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationUserRanking> OrganizationUserRankings
+	{
+		get
+		{
+			return this._OrganizationUserRankings;
+		}
+		set
+		{
+			this._OrganizationUserRankings.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationRankingConfig", Storage="_OrganizationRankingConfigs", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationRankingConfig> OrganizationRankingConfigs
+	{
+		get
+		{
+			return this._OrganizationRankingConfigs;
+		}
+		set
+		{
+			this._OrganizationRankingConfigs.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationHelp", Storage="_OrganizationHelps", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationHelp> OrganizationHelps
+	{
+		get
+		{
+			return this._OrganizationHelps;
+		}
+		set
+		{
+			this._OrganizationHelps.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Waiver", Storage="_Waivers", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<Waiver> Waivers
+	{
+		get
+		{
+			return this._Waivers;
+		}
+		set
+		{
+			this._Waivers.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationOrganization", Storage="_OrganizationOrganizations", ThisKey="OrganizationId", OtherKey="RequestingOrganizationId")]
+	public EntitySet<OrganizationOrganization> OrganizationOrganizations
+	{
+		get
+		{
+			return this._OrganizationOrganizations;
+		}
+		set
+		{
+			this._OrganizationOrganizations.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationOrganization1", Storage="_OrganizationOrganizations1", ThisKey="OrganizationId", OtherKey="AcceptingOrganizationId")]
+	public EntitySet<OrganizationOrganization> OrganizationOrganizations1
+	{
+		get
+		{
+			return this._OrganizationOrganizations1;
+		}
+		set
+		{
+			this._OrganizationOrganizations1.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationLocation", Storage="_OrganizationLocations", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationLocation> OrganizationLocations
+	{
+		get
+		{
+			return this._OrganizationLocations;
+		}
+		set
+		{
+			this._OrganizationLocations.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_UserOrganization", Storage="_UserOrganizations", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<UserOrganization> UserOrganizations
+	{
+		get
+		{
+			return this._UserOrganizations;
+		}
+		set
+		{
+			this._UserOrganizations.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_VideoLink", Storage="_VideoLinks", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<VideoLink> VideoLinks
+	{
+		get
+		{
+			return this._VideoLinks;
+		}
+		set
+		{
+			this._VideoLinks.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEventType", Storage="_OrganizationEventTypes", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationEventType> OrganizationEventTypes
+	{
+		get
+		{
+			return this._OrganizationEventTypes;
+		}
+		set
+		{
+			this._OrganizationEventTypes.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_OrganizationEvent", Storage="_OrganizationEvents", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<OrganizationEvent> OrganizationEvents
+	{
+		get
+		{
+			return this._OrganizationEvents;
+		}
+		set
+		{
+			this._OrganizationEvents.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_ClaimedPosition", Storage="_ClaimedPositions", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<ClaimedPosition> ClaimedPositions
+	{
+		get
+		{
+			return this._ClaimedPositions;
+		}
+		set
+		{
+			this._ClaimedPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Position", Storage="_Positions", ThisKey="OrganizationId", OtherKey="OrganizationId")]
+	public EntitySet<Position> Positions
+	{
+		get
+		{
+			return this._Positions;
+		}
+		set
+		{
+			this._Positions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization", Storage="_aspnet_User", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.Organizations.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.Organizations.Add(this);
+					this._CreatedBy = value.UserId;
+				}
+				else
+				{
+					this._CreatedBy = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Organization1", Storage="_aspnet_User1", ThisKey="OwnerId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User1
+	{
+		get
+		{
+			return this._aspnet_User1.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User1.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User1.Entity = null;
+					previousValue.Organizations1.Remove(this);
+				}
+				this._aspnet_User1.Entity = value;
+				if ((value != null))
+				{
+					value.Organizations1.Add(this);
+					this._OwnerId = value.UserId;
+				}
+				else
+				{
+					this._OwnerId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("aspnet_User1");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_OrganizationRebuilds(OrganizationRebuild entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationRebuilds(OrganizationRebuild entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationPrograms(OrganizationProgram entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationPrograms(OrganizationProgram entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_PaymentConfigurations(PaymentConfiguration entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_PaymentConfigurations(PaymentConfiguration entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_UserOrganizationInvites(UserOrganizationInvite entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_UserOrganizationInvites(UserOrganizationInvite entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_EmailTemplates(EmailTemplate entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_EmailTemplates(EmailTemplate entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationUserRankings(OrganizationUserRanking entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationUserRankings(OrganizationUserRanking entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationRankingConfigs(OrganizationRankingConfig entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationRankingConfigs(OrganizationRankingConfig entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationHelps(OrganizationHelp entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationHelps(OrganizationHelp entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_Waivers(Waiver entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_Waivers(Waiver entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationOrganizations(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationOrganizations(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationOrganizations1(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization1 = this;
+	}
+	
+	private void detach_OrganizationOrganizations1(OrganizationOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization1 = null;
+	}
+	
+	private void attach_OrganizationLocations(OrganizationLocation entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationLocations(OrganizationLocation entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_UserOrganizations(UserOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_UserOrganizations(UserOrganization entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_VideoLinks(VideoLink entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_VideoLinks(VideoLink entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationEventTypes(OrganizationEventType entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationEventTypes(OrganizationEventType entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_OrganizationEvents(OrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_OrganizationEvents(OrganizationEvent entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+	
+	private void attach_Positions(Position entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = this;
+	}
+	
+	private void detach_Positions(Position entity)
+	{
+		this.SendPropertyChanging();
+		entity.Organization = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Position")]
+public partial class Position : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _PositionId;
+	
+	private System.Nullable<System.Guid> _OrganizationId;
+	
+	private string _Name;
+	
+	private string _Description;
+	
+	private string _TrainingText;
+	
+	private string _VideoTrainingURL;
+	
+	private string _CheckListText;
+	
+	private string _PositionSummary;
+	
+	private string _JobDescriptionText;
+	
+	private System.Nullable<decimal> _VolunteerHourlyRatePlaceholder;
+	
+	private System.Nullable<int> _DeploymentStatus;
+	
+	private System.Nullable<bool> _IsRemote;
+	
+	private System.Nullable<bool> _IsDeleted;
+	
+	private System.Nullable<bool> _IsShared;
+	
+	private bool _RequiresTraining;
+	
+	private bool _RequiresDeployment;
+	
+	private bool _RequiresCertification;
+	
+	private System.Nullable<System.Guid> _SupervisorPositionId;
+	
+	private System.Guid _CreatedBy;
+	
+	private System.DateTime _CreatedOn;
+	
+	private EntitySet<ProgramPosition> _ProgramPositions;
+	
+	private EntityRef<Position> _Position2;
+	
+	private EntitySet<OpenPosition> _OpenPositions;
+	
+	private EntityRef<Position> _Position1;
+	
+	private EntityRef<Organization> _Organization;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnPositionIdChanging(System.Guid value);
+    partial void OnPositionIdChanged();
+    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationIdChanged();
+    partial void OnNameChanging(string value);
+    partial void OnNameChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    partial void OnTrainingTextChanging(string value);
+    partial void OnTrainingTextChanged();
+    partial void OnVideoTrainingURLChanging(string value);
+    partial void OnVideoTrainingURLChanged();
+    partial void OnCheckListTextChanging(string value);
+    partial void OnCheckListTextChanged();
+    partial void OnPositionSummaryChanging(string value);
+    partial void OnPositionSummaryChanged();
+    partial void OnJobDescriptionTextChanging(string value);
+    partial void OnJobDescriptionTextChanged();
+    partial void OnVolunteerHourlyRatePlaceholderChanging(System.Nullable<decimal> value);
+    partial void OnVolunteerHourlyRatePlaceholderChanged();
+    partial void OnDeploymentStatusChanging(System.Nullable<int> value);
+    partial void OnDeploymentStatusChanged();
+    partial void OnIsRemoteChanging(System.Nullable<bool> value);
+    partial void OnIsRemoteChanged();
+    partial void OnIsDeletedChanging(System.Nullable<bool> value);
+    partial void OnIsDeletedChanged();
+    partial void OnIsSharedChanging(System.Nullable<bool> value);
+    partial void OnIsSharedChanged();
+    partial void OnRequiresTrainingChanging(bool value);
+    partial void OnRequiresTrainingChanged();
+    partial void OnRequiresDeploymentChanging(bool value);
+    partial void OnRequiresDeploymentChanged();
+    partial void OnRequiresCertificationChanging(bool value);
+    partial void OnRequiresCertificationChanged();
+    partial void OnSupervisorPositionIdChanging(System.Nullable<System.Guid> value);
+    partial void OnSupervisorPositionIdChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    #endregion
+	
+	public Position()
+	{
+		this._ProgramPositions = new EntitySet<ProgramPosition>(new Action<ProgramPosition>(this.attach_ProgramPositions), new Action<ProgramPosition>(this.detach_ProgramPositions));
+		this._Position2 = default(EntityRef<Position>);
+		this._OpenPositions = new EntitySet<OpenPosition>(new Action<OpenPosition>(this.attach_OpenPositions), new Action<OpenPosition>(this.detach_OpenPositions));
+		this._Position1 = default(EntityRef<Position>);
+		this._Organization = default(EntityRef<Organization>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid PositionId
+	{
+		get
+		{
+			return this._PositionId;
+		}
+		set
+		{
+			if ((this._PositionId != value))
+			{
+				if (this._Position1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._PositionId = value;
+				this.SendPropertyChanged("PositionId");
+				this.OnPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				if (this._Organization.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="VarChar(1000) NOT NULL", CanBeNull=false)]
+	public string Name
+	{
+		get
+		{
+			return this._Name;
+		}
+		set
+		{
+			if ((this._Name != value))
+			{
+				this.OnNameChanging(value);
+				this.SendPropertyChanging();
+				this._Name = value;
+				this.SendPropertyChanged("Name");
+				this.OnNameChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TrainingText", DbType="VarChar(MAX)")]
+	public string TrainingText
+	{
+		get
+		{
+			return this._TrainingText;
+		}
+		set
+		{
+			if ((this._TrainingText != value))
+			{
+				this.OnTrainingTextChanging(value);
+				this.SendPropertyChanging();
+				this._TrainingText = value;
+				this.SendPropertyChanged("TrainingText");
+				this.OnTrainingTextChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VideoTrainingURL", DbType="VarChar(5000)")]
+	public string VideoTrainingURL
+	{
+		get
+		{
+			return this._VideoTrainingURL;
+		}
+		set
+		{
+			if ((this._VideoTrainingURL != value))
+			{
+				this.OnVideoTrainingURLChanging(value);
+				this.SendPropertyChanging();
+				this._VideoTrainingURL = value;
+				this.SendPropertyChanged("VideoTrainingURL");
+				this.OnVideoTrainingURLChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CheckListText", DbType="VarChar(MAX)")]
+	public string CheckListText
+	{
+		get
+		{
+			return this._CheckListText;
+		}
+		set
+		{
+			if ((this._CheckListText != value))
+			{
+				this.OnCheckListTextChanging(value);
+				this.SendPropertyChanging();
+				this._CheckListText = value;
+				this.SendPropertyChanged("CheckListText");
+				this.OnCheckListTextChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionSummary", DbType="VarChar(5000)")]
+	public string PositionSummary
+	{
+		get
+		{
+			return this._PositionSummary;
+		}
+		set
+		{
+			if ((this._PositionSummary != value))
+			{
+				this.OnPositionSummaryChanging(value);
+				this.SendPropertyChanging();
+				this._PositionSummary = value;
+				this.SendPropertyChanged("PositionSummary");
+				this.OnPositionSummaryChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JobDescriptionText", DbType="VarChar(MAX)")]
+	public string JobDescriptionText
+	{
+		get
+		{
+			return this._JobDescriptionText;
+		}
+		set
+		{
+			if ((this._JobDescriptionText != value))
+			{
+				this.OnJobDescriptionTextChanging(value);
+				this.SendPropertyChanging();
+				this._JobDescriptionText = value;
+				this.SendPropertyChanged("JobDescriptionText");
+				this.OnJobDescriptionTextChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerHourlyRatePlaceholder", DbType="Money")]
+	public System.Nullable<decimal> VolunteerHourlyRatePlaceholder
+	{
+		get
+		{
+			return this._VolunteerHourlyRatePlaceholder;
+		}
+		set
+		{
+			if ((this._VolunteerHourlyRatePlaceholder != value))
+			{
+				this.OnVolunteerHourlyRatePlaceholderChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerHourlyRatePlaceholder = value;
+				this.SendPropertyChanged("VolunteerHourlyRatePlaceholder");
+				this.OnVolunteerHourlyRatePlaceholderChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeploymentStatus", DbType="Int")]
+	public System.Nullable<int> DeploymentStatus
+	{
+		get
+		{
+			return this._DeploymentStatus;
+		}
+		set
+		{
+			if ((this._DeploymentStatus != value))
+			{
+				this.OnDeploymentStatusChanging(value);
+				this.SendPropertyChanging();
+				this._DeploymentStatus = value;
+				this.SendPropertyChanged("DeploymentStatus");
+				this.OnDeploymentStatusChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRemote", DbType="Bit")]
+	public System.Nullable<bool> IsRemote
+	{
+		get
+		{
+			return this._IsRemote;
+		}
+		set
+		{
+			if ((this._IsRemote != value))
+			{
+				this.OnIsRemoteChanging(value);
+				this.SendPropertyChanging();
+				this._IsRemote = value;
+				this.SendPropertyChanged("IsRemote");
+				this.OnIsRemoteChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit")]
+	public System.Nullable<bool> IsDeleted
+	{
+		get
+		{
+			return this._IsDeleted;
+		}
+		set
+		{
+			if ((this._IsDeleted != value))
+			{
+				this.OnIsDeletedChanging(value);
+				this.SendPropertyChanging();
+				this._IsDeleted = value;
+				this.SendPropertyChanged("IsDeleted");
+				this.OnIsDeletedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsShared", DbType="Bit")]
+	public System.Nullable<bool> IsShared
+	{
+		get
+		{
+			return this._IsShared;
+		}
+		set
+		{
+			if ((this._IsShared != value))
+			{
+				this.OnIsSharedChanging(value);
+				this.SendPropertyChanging();
+				this._IsShared = value;
+				this.SendPropertyChanged("IsShared");
+				this.OnIsSharedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresTraining", DbType="Bit NOT NULL")]
+	public bool RequiresTraining
+	{
+		get
+		{
+			return this._RequiresTraining;
+		}
+		set
+		{
+			if ((this._RequiresTraining != value))
+			{
+				this.OnRequiresTrainingChanging(value);
+				this.SendPropertyChanging();
+				this._RequiresTraining = value;
+				this.SendPropertyChanged("RequiresTraining");
+				this.OnRequiresTrainingChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresDeployment", DbType="Bit NOT NULL")]
+	public bool RequiresDeployment
+	{
+		get
+		{
+			return this._RequiresDeployment;
+		}
+		set
+		{
+			if ((this._RequiresDeployment != value))
+			{
+				this.OnRequiresDeploymentChanging(value);
+				this.SendPropertyChanging();
+				this._RequiresDeployment = value;
+				this.SendPropertyChanged("RequiresDeployment");
+				this.OnRequiresDeploymentChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RequiresCertification", DbType="Bit NOT NULL")]
+	public bool RequiresCertification
+	{
+		get
+		{
+			return this._RequiresCertification;
+		}
+		set
+		{
+			if ((this._RequiresCertification != value))
+			{
+				this.OnRequiresCertificationChanging(value);
+				this.SendPropertyChanging();
+				this._RequiresCertification = value;
+				this.SendPropertyChanged("RequiresCertification");
+				this.OnRequiresCertificationChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SupervisorPositionId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> SupervisorPositionId
+	{
+		get
+		{
+			return this._SupervisorPositionId;
+		}
+		set
+		{
+			if ((this._SupervisorPositionId != value))
+			{
+				this.OnSupervisorPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._SupervisorPositionId = value;
+				this.SendPropertyChanged("SupervisorPositionId");
+				this.OnSupervisorPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_ProgramPosition", Storage="_ProgramPositions", ThisKey="PositionId", OtherKey="PositionId")]
+	public EntitySet<ProgramPosition> ProgramPositions
+	{
+		get
+		{
+			return this._ProgramPositions;
+		}
+		set
+		{
+			this._ProgramPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_Position", Storage="_Position2", ThisKey="PositionId", OtherKey="PositionId", IsUnique=true, IsForeignKey=false)]
+	public Position Position2
+	{
+		get
+		{
+			return this._Position2.Entity;
+		}
+		set
+		{
+			Position previousValue = this._Position2.Entity;
+			if (((previousValue != value) 
+						|| (this._Position2.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Position2.Entity = null;
+					previousValue.Position1 = null;
+				}
+				this._Position2.Entity = value;
+				if ((value != null))
+				{
+					value.Position1 = this;
+				}
+				this.SendPropertyChanged("Position2");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_OrganizationEventPosition", Storage="_OpenPositions", ThisKey="PositionId", OtherKey="PositionId")]
+	public EntitySet<OpenPosition> OpenPositions
+	{
+		get
+		{
+			return this._OpenPositions;
+		}
+		set
+		{
+			this._OpenPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_Position", Storage="_Position1", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
+	public Position Position1
+	{
+		get
+		{
+			return this._Position1.Entity;
+		}
+		set
+		{
+			Position previousValue = this._Position1.Entity;
+			if (((previousValue != value) 
+						|| (this._Position1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Position1.Entity = null;
+					previousValue.Position2 = null;
+				}
+				this._Position1.Entity = value;
+				if ((value != null))
+				{
+					value.Position2 = this;
+					this._PositionId = value.PositionId;
+				}
+				else
+				{
+					this._PositionId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Position1");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Organization_Position", Storage="_Organization", ThisKey="OrganizationId", OtherKey="OrganizationId", IsForeignKey=true)]
+	public Organization Organization
+	{
+		get
+		{
+			return this._Organization.Entity;
+		}
+		set
+		{
+			Organization previousValue = this._Organization.Entity;
+			if (((previousValue != value) 
+						|| (this._Organization.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Organization.Entity = null;
+					previousValue.Positions.Remove(this);
+				}
+				this._Organization.Entity = value;
+				if ((value != null))
+				{
+					value.Positions.Add(this);
+					this._OrganizationId = value.OrganizationId;
+				}
+				else
+				{
+					this._OrganizationId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Organization");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_ProgramPositions(ProgramPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Position = this;
+	}
+	
+	private void detach_ProgramPositions(ProgramPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Position = null;
+	}
+	
+	private void attach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Position = this;
+	}
+	
+	private void detach_OpenPositions(OpenPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.Position = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Timesheet")]
+public partial class Timesheet : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _TimesheetId;
+	
+	private System.Guid _UserId;
+	
+	private System.Nullable<System.Guid> _OrganizationEventId;
+	
+	private System.Nullable<System.Guid> _OrganizationId;
+	
+	private System.Nullable<System.Guid> _UserOrganizationEventId;
+	
+	private System.Nullable<System.Guid> _OrganizationEventPositionId;
+	
+	private System.Nullable<System.Guid> _UserOrganizationEventPositionId;
+	
+	private System.Nullable<System.Guid> _TaskTypeId;
+	
+	private string _Description;
+	
+	private System.Nullable<decimal> _HourlyRate;
+	
+	private string _WorkCompleted;
+	
+	private System.Nullable<System.DateTimeOffset> _TimePunch;
+	
+	private string _TimeZone;
+	
+	private System.Nullable<long> _CreatedAtUnixMs;
+	
+	private System.DateTime _TimeIn;
+	
+	private System.Nullable<System.DateTime> _TimeOut;
+	
+	private bool _Error;
+	
+	private bool _IsDeleted;
+	
+	private System.Nullable<System.DateTime> _CreatedOn;
+	
+	private System.Nullable<System.Guid> _EditedBy;
+	
+	private System.Nullable<System.DateTime> _EditedOn;
+	
+	private System.Nullable<bool> _IsApproved;
+	
+	private System.Nullable<System.Guid> _ApprovedBy;
+	
+	private System.Nullable<System.DateTime> _ApprovedOn;
+	
+	private EntitySet<SurveyTimesheet> _SurveyTimesheets;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<OrganizationEvent> _OrganizationEvent;
+	
+	private EntityRef<TaskType> _TaskType;
+	
+	private EntityRef<ClaimedPosition> _ClaimedPosition;
+	
+	private EntityRef<OpenPosition> _OpenPosition;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnTimesheetIdChanging(System.Guid value);
+    partial void OnTimesheetIdChanged();
+    partial void OnUserIdChanging(System.Guid value);
+    partial void OnUserIdChanged();
+    partial void OnOrganizationEventIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationEventIdChanged();
+    partial void OnOrganizationIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationIdChanged();
+    partial void OnUserOrganizationEventIdChanging(System.Nullable<System.Guid> value);
+    partial void OnUserOrganizationEventIdChanged();
+    partial void OnOrganizationEventPositionIdChanging(System.Nullable<System.Guid> value);
+    partial void OnOrganizationEventPositionIdChanged();
+    partial void OnUserOrganizationEventPositionIdChanging(System.Nullable<System.Guid> value);
+    partial void OnUserOrganizationEventPositionIdChanged();
+    partial void OnTaskTypeIdChanging(System.Nullable<System.Guid> value);
+    partial void OnTaskTypeIdChanged();
+    partial void OnDescriptionChanging(string value);
+    partial void OnDescriptionChanged();
+    partial void OnHourlyRateChanging(System.Nullable<decimal> value);
+    partial void OnHourlyRateChanged();
+    partial void OnWorkCompletedChanging(string value);
+    partial void OnWorkCompletedChanged();
+    partial void OnTimePunchChanging(System.Nullable<System.DateTimeOffset> value);
+    partial void OnTimePunchChanged();
+    partial void OnTimeZoneChanging(string value);
+    partial void OnTimeZoneChanged();
+    partial void OnCreatedAtUnixMsChanging(System.Nullable<long> value);
+    partial void OnCreatedAtUnixMsChanged();
+    partial void OnTimeInChanging(System.DateTime value);
+    partial void OnTimeInChanged();
+    partial void OnTimeOutChanging(System.Nullable<System.DateTime> value);
+    partial void OnTimeOutChanged();
+    partial void OnErrorChanging(bool value);
+    partial void OnErrorChanged();
+    partial void OnIsDeletedChanging(bool value);
+    partial void OnIsDeletedChanged();
+    partial void OnCreatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnCreatedOnChanged();
+    partial void OnEditedByChanging(System.Nullable<System.Guid> value);
+    partial void OnEditedByChanged();
+    partial void OnEditedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnEditedOnChanged();
+    partial void OnIsApprovedChanging(System.Nullable<bool> value);
+    partial void OnIsApprovedChanged();
+    partial void OnApprovedByChanging(System.Nullable<System.Guid> value);
+    partial void OnApprovedByChanged();
+    partial void OnApprovedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnApprovedOnChanged();
+    #endregion
+	
+	public Timesheet()
+	{
+		this._SurveyTimesheets = new EntitySet<SurveyTimesheet>(new Action<SurveyTimesheet>(this.attach_SurveyTimesheets), new Action<SurveyTimesheet>(this.detach_SurveyTimesheets));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._OrganizationEvent = default(EntityRef<OrganizationEvent>);
+		this._TaskType = default(EntityRef<TaskType>);
+		this._ClaimedPosition = default(EntityRef<ClaimedPosition>);
+		this._OpenPosition = default(EntityRef<OpenPosition>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimesheetId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid TimesheetId
+	{
+		get
+		{
+			return this._TimesheetId;
+		}
+		set
+		{
+			if ((this._TimesheetId != value))
+			{
+				this.OnTimesheetIdChanging(value);
+				this.SendPropertyChanging();
+				this._TimesheetId = value;
+				this.SendPropertyChanged("TimesheetId");
+				this.OnTimesheetIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid UserId
+	{
+		get
+		{
+			return this._UserId;
+		}
+		set
+		{
+			if ((this._UserId != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserId = value;
+				this.SendPropertyChanged("UserId");
+				this.OnUserIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationEventId
+	{
+		get
+		{
+			return this._OrganizationEventId;
+		}
+		set
+		{
+			if ((this._OrganizationEventId != value))
+			{
+				if (this._OrganizationEvent.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventId = value;
+				this.SendPropertyChanged("OrganizationEventId");
+				this.OnOrganizationEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationId
+	{
+		get
+		{
+			return this._OrganizationId;
+		}
+		set
+		{
+			if ((this._OrganizationId != value))
+			{
+				this.OnOrganizationIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationId = value;
+				this.SendPropertyChanged("OrganizationId");
+				this.OnOrganizationIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationEventId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> UserOrganizationEventId
+	{
+		get
+		{
+			return this._UserOrganizationEventId;
+		}
+		set
+		{
+			if ((this._UserOrganizationEventId != value))
+			{
+				this.OnUserOrganizationEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserOrganizationEventId = value;
+				this.SendPropertyChanged("UserOrganizationEventId");
+				this.OnUserOrganizationEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> OrganizationEventPositionId
+	{
+		get
+		{
+			return this._OrganizationEventPositionId;
+		}
+		set
+		{
+			if ((this._OrganizationEventPositionId != value))
+			{
+				if (this._OpenPosition.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventPositionId = value;
+				this.SendPropertyChanged("OrganizationEventPositionId");
+				this.OnOrganizationEventPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserOrganizationEventPositionId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> UserOrganizationEventPositionId
+	{
+		get
+		{
+			return this._UserOrganizationEventPositionId;
+		}
+		set
+		{
+			if ((this._UserOrganizationEventPositionId != value))
+			{
+				if (this._ClaimedPosition.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUserOrganizationEventPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._UserOrganizationEventPositionId = value;
+				this.SendPropertyChanged("UserOrganizationEventPositionId");
+				this.OnUserOrganizationEventPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TaskTypeId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> TaskTypeId
+	{
+		get
+		{
+			return this._TaskTypeId;
+		}
+		set
+		{
+			if ((this._TaskTypeId != value))
+			{
+				if (this._TaskType.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnTaskTypeIdChanging(value);
+				this.SendPropertyChanging();
+				this._TaskTypeId = value;
+				this.SendPropertyChanged("TaskTypeId");
+				this.OnTaskTypeIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="VarChar(MAX)")]
+	public string Description
+	{
+		get
+		{
+			return this._Description;
+		}
+		set
+		{
+			if ((this._Description != value))
+			{
+				this.OnDescriptionChanging(value);
+				this.SendPropertyChanging();
+				this._Description = value;
+				this.SendPropertyChanged("Description");
+				this.OnDescriptionChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HourlyRate", DbType="Money")]
+	public System.Nullable<decimal> HourlyRate
+	{
+		get
+		{
+			return this._HourlyRate;
+		}
+		set
+		{
+			if ((this._HourlyRate != value))
+			{
+				this.OnHourlyRateChanging(value);
+				this.SendPropertyChanging();
+				this._HourlyRate = value;
+				this.SendPropertyChanged("HourlyRate");
+				this.OnHourlyRateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_WorkCompleted", DbType="VarChar(MAX)")]
+	public string WorkCompleted
+	{
+		get
+		{
+			return this._WorkCompleted;
+		}
+		set
+		{
+			if ((this._WorkCompleted != value))
+			{
+				this.OnWorkCompletedChanging(value);
+				this.SendPropertyChanging();
+				this._WorkCompleted = value;
+				this.SendPropertyChanged("WorkCompleted");
+				this.OnWorkCompletedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimePunch", DbType="DateTimeOffset")]
+	public System.Nullable<System.DateTimeOffset> TimePunch
+	{
+		get
+		{
+			return this._TimePunch;
+		}
+		set
+		{
+			if ((this._TimePunch != value))
+			{
+				this.OnTimePunchChanging(value);
+				this.SendPropertyChanging();
+				this._TimePunch = value;
+				this.SendPropertyChanged("TimePunch");
+				this.OnTimePunchChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimeZone", DbType="VarChar(100)")]
+	public string TimeZone
+	{
+		get
+		{
+			return this._TimeZone;
+		}
+		set
+		{
+			if ((this._TimeZone != value))
+			{
+				this.OnTimeZoneChanging(value);
+				this.SendPropertyChanging();
+				this._TimeZone = value;
+				this.SendPropertyChanged("TimeZone");
+				this.OnTimeZoneChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAtUnixMs", DbType="BigInt")]
+	public System.Nullable<long> CreatedAtUnixMs
+	{
+		get
+		{
+			return this._CreatedAtUnixMs;
+		}
+		set
+		{
+			if ((this._CreatedAtUnixMs != value))
+			{
+				this.OnCreatedAtUnixMsChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedAtUnixMs = value;
+				this.SendPropertyChanged("CreatedAtUnixMs");
+				this.OnCreatedAtUnixMsChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimeIn", DbType="DateTime NOT NULL")]
+	public System.DateTime TimeIn
+	{
+		get
+		{
+			return this._TimeIn;
+		}
+		set
+		{
+			if ((this._TimeIn != value))
+			{
+				this.OnTimeInChanging(value);
+				this.SendPropertyChanging();
+				this._TimeIn = value;
+				this.SendPropertyChanged("TimeIn");
+				this.OnTimeInChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TimeOut", DbType="DateTime")]
+	public System.Nullable<System.DateTime> TimeOut
+	{
+		get
+		{
+			return this._TimeOut;
+		}
+		set
+		{
+			if ((this._TimeOut != value))
+			{
+				this.OnTimeOutChanging(value);
+				this.SendPropertyChanging();
+				this._TimeOut = value;
+				this.SendPropertyChanged("TimeOut");
+				this.OnTimeOutChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Error", DbType="Bit NOT NULL")]
+	public bool Error
+	{
+		get
+		{
+			return this._Error;
+		}
+		set
+		{
+			if ((this._Error != value))
+			{
+				this.OnErrorChanging(value);
+				this.SendPropertyChanging();
+				this._Error = value;
+				this.SendPropertyChanged("Error");
+				this.OnErrorChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit NOT NULL")]
+	public bool IsDeleted
+	{
+		get
+		{
+			return this._IsDeleted;
+		}
+		set
+		{
+			if ((this._IsDeleted != value))
+			{
+				this.OnIsDeletedChanging(value);
+				this.SendPropertyChanging();
+				this._IsDeleted = value;
+				this.SendPropertyChanged("IsDeleted");
+				this.OnIsDeletedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EditedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> EditedBy
+	{
+		get
+		{
+			return this._EditedBy;
+		}
+		set
+		{
+			if ((this._EditedBy != value))
+			{
+				this.OnEditedByChanging(value);
+				this.SendPropertyChanging();
+				this._EditedBy = value;
+				this.SendPropertyChanged("EditedBy");
+				this.OnEditedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_EditedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> EditedOn
+	{
+		get
+		{
+			return this._EditedOn;
+		}
+		set
+		{
+			if ((this._EditedOn != value))
+			{
+				this.OnEditedOnChanging(value);
+				this.SendPropertyChanging();
+				this._EditedOn = value;
+				this.SendPropertyChanged("EditedOn");
+				this.OnEditedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsApproved", DbType="Bit")]
+	public System.Nullable<bool> IsApproved
+	{
+		get
+		{
+			return this._IsApproved;
+		}
+		set
+		{
+			if ((this._IsApproved != value))
+			{
+				this.OnIsApprovedChanging(value);
+				this.SendPropertyChanging();
+				this._IsApproved = value;
+				this.SendPropertyChanged("IsApproved");
+				this.OnIsApprovedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> ApprovedBy
+	{
+		get
+		{
+			return this._ApprovedBy;
+		}
+		set
+		{
+			if ((this._ApprovedBy != value))
+			{
+				this.OnApprovedByChanging(value);
+				this.SendPropertyChanging();
+				this._ApprovedBy = value;
+				this.SendPropertyChanged("ApprovedBy");
+				this.OnApprovedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ApprovedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> ApprovedOn
+	{
+		get
+		{
+			return this._ApprovedOn;
+		}
+		set
+		{
+			if ((this._ApprovedOn != value))
+			{
+				this.OnApprovedOnChanging(value);
+				this.SendPropertyChanging();
+				this._ApprovedOn = value;
+				this.SendPropertyChanged("ApprovedOn");
+				this.OnApprovedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Timesheet_SurveyTimesheet", Storage="_SurveyTimesheets", ThisKey="TimesheetId", OtherKey="TimesheetId")]
+	public EntitySet<SurveyTimesheet> SurveyTimesheets
+	{
+		get
+		{
+			return this._SurveyTimesheets;
+		}
+		set
+		{
+			this._SurveyTimesheets.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_Timesheet", Storage="_aspnet_User", ThisKey="UserId", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.Timesheets.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.Timesheets.Add(this);
+					this._UserId = value.UserId;
+				}
+				else
+				{
+					this._UserId = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_Timesheet", Storage="_OrganizationEvent", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId", IsForeignKey=true)]
+	public OrganizationEvent OrganizationEvent
+	{
+		get
+		{
+			return this._OrganizationEvent.Entity;
+		}
+		set
+		{
+			OrganizationEvent previousValue = this._OrganizationEvent.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationEvent.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationEvent.Entity = null;
+					previousValue.Timesheets.Remove(this);
+				}
+				this._OrganizationEvent.Entity = value;
+				if ((value != null))
+				{
+					value.Timesheets.Add(this);
+					this._OrganizationEventId = value.OrganizationEventId;
+				}
+				else
+				{
+					this._OrganizationEventId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OrganizationEvent");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="TaskType_Timesheet", Storage="_TaskType", ThisKey="TaskTypeId", OtherKey="TaskTypeId", IsForeignKey=true)]
+	public TaskType TaskType
+	{
+		get
+		{
+			return this._TaskType.Entity;
+		}
+		set
+		{
+			TaskType previousValue = this._TaskType.Entity;
+			if (((previousValue != value) 
+						|| (this._TaskType.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._TaskType.Entity = null;
+					previousValue.Timesheets.Remove(this);
+				}
+				this._TaskType.Entity = value;
+				if ((value != null))
+				{
+					value.Timesheets.Add(this);
+					this._TaskTypeId = value.TaskTypeId;
+				}
+				else
+				{
+					this._TaskTypeId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("TaskType");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="ClaimedPosition_Timesheet", Storage="_ClaimedPosition", ThisKey="UserOrganizationEventPositionId", OtherKey="UserOrganizationEventPositionId", IsForeignKey=true)]
+	public ClaimedPosition ClaimedPosition
+	{
+		get
+		{
+			return this._ClaimedPosition.Entity;
+		}
+		set
+		{
+			ClaimedPosition previousValue = this._ClaimedPosition.Entity;
+			if (((previousValue != value) 
+						|| (this._ClaimedPosition.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._ClaimedPosition.Entity = null;
+					previousValue.Timesheets.Remove(this);
+				}
+				this._ClaimedPosition.Entity = value;
+				if ((value != null))
+				{
+					value.Timesheets.Add(this);
+					this._UserOrganizationEventPositionId = value.UserOrganizationEventPositionId;
+				}
+				else
+				{
+					this._UserOrganizationEventPositionId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("ClaimedPosition");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_Timesheet", Storage="_OpenPosition", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId", IsForeignKey=true)]
+	public OpenPosition OpenPosition
+	{
+		get
+		{
+			return this._OpenPosition.Entity;
+		}
+		set
+		{
+			OpenPosition previousValue = this._OpenPosition.Entity;
+			if (((previousValue != value) 
+						|| (this._OpenPosition.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OpenPosition.Entity = null;
+					previousValue.Timesheets.Remove(this);
+				}
+				this._OpenPosition.Entity = value;
+				if ((value != null))
+				{
+					value.Timesheets.Add(this);
+					this._OrganizationEventPositionId = value.OrganizationEventPositionId;
+				}
+				else
+				{
+					this._OrganizationEventPositionId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("OpenPosition");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_SurveyTimesheets(SurveyTimesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.Timesheet = this;
+	}
+	
+	private void detach_SurveyTimesheets(SurveyTimesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.Timesheet = null;
+	}
+}
+
+[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.OrganizationEventPosition")]
+public partial class OpenPosition : INotifyPropertyChanging, INotifyPropertyChanged
+{
+	
+	private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+	
+	private System.Guid _OrganizationEventPositionId;
+	
+	private System.Guid _OrganizationEventId;
+	
+	private System.Nullable<System.DateTime> _DeploymentDate;
+	
+	private System.Nullable<System.Guid> _ProgramId;
+	
+	private System.Guid _PositionId;
+	
+	private System.Nullable<decimal> _VolunteerHourlyRate;
+	
+	private int _NumberNeeded;
+	
+	private System.Nullable<System.TimeSpan> _ArrivalTime;
+	
+	private System.Nullable<System.TimeSpan> _DepartureTime;
+	
+	private bool _HasDate;
+	
+	private bool _IsRemote;
+	
+	private bool _IsDeleted;
+	
+	private System.DateTime _CreatedOn;
+	
+	private System.Nullable<System.DateTime> _UpdatedOn;
+	
+	private System.Guid _CreatedBy;
+	
+	private System.Nullable<System.Guid> _UpdatedBy;
+	
+	private EntitySet<ClaimedPosition> _ClaimedPositions;
+	
+	private EntitySet<Timesheet> _Timesheets;
+	
+	private EntityRef<aspnet_User> _aspnet_User;
+	
+	private EntityRef<aspnet_User> _aspnet_User1;
+	
+	private EntityRef<OrganizationEvent> _OrganizationEvent;
+	
+	private EntityRef<Position> _Position;
+	
+	private EntityRef<Program> _Program;
+	
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnOrganizationEventPositionIdChanging(System.Guid value);
+    partial void OnOrganizationEventPositionIdChanged();
+    partial void OnOrganizationEventIdChanging(System.Guid value);
+    partial void OnOrganizationEventIdChanged();
+    partial void OnDeploymentDateChanging(System.Nullable<System.DateTime> value);
+    partial void OnDeploymentDateChanged();
+    partial void OnProgramIdChanging(System.Nullable<System.Guid> value);
+    partial void OnProgramIdChanged();
+    partial void OnPositionIdChanging(System.Guid value);
+    partial void OnPositionIdChanged();
+    partial void OnVolunteerHourlyRateChanging(System.Nullable<decimal> value);
+    partial void OnVolunteerHourlyRateChanged();
+    partial void OnNumberNeededChanging(int value);
+    partial void OnNumberNeededChanged();
+    partial void OnArrivalTimeChanging(System.Nullable<System.TimeSpan> value);
+    partial void OnArrivalTimeChanged();
+    partial void OnDepartureTimeChanging(System.Nullable<System.TimeSpan> value);
+    partial void OnDepartureTimeChanged();
+    partial void OnHasDateChanging(bool value);
+    partial void OnHasDateChanged();
+    partial void OnIsRemoteChanging(bool value);
+    partial void OnIsRemoteChanged();
+    partial void OnIsDeletedChanging(bool value);
+    partial void OnIsDeletedChanged();
+    partial void OnCreatedOnChanging(System.DateTime value);
+    partial void OnCreatedOnChanged();
+    partial void OnUpdatedOnChanging(System.Nullable<System.DateTime> value);
+    partial void OnUpdatedOnChanged();
+    partial void OnCreatedByChanging(System.Guid value);
+    partial void OnCreatedByChanged();
+    partial void OnUpdatedByChanging(System.Nullable<System.Guid> value);
+    partial void OnUpdatedByChanged();
+    #endregion
+	
+	public OpenPosition()
+	{
+		this._ClaimedPositions = new EntitySet<ClaimedPosition>(new Action<ClaimedPosition>(this.attach_ClaimedPositions), new Action<ClaimedPosition>(this.detach_ClaimedPositions));
+		this._Timesheets = new EntitySet<Timesheet>(new Action<Timesheet>(this.attach_Timesheets), new Action<Timesheet>(this.detach_Timesheets));
+		this._aspnet_User = default(EntityRef<aspnet_User>);
+		this._aspnet_User1 = default(EntityRef<aspnet_User>);
+		this._OrganizationEvent = default(EntityRef<OrganizationEvent>);
+		this._Position = default(EntityRef<Position>);
+		this._Program = default(EntityRef<Program>);
+		OnCreated();
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventPositionId", DbType="UniqueIdentifier NOT NULL", IsPrimaryKey=true)]
+	public System.Guid OrganizationEventPositionId
+	{
+		get
+		{
+			return this._OrganizationEventPositionId;
+		}
+		set
+		{
+			if ((this._OrganizationEventPositionId != value))
+			{
+				this.OnOrganizationEventPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventPositionId = value;
+				this.SendPropertyChanged("OrganizationEventPositionId");
+				this.OnOrganizationEventPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_OrganizationEventId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid OrganizationEventId
+	{
+		get
+		{
+			return this._OrganizationEventId;
+		}
+		set
+		{
+			if ((this._OrganizationEventId != value))
+			{
+				if (this._OrganizationEvent.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnOrganizationEventIdChanging(value);
+				this.SendPropertyChanging();
+				this._OrganizationEventId = value;
+				this.SendPropertyChanged("OrganizationEventId");
+				this.OnOrganizationEventIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DeploymentDate", DbType="DateTime")]
+	public System.Nullable<System.DateTime> DeploymentDate
+	{
+		get
+		{
+			return this._DeploymentDate;
+		}
+		set
+		{
+			if ((this._DeploymentDate != value))
+			{
+				this.OnDeploymentDateChanging(value);
+				this.SendPropertyChanging();
+				this._DeploymentDate = value;
+				this.SendPropertyChanged("DeploymentDate");
+				this.OnDeploymentDateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProgramId", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> ProgramId
+	{
+		get
+		{
+			return this._ProgramId;
+		}
+		set
+		{
+			if ((this._ProgramId != value))
+			{
+				if (this._Program.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnProgramIdChanging(value);
+				this.SendPropertyChanging();
+				this._ProgramId = value;
+				this.SendPropertyChanged("ProgramId");
+				this.OnProgramIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PositionId", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid PositionId
+	{
+		get
+		{
+			return this._PositionId;
+		}
+		set
+		{
+			if ((this._PositionId != value))
+			{
+				if (this._Position.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnPositionIdChanging(value);
+				this.SendPropertyChanging();
+				this._PositionId = value;
+				this.SendPropertyChanged("PositionId");
+				this.OnPositionIdChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_VolunteerHourlyRate", DbType="Money")]
+	public System.Nullable<decimal> VolunteerHourlyRate
+	{
+		get
+		{
+			return this._VolunteerHourlyRate;
+		}
+		set
+		{
+			if ((this._VolunteerHourlyRate != value))
+			{
+				this.OnVolunteerHourlyRateChanging(value);
+				this.SendPropertyChanging();
+				this._VolunteerHourlyRate = value;
+				this.SendPropertyChanged("VolunteerHourlyRate");
+				this.OnVolunteerHourlyRateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NumberNeeded", DbType="Int NOT NULL")]
+	public int NumberNeeded
+	{
+		get
+		{
+			return this._NumberNeeded;
+		}
+		set
+		{
+			if ((this._NumberNeeded != value))
+			{
+				this.OnNumberNeededChanging(value);
+				this.SendPropertyChanging();
+				this._NumberNeeded = value;
+				this.SendPropertyChanged("NumberNeeded");
+				this.OnNumberNeededChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ArrivalTime", DbType="Time")]
+	public System.Nullable<System.TimeSpan> ArrivalTime
+	{
+		get
+		{
+			return this._ArrivalTime;
+		}
+		set
+		{
+			if ((this._ArrivalTime != value))
+			{
+				this.OnArrivalTimeChanging(value);
+				this.SendPropertyChanging();
+				this._ArrivalTime = value;
+				this.SendPropertyChanged("ArrivalTime");
+				this.OnArrivalTimeChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DepartureTime", DbType="Time")]
+	public System.Nullable<System.TimeSpan> DepartureTime
+	{
+		get
+		{
+			return this._DepartureTime;
+		}
+		set
+		{
+			if ((this._DepartureTime != value))
+			{
+				this.OnDepartureTimeChanging(value);
+				this.SendPropertyChanging();
+				this._DepartureTime = value;
+				this.SendPropertyChanged("DepartureTime");
+				this.OnDepartureTimeChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_HasDate", DbType="Bit NOT NULL")]
+	public bool HasDate
+	{
+		get
+		{
+			return this._HasDate;
+		}
+		set
+		{
+			if ((this._HasDate != value))
+			{
+				this.OnHasDateChanging(value);
+				this.SendPropertyChanging();
+				this._HasDate = value;
+				this.SendPropertyChanged("HasDate");
+				this.OnHasDateChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRemote", DbType="Bit NOT NULL")]
+	public bool IsRemote
+	{
+		get
+		{
+			return this._IsRemote;
+		}
+		set
+		{
+			if ((this._IsRemote != value))
+			{
+				this.OnIsRemoteChanging(value);
+				this.SendPropertyChanging();
+				this._IsRemote = value;
+				this.SendPropertyChanged("IsRemote");
+				this.OnIsRemoteChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsDeleted", DbType="Bit NOT NULL")]
+	public bool IsDeleted
+	{
+		get
+		{
+			return this._IsDeleted;
+		}
+		set
+		{
+			if ((this._IsDeleted != value))
+			{
+				this.OnIsDeletedChanging(value);
+				this.SendPropertyChanging();
+				this._IsDeleted = value;
+				this.SendPropertyChanged("IsDeleted");
+				this.OnIsDeletedChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedOn", DbType="DateTime NOT NULL")]
+	public System.DateTime CreatedOn
+	{
+		get
+		{
+			return this._CreatedOn;
+		}
+		set
+		{
+			if ((this._CreatedOn != value))
+			{
+				this.OnCreatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedOn = value;
+				this.SendPropertyChanged("CreatedOn");
+				this.OnCreatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedOn", DbType="DateTime")]
+	public System.Nullable<System.DateTime> UpdatedOn
+	{
+		get
+		{
+			return this._UpdatedOn;
+		}
+		set
+		{
+			if ((this._UpdatedOn != value))
+			{
+				this.OnUpdatedOnChanging(value);
+				this.SendPropertyChanging();
+				this._UpdatedOn = value;
+				this.SendPropertyChanged("UpdatedOn");
+				this.OnUpdatedOnChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedBy", DbType="UniqueIdentifier NOT NULL")]
+	public System.Guid CreatedBy
+	{
+		get
+		{
+			return this._CreatedBy;
+		}
+		set
+		{
+			if ((this._CreatedBy != value))
+			{
+				if (this._aspnet_User.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnCreatedByChanging(value);
+				this.SendPropertyChanging();
+				this._CreatedBy = value;
+				this.SendPropertyChanged("CreatedBy");
+				this.OnCreatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedBy", DbType="UniqueIdentifier")]
+	public System.Nullable<System.Guid> UpdatedBy
+	{
+		get
+		{
+			return this._UpdatedBy;
+		}
+		set
+		{
+			if ((this._UpdatedBy != value))
+			{
+				if (this._aspnet_User1.HasLoadedOrAssignedValue)
+				{
+					throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+				}
+				this.OnUpdatedByChanging(value);
+				this.SendPropertyChanging();
+				this._UpdatedBy = value;
+				this.SendPropertyChanged("UpdatedBy");
+				this.OnUpdatedByChanged();
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_ClaimedPosition", Storage="_ClaimedPositions", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId")]
+	public EntitySet<ClaimedPosition> ClaimedPositions
+	{
+		get
+		{
+			return this._ClaimedPositions;
+		}
+		set
+		{
+			this._ClaimedPositions.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEventPosition_Timesheet", Storage="_Timesheets", ThisKey="OrganizationEventPositionId", OtherKey="OrganizationEventPositionId")]
+	public EntitySet<Timesheet> Timesheets
+	{
+		get
+		{
+			return this._Timesheets;
+		}
+		set
+		{
+			this._Timesheets.Assign(value);
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition", Storage="_aspnet_User", ThisKey="CreatedBy", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User
+	{
+		get
+		{
+			return this._aspnet_User.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User.Entity = null;
+					previousValue.OrganizationEventPositions.Remove(this);
+				}
+				this._aspnet_User.Entity = value;
+				if ((value != null))
+				{
+					value.OrganizationEventPositions.Add(this);
+					this._CreatedBy = value.UserId;
+				}
+				else
+				{
+					this._CreatedBy = default(System.Guid);
+				}
+				this.SendPropertyChanged("aspnet_User");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="aspnet_User_OrganizationEventPosition1", Storage="_aspnet_User1", ThisKey="UpdatedBy", OtherKey="UserId", IsForeignKey=true)]
+	public aspnet_User aspnet_User1
+	{
+		get
+		{
+			return this._aspnet_User1.Entity;
+		}
+		set
+		{
+			aspnet_User previousValue = this._aspnet_User1.Entity;
+			if (((previousValue != value) 
+						|| (this._aspnet_User1.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._aspnet_User1.Entity = null;
+					previousValue.OpenPositions.Remove(this);
+				}
+				this._aspnet_User1.Entity = value;
+				if ((value != null))
+				{
+					value.OpenPositions.Add(this);
+					this._UpdatedBy = value.UserId;
+				}
+				else
+				{
+					this._UpdatedBy = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("aspnet_User1");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="OrganizationEvent_OrganizationEventPosition", Storage="_OrganizationEvent", ThisKey="OrganizationEventId", OtherKey="OrganizationEventId", IsForeignKey=true)]
+	public OrganizationEvent OrganizationEvent
+	{
+		get
+		{
+			return this._OrganizationEvent.Entity;
+		}
+		set
+		{
+			OrganizationEvent previousValue = this._OrganizationEvent.Entity;
+			if (((previousValue != value) 
+						|| (this._OrganizationEvent.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._OrganizationEvent.Entity = null;
+					previousValue.OpenPositions.Remove(this);
+				}
+				this._OrganizationEvent.Entity = value;
+				if ((value != null))
+				{
+					value.OpenPositions.Add(this);
+					this._OrganizationEventId = value.OrganizationEventId;
+				}
+				else
+				{
+					this._OrganizationEventId = default(System.Guid);
+				}
+				this.SendPropertyChanged("OrganizationEvent");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Position_OrganizationEventPosition", Storage="_Position", ThisKey="PositionId", OtherKey="PositionId", IsForeignKey=true)]
+	public Position Position
+	{
+		get
+		{
+			return this._Position.Entity;
+		}
+		set
+		{
+			Position previousValue = this._Position.Entity;
+			if (((previousValue != value) 
+						|| (this._Position.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Position.Entity = null;
+					previousValue.OpenPositions.Remove(this);
+				}
+				this._Position.Entity = value;
+				if ((value != null))
+				{
+					value.OpenPositions.Add(this);
+					this._PositionId = value.PositionId;
+				}
+				else
+				{
+					this._PositionId = default(System.Guid);
+				}
+				this.SendPropertyChanged("Position");
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Program_OrganizationEventPosition", Storage="_Program", ThisKey="ProgramId", OtherKey="ProgramId", IsForeignKey=true)]
+	public Program Program
+	{
+		get
+		{
+			return this._Program.Entity;
+		}
+		set
+		{
+			Program previousValue = this._Program.Entity;
+			if (((previousValue != value) 
+						|| (this._Program.HasLoadedOrAssignedValue == false)))
+			{
+				this.SendPropertyChanging();
+				if ((previousValue != null))
+				{
+					this._Program.Entity = null;
+					previousValue.OpenPositions.Remove(this);
+				}
+				this._Program.Entity = value;
+				if ((value != null))
+				{
+					value.OpenPositions.Add(this);
+					this._ProgramId = value.ProgramId;
+				}
+				else
+				{
+					this._ProgramId = default(Nullable<System.Guid>);
+				}
+				this.SendPropertyChanged("Program");
+			}
+		}
+	}
+	
+	public event PropertyChangingEventHandler PropertyChanging;
+	
+	public event PropertyChangedEventHandler PropertyChanged;
+	
+	protected virtual void SendPropertyChanging()
+	{
+		if ((this.PropertyChanging != null))
+		{
+			this.PropertyChanging(this, emptyChangingEventArgs);
+		}
+	}
+	
+	protected virtual void SendPropertyChanged(String propertyName)
+	{
+		if ((this.PropertyChanged != null))
+		{
+			this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+		}
+	}
+	
+	private void attach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OpenPosition = this;
+	}
+	
+	private void detach_ClaimedPositions(ClaimedPosition entity)
+	{
+		this.SendPropertyChanging();
+		entity.OpenPosition = null;
+	}
+	
+	private void attach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.OpenPosition = this;
+	}
+	
+	private void detach_Timesheets(Timesheet entity)
+	{
+		this.SendPropertyChanging();
+		entity.OpenPosition = null;
+	}
+}
+
 public partial class GetGeoJsonByDisasterForCleanupMapResult
 {
 	
@@ -51389,32 +56150,6 @@ public partial class GetGeoJsonByDisasterForAgencyMapResult
 	private string _Column1;
 	
 	public GetGeoJsonByDisasterForAgencyMapResult()
-	{
-	}
-	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="NVarChar(MAX)")]
-	public string Column1
-	{
-		get
-		{
-			return this._Column1;
-		}
-		set
-		{
-			if ((this._Column1 != value))
-			{
-				this._Column1 = value;
-			}
-		}
-	}
-}
-
-public partial class GetTotalHoursByCauseResult
-{
-	
-	private string _Column1;
-	
-	public GetTotalHoursByCauseResult()
 	{
 	}
 	
@@ -51631,6 +56366,32 @@ public partial class GetDisasterLocationsByCountysResult
 	}
 }
 
+public partial class GetGeoJsonByDisasterResult
+{
+	
+	private string _Column1;
+	
+	public GetGeoJsonByDisasterResult()
+	{
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="NVarChar(MAX)")]
+	public string Column1
+	{
+		get
+		{
+			return this._Column1;
+		}
+		set
+		{
+			if ((this._Column1 != value))
+			{
+				this._Column1 = value;
+			}
+		}
+	}
+}
+
 public partial class MapStabilityLocationsResult
 {
 	
@@ -51657,27 +56418,161 @@ public partial class MapStabilityLocationsResult
 	}
 }
 
-public partial class GetGeoJsonByDisasterResult
+public partial class GetTotalHoursByCauseResult
 {
 	
-	private string _Column1;
+	private System.Nullable<decimal> _TotalHours;
 	
-	public GetGeoJsonByDisasterResult()
+	private System.Nullable<decimal> _TotalValue;
+	
+	private System.Nullable<int> _NumberOfUsers;
+	
+	private System.Nullable<int> _TotalDaysWithEntries;
+	
+	public GetTotalHoursByCauseResult()
 	{
 	}
 	
-	[global::System.Data.Linq.Mapping.ColumnAttribute(Name="", Storage="_Column1", DbType="NVarChar(MAX)")]
-	public string Column1
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalHours", DbType="Decimal(18,2)")]
+	public System.Nullable<decimal> TotalHours
 	{
 		get
 		{
-			return this._Column1;
+			return this._TotalHours;
 		}
 		set
 		{
-			if ((this._Column1 != value))
+			if ((this._TotalHours != value))
 			{
-				this._Column1 = value;
+				this._TotalHours = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalValue", DbType="Decimal(18,2)")]
+	public System.Nullable<decimal> TotalValue
+	{
+		get
+		{
+			return this._TotalValue;
+		}
+		set
+		{
+			if ((this._TotalValue != value))
+			{
+				this._TotalValue = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NumberOfUsers", DbType="Int")]
+	public System.Nullable<int> NumberOfUsers
+	{
+		get
+		{
+			return this._NumberOfUsers;
+		}
+		set
+		{
+			if ((this._NumberOfUsers != value))
+			{
+				this._NumberOfUsers = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalDaysWithEntries", DbType="Int")]
+	public System.Nullable<int> TotalDaysWithEntries
+	{
+		get
+		{
+			return this._TotalDaysWithEntries;
+		}
+		set
+		{
+			if ((this._TotalDaysWithEntries != value))
+			{
+				this._TotalDaysWithEntries = value;
+			}
+		}
+	}
+}
+
+public partial class GetTotalHoursByOrganizationResult
+{
+	
+	private System.Nullable<decimal> _TotalHours;
+	
+	private System.Nullable<decimal> _TotalValue;
+	
+	private System.Nullable<int> _NumberOfUsers;
+	
+	private System.Nullable<int> _TotalDaysWithEntries;
+	
+	public GetTotalHoursByOrganizationResult()
+	{
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalHours", DbType="Decimal(18,2)")]
+	public System.Nullable<decimal> TotalHours
+	{
+		get
+		{
+			return this._TotalHours;
+		}
+		set
+		{
+			if ((this._TotalHours != value))
+			{
+				this._TotalHours = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalValue", DbType="Decimal(18,2)")]
+	public System.Nullable<decimal> TotalValue
+	{
+		get
+		{
+			return this._TotalValue;
+		}
+		set
+		{
+			if ((this._TotalValue != value))
+			{
+				this._TotalValue = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NumberOfUsers", DbType="Int")]
+	public System.Nullable<int> NumberOfUsers
+	{
+		get
+		{
+			return this._NumberOfUsers;
+		}
+		set
+		{
+			if ((this._NumberOfUsers != value))
+			{
+				this._NumberOfUsers = value;
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TotalDaysWithEntries", DbType="Int")]
+	public System.Nullable<int> TotalDaysWithEntries
+	{
+		get
+		{
+			return this._TotalDaysWithEntries;
+		}
+		set
+		{
+			if ((this._TotalDaysWithEntries != value))
+			{
+				this._TotalDaysWithEntries = value;
 			}
 		}
 	}

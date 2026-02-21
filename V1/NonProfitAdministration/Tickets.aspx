@@ -1,34 +1,412 @@
-﻿<%@ Page Title="" Language="C#" MasterPageFile="~/V1/MasterPages/Homer.master" AutoEventWireup="true" CodeFile="Tickets.aspx.cs" Inherits="V1_NonProfitAdministration_Tickets" %>
-<%@ Register Src="~/V1/UserControls/TeamNavigation.ascx" TagPrefix="uc1" TagName="TeamNavigation" %>
-<%@ Register Src="~/V1/UserControls/TeamHeader.ascx" TagPrefix="uc1" TagName="TeamHeader" %>
-<%@ MasterType VirtualPath="~/V1/MasterPages/Homer.master"%>
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/V1/MasterPages/1-Column-Narrow.master" AutoEventWireup="true" CodeFile="Tickets.aspx.cs" Inherits="V1_NonProfitAdministration_Tickets" %>
+<%@ MasterType VirtualPath="~/V1/MasterPages/1-Column-Narrow.master" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" Runat="Server">
+	<link rel="stylesheet" href="/V1/Scripts/map-icons-master/dist/css/map-icons.css" />
+
+	<style>
+		.member-panel-body{
+			padding:0px !important;
+		}
+		.p-0
+		{
+			padding:0px !important;
+		}
+		.p-l-0
+		{
+			padding-left:0px !important;
+		}
+		.p-r-0
+		{
+			padding-right:0px !important;
+		}
+		.hbuilt, .panel-body
+		{
+			border:0px !important;
+			border-right:1px solid #eaeaea !important;
+		}
+
+       /* Set the size of the div element that contains the map */
+      #map {
+        height: 600px;  /* The height is 400 pixels */
+        width: 100%;  /* The width is the width of the web page */
+       }
+
+	   .map-icon-label .map-icon {
+			font-size: 24px;
+			color: #FFFFFF;
+			line-height: 48px;
+			text-align: center;
+			white-space: nowrap;
+		}
+	   a{
+		   outline:none !important;
+		   border: none !important;
+		}
+	</style>
+	<script>
+
+		$(document).ready(function () {
+			$(function () {
+
+				// Initialize Example 2
+				$('#survivorTable').footable();
+			});
+
+			<%=preselectedDisasterJQuery%>
+
+			$("#disasterEvent.dropdown-menu li").click(function () {
+				e.preventDefault(); // Prevent scrolling to top
+				var urlFriendlyName = $(this).attr('urlName');
+				window.location.replace(urlFriendlyName);
+			});
+
+
+			$(function () {
+
+				/**
+				 * Flot charts data and options
+				 */
+				var data1 = [[0, 55], [1, 48], [2, 40], [3, 36], [4, 40], [5, 60], [6, 50], [7, 51]];
+				var data2 = [[0, 56], [1, 49], [2, 41], [3, 38], [4, 46], [5, 67], [6, 57], [7, 59]];
+
+				var chartUsersOptions = {
+					series: {
+						splines: {
+							show: true,
+							tension: 0.4,
+							lineWidth: 1,
+							fill: 0.4
+						},
+					},
+					grid: {
+						tickColor: "#f0f0f0",
+						borderWidth: 1,
+						borderColor: 'f0f0f0',
+						color: '#6a6c6f'
+					},
+					colors: ["#62cb31", "#efefef"],
+				};
+
+				$.plot($("#flot-line-chart"), [data1, data2], chartUsersOptions);
+			});
+			initMap();
+		});
+
+		var map;
+
+		function initMap() {
+
+			var infowindow = new google.maps.InfoWindow();
+
+			map = new google.maps.Map(document.getElementById('map'), {
+				zoom: <%=zoom%>,
+				center: { lat: <%=latitude%>, lng: <%=longitude%> },
+				styles: [{ "stylers": [{ "saturation": -11 }] }]
+			});
+
+			map.data.setStyle(function (feature) {
+				return {
+					icon: feature.getProperty('icon')
+				};
+			});
+
+			var labels = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+			var labelIndex = 0;
+
+			map.data.loadGeoJson('<%=host%>/V1/Handlers/GetGeoJsonByDisasterForAgencyMap.ashx?eventId=<%=eventId%>', null, function (features) { });
+
+			map.data.addListener('click', function (event) {
+				var feat = event.feature;
+				var html = "<div class='hpanel m-xs hgreen'><div class='panel-body m-xs'><div class='col-sm-6' style='width:200px;'>"
+					+ "<b>" + feat.getProperty('FullName') + "</b></br>"
+					+ "<b><i>" + feat.getProperty('Sentence') + " " + feat.getProperty('Housing') + "</i></b></br></br>"
+					+ feat.getProperty('Address') + "</br>"
+					+ feat.getProperty('City') + "</br>"
+					+ feat.getProperty('State') + " " + feat.getProperty('Zip') + " (" + feat.getProperty('County') + "</br></br>"
+					+ "<a style='border:none;' href='/case/" + feat.getProperty(' ProfileNumber') + "/" + feat.getProperty('FullName') + "' target = '_blank' > View Details</a >"
+					+ "</div><div class='col-sm-6' style='width:100px;'>" + feat.getProperty('Note').replace("u003cpu003e", "").replace("u003c/pu003e", "") + "</div></div></div>";
+
+				infowindow.setContent(html);
+				infowindow.setPosition(event.latLng);
+				infowindow.setOptions({ pixelOffset: new google.maps.Size(0, -34) });
+				infowindow.open(map);
+			});
+		}
+		function unicodeToChar(text) {
+			return text.replace(/\\u[\dA-F]{4}/gi,
+				function (match) {
+					return String.fromCharCode(parseInt(match.replace(/\\u/g, ''), 16));
+				});
+		}
+		function removeTags(str) {
+			if ((str === null) || (str === ''))
+				return false;
+			else
+				str = str.toString();
+
+			// Regular expression to identify HTML tags in 
+			// the input string. Replacing the identified 
+			// HTML tag with a null string.
+			return str.replace(/(<([^>]+)>)/ig, '');
+		}
+	</script>
+	<script src="https://maps.googleapis.com/maps/api/js?key=<%=mapApiKey%>"></script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+	<asp:HiddenField runat="server" id="hidEventId"></asp:HiddenField>
 
-	<uc1:TeamHeader runat="server" ID="ucTeamHeader" />
 
-	<div class="content">
+	<div class="content p-0">
         <div class="row">
-            <div class="col-md-3">
-				<uc1:TeamNavigation runat="server" ID="ucTeamNavigation" />
-            </div>
-            <div class="col-md-9">
-					<!--PAGE HEADER-->
+            <div class="col-md-8 p-r-0">
                 <div class="hpanel ">
                     <div class="panel-heading hbuilt">
                         <div class="font-normal">
-							<h4 class="m-b-none"><i class="fa fa-clipboard text-danger"></i> Tickets</h4>
-							<small class="text-muted">Tickets that you have accepted.</small>
+							<h4 class="m-b-none"><i class="fa fa-map text-default"></i> Help Ticket Request Map</h4>
+							<small class="text-muted"></small>
                         </div>
                     </div>
-					<!--PAGE CONTENT-->
-					<div class="panel-body">
+					<div class="panel-body p-0">
+						<div id="map"></div>
 					</div>
-					<!--PAGE FOOTER-->
                 </div>
             </div>
+			<div class="col-md-4 p-l-0">
+				<div class="hpanel">
+					<div class="panel-heading hbuilt">
+						<h4 class="m-b-none"><i class="fa fa-clipboard text-danger"></i> Tickets</h4>
+						<small class="text-muted">Tickets that you have accepted.</small>
+					</div>
+
+					<div class="panel-body">
+						<div id="divAddSurvivorButton" runat="server" visible="false" class="text-center m-b-md">
+							<h5>No survivors yet.</h5>
+							Click here to start helping someone affected by disaster.<br />
+							<a class="btn btn-sm btn-primary m-t-xs" href="AddCase.aspx">Add Survivor</a>
+						</div>
+
+						<div id="divSurvivorList" runat="server" visible="false">
+							<input type="text" class="form-control input-sm m-b-md" id="filter" placeholder="Search tickets..." />
+
+							<div class="panel-group" id="accordionSurvivors">
+								<asp:Repeater ID="rpSurvivorListTable" OnItemDataBound="rpSurvivorListTable_ItemDataBound" runat="server">
+									<ItemTemplate>
+										<div class="panel panel-default">
+											<div class="panel-heading">
+												<h5 class="panel-title">
+													<a data-toggle="collapse" data-parent="#accordionSurvivors" href='<%# "#collapse_" + Container.ItemIndex %>'>
+														Ticket #<asp:Literal ID="litProfileNumber" runat="server" />
+													</a>
+												</h5>
+											</div>
+											<div id='<%# "collapse_" + Container.ItemIndex %>' class="panel-collapse collapse">
+												<div class="panel-body">
+													<p><strong>Name:</strong> <asp:HyperLink ID="hypName" runat="server" /></p>
+													<p><strong>Address:</strong> <asp:HyperLink ID="hypAddress" runat="server" /></p>
+													<p><strong>Phone:</strong> <asp:HyperLink ID="hypPhone" runat="server" /></p>
+													<p><strong>Email:</strong> <asp:HyperLink ID="hypEmailAddress" runat="server" /></p>
+													<p><strong>Living Situation:</strong> <asp:Literal ID="litLivingSituation" runat="server" /></p>
+													<p><strong>Qualifiers:</strong> <asp:Literal ID="litSurvivorQualifiers" runat="server" /></p>
+													<p><strong>Recovery Stage:</strong> <asp:Literal ID="litRecoveryStage" runat="server" /></p>
+													<p><strong>Note:</strong> <asp:Literal ID="litNote" runat="server" /></p>
+													<p><strong>Added By:</strong> <asp:Literal ID="litAddedBy" runat="server" /></p>
+												</div>
+											</div>
+										</div>
+									</ItemTemplate>
+								</asp:Repeater>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
         </div>
+
+		
+		<div class="row">
+			<div class="col-lg-12">
+				<div class="hpanel">
+					<div class="panel-heading">
+						<div class="panel-tools">
+							<a class="showhide"><i class="fa fa-chevron-up"></i></a>
+							<a class="closebox"><i class="fa fa-times"></i></a>
+						</div>
+						Dashboard information and statistics
+					</div>
+					<div class="panel-body">
+						<div class="row">
+							<div class="col-md-2 text-center">
+								<div class="small">
+									<i class="fa fa-clock-o"></i> Hurricane Ida (<asp:Literal ID="litEventDate3" runat="server"></asp:Literal>)
+								</div>
+								<div>
+									<h1 class="font-extra-bold m-t-xl m-b-xs">
+										<asp:Literal ID="litEventTimeLapse" runat="server"></asp:Literal>
+									</h1>
+									<small><asp:Literal ID="litEventActive" runat="server"></asp:Literal></small>
+								</div>
+								<div class="small m-t-xl">
+									<i class="fa fa-clock-o"></i> Last update 
+								</div>
+							</div>
+							<div class="col-md-2 text-center">
+								<div class="small">
+									<i class="fa fa-bolt"></i> Total Cases
+								</div>
+								<div>
+									<h1 class="font-extra-bold m-t-xl m-b-xs">
+										<asp:Literal ID="litTotalCases" runat="server"></asp:Literal>
+									</h1>
+								</div>
+								<div class="small m-t-xl">
+									<i class="fa fa-clock-o"></i> Data since <asp:Literal ID="litEventDate1" runat="server"></asp:Literal>
+								</div>
+							</div>
+							<div class="col-md-2 text-center">
+								<div class="small">
+									<i class="fa fa-bolt"></i> Critical Cases
+								</div>
+								<div>
+									<h1 class="font-extra-bold m-t-xl m-b-xs">
+										<asp:Literal ID="litCriticalCases" runat="server"></asp:Literal>
+									</h1>
+									<small>Individuals who are homeless or living in a tent, car, shelter or damanged home.</small>
+								</div>
+								<div class="small m-t-xl">
+									<i class="fa fa-clock-o"></i> Data since <asp:Literal ID="litEventDate2" runat="server"></asp:Literal>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="text-center small">
+									<i class="fa fa-laptop"></i> Client Intake Trends by Month
+								</div>
+								<div class="flot-chart" style="height: 160px">
+									<div class="flot-chart-content" id="flot-line-chart"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="panel-footer">
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-lg-3">
+				<div class="hpanel">
+					<div class="panel-body text-center h-200">
+						<i class="pe-7s-compass fa-4x"></i>
+						 <h1 class="font-extra-bold no-margins">36 Agencies</h1>
+						<small>Total responding non-profts and NGO's</small>
+					</div>
+					<div class="panel-footer">
+						2 new agencies today. 4 new agencies this week. 
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-3">
+				<div class="hpanel stats">
+					<div class="panel-body h-200">
+						<div class="stats-title pull-left">
+							<h4>Impacted Homes</h4>
+						</div>
+						<div class="stats-icon pull-right">
+							<i class="pe-7s-home fa-4x"></i>
+						</div>
+						<div class="m-t-xl">
+							<h1 class="text-warning font-extra-bold">14,431</h1>
+							<span class="font-bold no-margins">
+								FEMA REPORTED
+							</span>
+							<br/>
+							<small>
+								Last update provided via the regional VOAD call.
+							</small>
+						</div>
+					</div>
+					<div class="panel-footer">
+						56 homes reported today. 372 homes reported this week. 
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-3">
+				<div class="hpanel stats">
+					<div class="panel-body h-200">
+						<div class="stats-title pull-left">
+							<h4>Recovery Progress</h4>
+						</div>
+						<div class="stats-icon pull-right">
+							<i class="pe-7s-share fa-4x"></i>
+						</div>
+						<div class="m-t-xl">
+							<h3 class="m-b-xs">210</h3>
+							<span class="font-bold no-margins">
+								Case Updates
+							</span>
+							<div class="progress m-t-xs full progress-small">
+								<div style="width: 55%" aria-valuemax="100" aria-valuemin="0" aria-valuenow="55"
+										role="progressbar" class=" progress-bar progress-bar-success">
+									<span class="sr-only">35% Complete (success)</span>
+								</div>
+							</div>
+							<div class="row">
+								<div class="col-xs-6">
+									<small class="stats-label">Open Cases</small>
+									<h4>871</h4>
+								</div>
+
+								<div class="col-xs-6">
+									<small class="stats-label">Closed Cases</small>
+									<h4>766</h4>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="panel-footer">
+						This is standard panel footer
+					</div>
+				</div>
+			</div>
+			<div class="col-lg-3">
+				<div class="hpanel stats">
+					<div class="panel-body h-200">
+						<div class="stats-title pull-left">
+							<h4>Resources Identified</h4>
+						</div>
+						<div class="stats-icon pull-right">
+							<i class="pe-7s-help2 fa-4x"></i>
+						</div>
+						<div class="clearfix"></div>
+						<div class="flot-chart">
+							<div class="flot-chart-content" id="flot-income-chart"></div>
+						</div>
+						<div class="m-t-xs">
+
+							<div class="row">
+								<div class="col-xs-5">
+									<small class="stat-label">Today</small>
+									<h4>$230,00 </h4>
+								</div>
+								<div class="col-xs-7">
+									<small class="stat-label">Last week</small>
+									<h4>$7 980,60 <i class="fa fa-level-up text-success"></i></h4>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="panel-footer">
+						This is standard panel footer
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row h-600"></div>
+		<script src="/V1/Scripts/map-icons-master/dist/js/map-icons.js"></script>
+
+
+
+
+
     </div>
 </asp:Content>

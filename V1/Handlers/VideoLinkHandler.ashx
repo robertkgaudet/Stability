@@ -4,14 +4,14 @@ using System.Linq;
 using System.Web;
 using System.Web.Script.Serialization;
 
-	public class VideoLinkHandler : IHttpHandler
+public class VideoLinkHandler : IHttpHandler
 
-	{public void ProcessRequest(HttpContext context)
+{public void ProcessRequest(HttpContext context)
 	{
 		string method = context.Request.HttpMethod;
-        string programId = context.Request["programId"];
-        using (var db = new CrowdReliefDBDataContext()) // Replace with your DataContext name.
-        {
+		string programId = context.Request["programId"];
+		using (var db = new CrowdReliefDBDataContext()) // Replace with your DataContext name.
+		{
 
 			if (method == "POST" && context.Request["method"] == "DELETE")
 			{
@@ -33,87 +33,92 @@ using System.Web.Script.Serialization;
 		}
 	}
 
-    private void HandleGetRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
-    {
-        var links = db.ProgramVideoLinks
-            .Where(pvl => pvl.ProgramId == new Guid(programId))
-            .Select(pvl => new
-            {
-                pvl.VideoLink.VideoLinkId,
-                pvl.VideoLink.URL,
+	private void HandleGetRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
+	{
+		var links = db.ProgramVideoLinks
+			.Where(pvl => pvl.ProgramId == new Guid(programId))
+			.Select(pvl => new
+			{
+				pvl.VideoLink.VideoLinkId,
+				pvl.VideoLink.URL,
 				Title = pvl.VideoLink.Title
-            }).ToList();
+			}).ToList();
 
-        var serializer = new JavaScriptSerializer();
-        string json = serializer.Serialize(links);
+		var serializer = new JavaScriptSerializer();
+		string json = serializer.Serialize(links);
 
-        context.Response.ContentType = "application/json";
-        context.Response.Write(json);
-    }
+		context.Response.ContentType = "application/json";
+		context.Response.Write(json);
+	}
 
-    private void HandlePostRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
-    {
-        string url = context.Request["url"];
-        string title = context.Request["title"];
+	private void HandlePostRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
+	{
+		string url = context.Request["url"];
+		string title = context.Request["title"];
 		if (string.IsNullOrEmpty(title))
 		{
 			title = "Untitled"; // Default title if none is provided
 		}
-        if (string.IsNullOrEmpty(url))
-        {
-            context.Response.StatusCode = 400; // Bad Request
-            context.Response.Write("URL cannot be empty.");
-            return;
-        }
-		
-        var videoLink = new VideoLink { Title = title, URL = url, CreatedOn = DateTime.Now, VideoLinkId = Guid.NewGuid(), ViewCount = 0, IsActive = true };
-        db.VideoLinks.InsertOnSubmit(videoLink);
-        db.SubmitChanges();
+		if (string.IsNullOrEmpty(url))
+		{
+			context.Response.StatusCode = 400; // Bad Request
+			context.Response.Write("URL cannot be empty.");
+			return;
+		}
 
-        var programVideoLink = new ProgramVideoLink
-        {
-            ProgramId = new Guid(programId),
-            VideoLinkId = videoLink.VideoLinkId,
+		Guid organizationId = (from p in db.Programs
+							  join op in db.OrganizationPrograms on p.ProgramId equals op.ProgramId
+							  where p.ProgramId == new Guid(programId)
+							  select op.OrganizationId).FirstOrDefault();
+
+		var videoLink = new VideoLink { Title = title, OrganizationId = organizationId, URL = url, CreatedOn = DateTime.Now, VideoLinkId = Guid.NewGuid(), ViewCount = 0, IsActive = true };
+		db.VideoLinks.InsertOnSubmit(videoLink);
+		db.SubmitChanges();
+
+		var programVideoLink = new ProgramVideoLink
+		{
+			ProgramId = new Guid(programId),
+			VideoLinkId = videoLink.VideoLinkId,
 			IsActive = true,
 			ViewCount = 0,
 			ProgramVideoLinkId = Guid.NewGuid()
-        };
+		};
 
-        db.ProgramVideoLinks.InsertOnSubmit(programVideoLink);
-        db.SubmitChanges();
+		db.ProgramVideoLinks.InsertOnSubmit(programVideoLink);
+		db.SubmitChanges();
 
-        var serializer = new JavaScriptSerializer();
-        string json = serializer.Serialize(new
-        {
-            VideoLinkId = videoLink.VideoLinkId,
-            URL = videoLink.URL,
+		var serializer = new JavaScriptSerializer();
+		string json = serializer.Serialize(new
+		{
+			VideoLinkId = videoLink.VideoLinkId,
+			URL = videoLink.URL,
 			Title = videoLink.Title
-        });
+		});
 
-        context.Response.ContentType = "application/json";
-        context.Response.Write(json);
-    }
+		context.Response.ContentType = "application/json";
+		context.Response.Write(json);
+	}
 
-    private void HandleDeleteRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
-    {
-        string videoLinkId = context.Request["videoLinkId"];
+	private void HandleDeleteRequest(HttpContext context, CrowdReliefDBDataContext db, string programId)
+	{
+		string videoLinkId = context.Request["videoLinkId"];
 
-        var videoLink = db.VideoLinks.SingleOrDefault(vl => vl.VideoLinkId == new Guid(videoLinkId));
-        var programVideoLink = db.ProgramVideoLinks.SingleOrDefault(pvl =>
-            pvl.ProgramId ==new Guid(programId)  && pvl.VideoLinkId == new Guid(videoLinkId));
+		var videoLink = db.VideoLinks.SingleOrDefault(vl => vl.VideoLinkId == new Guid(videoLinkId));
+		var programVideoLink = db.ProgramVideoLinks.SingleOrDefault(pvl =>
+			pvl.ProgramId ==new Guid(programId)  && pvl.VideoLinkId == new Guid(videoLinkId));
 
-        if (videoLink != null && programVideoLink != null)
-        {
-            db.ProgramVideoLinks.DeleteOnSubmit(programVideoLink);
-            db.VideoLinks.DeleteOnSubmit(videoLink);
-            db.SubmitChanges();
-        }
+		if (videoLink != null && programVideoLink != null)
+		{
+			db.ProgramVideoLinks.DeleteOnSubmit(programVideoLink);
+			db.VideoLinks.DeleteOnSubmit(videoLink);
+			db.SubmitChanges();
+		}
 
-        context.Response.StatusCode = 200; // Success
-    }
+		context.Response.StatusCode = 200; // Success
+	}
 
-    public bool IsReusable
-    {
-        get { return false; }
-    }
+	public bool IsReusable
+	{
+		get { return false; }
+	}
 }

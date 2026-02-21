@@ -55,36 +55,34 @@ public partial class V1_Profile_EditNonProfits : BaseOrganizationWebForm
 		Response.Redirect("/V1/Member/Default.aspx");
 	}
 
-
 	protected void UpdateUsersNonProfit(string userId, string organizationId)
 	{
 		divMessage.Visible = true;
-		lblMessage.Text = "Your affilicated non-profit have been updated.";
 
 		CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
 
+		// Check if the user is already a member of this non-profit
+		var existingMembership = dc.UserOrganizations
+			.Where(uo => uo.UserId == new Guid(userId) && uo.OrganizationId == new Guid(organizationId));
 
-		if(User.IsInRole("NonProfitEditor"))
-		{
-			Roles.RemoveUserFromRole(User.Identity.Name, "NonProfitEditor");
+		if (existingMembership.Count() == 0)
+		{ 
+			// Insert the new membership
+			UserOrganization userOrganization = new UserOrganization
+			{
+				OrganizationId = new Guid(organizationId),
+				UserId = new Guid(userId),
+				UserOrganizationId = Guid.NewGuid(),
+				ShowTeamLogo = false,
+				IsPrimary = false,
+				IsOwner = false,
+				IsTeamAdministrator = false,
+				Status = (int)RequestStatus.Pending
+			};
+
+			dc.UserOrganizations.InsertOnSubmit(userOrganization);
+			dc.SubmitChanges();
 		}
-
-		//insert the checked item.
-		UserOrganization userOrganization = new UserOrganization();
-		userOrganization.OrganizationId = new Guid(organizationId);
-		userOrganization.UserId = new Guid(Membership.GetUser().ProviderUserKey.ToString());
-		userOrganization.UserOrganizationId = Guid.NewGuid();
-		userOrganization.ShowTeamLogo = false;
-		userOrganization.IsPrimary = false;
-		userOrganization.IsOwner = false;
-		userOrganization.IsTeamAdministrator = false;
-		dc.UserOrganizations.InsertOnSubmit(userOrganization);
-        userOrganization.Status = (int)RequestStatus.Pending;
-
-        dc.SubmitChanges();
-
 		Response.Redirect("/V1/NonProfit/Default.aspx?organizationId=" + organizationId);
 	}
-
-  
 }

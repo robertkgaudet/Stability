@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.IdentityModel.Tokens;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Configuration;
@@ -7,16 +8,15 @@ using System.Linq;
 using System.Net;
 using System.Net.Mail;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI.WebControls;
 using Twilio;
 using Twilio.Rest.Api.V2010.Account;
-using System.Threading.Tasks;
 using Twilio.Types;
 
 namespace CrowdRelief
 {
-
     /// <summary>
     /// Summary description for Tools
     /// </summary>
@@ -721,18 +721,19 @@ namespace CrowdRelief
             return stateResults;
         }
 
-        public static void SendEmail(
-            string message,
-            string subject,
-            ListDictionary ldEmailBodyReplacements,
-            string recipientsEmail,
-            string recipientsName,
-            string senderName,
-            string senderEmail,
-            string bodyFileNamePath,
-            out string error,
-            string bccAdmin = "robgaudet@gocajunnavy.org")
-        {
+		public static void SendEmail(
+			string message,
+			string subject,
+			ListDictionary ldEmailBodyReplacements,
+			string recipientsEmail,
+			string recipientsName,
+			string senderName,
+			string senderEmail,
+			string bodyFileNamePath,
+			out string error,
+			string bccAdmin = "support@stability.org",
+			string ccCommaSeparatedEmail = null)
+		{
             error = string.Empty;
             //Make sure and update the email sent information.
             try
@@ -759,12 +760,35 @@ namespace CrowdRelief
 
                 MailMessage mail = string.IsNullOrEmpty(bodyFileNamePath) ? mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, message, new System.Web.UI.Control()) : mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, new System.Web.UI.Control());
                 mail.From = new MailAddress(emailFrom, emailFromDisplayName);
-                MailAddress bcc = new MailAddress(bccAdmin);
-                MailAddress to = new MailAddress(recipientsEmail, recipientsName);
-                mail.Bcc.Add(bcc);
+                
+				MailAddress bcc = new MailAddress(bccAdmin);
+
+				MailAddress to = new MailAddress(recipientsEmail, recipientsName);
+				mail.Bcc.Add(new MailAddress("robgaudet@stability.org", "Rob Gaudet"));
+				mail.Bcc.Add(bcc);
                 mail.To.Add(to);
 
-                SmtpClient client = new SmtpClient("smtp.sendgrid.net");
+				if (!string.IsNullOrWhiteSpace(ccCommaSeparatedEmail))
+				{
+					foreach (var cc in ccCommaSeparatedEmail.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+					{
+						try
+						{
+							var trimmed = cc.Trim();
+							if (!string.IsNullOrEmpty(trimmed))
+							{
+								mail.CC.Add(new MailAddress(trimmed));
+							}
+						}
+						catch (FormatException ex)
+						{
+							// Optional: log or collect invalid addresses
+							// Example: Logger.Log($"Invalid CC email skipped: {cc} - {ex.Message}");
+						}
+					}
+				}
+
+				SmtpClient client = new SmtpClient("smtp.sendgrid.net");
                 ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
                 NetworkCredential credentials = new NetworkCredential("apikey", sendGridApiKey);
                 client.UseDefaultCredentials = false;

@@ -60,7 +60,7 @@ public partial class V1_NonProfit_TeamList : BaseWebForm
 
             if (!String.IsNullOrEmpty(logoSquare))
             {
-                logoSquare = "/Impactoid/Images/Logos/" + logoSquare;
+                logoSquare = "/site/Images/Logos/" + logoSquare;
                 imgLogo.Width = 50;
             }
             else

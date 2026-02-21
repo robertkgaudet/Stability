@@ -56,12 +56,27 @@
 					<%=txtPositionDescription.UniqueID%>: {
 						required: true
 					},
+					<%=txtVolunteerHourValue.UniqueID%>: {
+					number: true,
+					maxlength: 6
+					}
 				},
 				submitHandler: function (form) {
 					form.submit();
 				}
 			});
 		});
+
+		function isNumberKey(evt) {
+			var charCode = (evt.which) ? evt.which : evt.keyCode;
+			if (charCode == 110 || charCode == 190 || charCode == 46)
+				return true;
+
+			if (charCode > 31 && (charCode < 48 || charCode > 57))
+				return false;
+
+			return true;
+		}
 	</script>
 	<style>
 		.i-checks
@@ -105,11 +120,23 @@
 							</div>
 						
 							<div class="form-group">
+								<label class="col-sm-2 control-label">Base Hourly Rate $</label>
+								<div class="col-sm-2 m-t-sm">
+									<input type="text" runat="server" maxlength="6" id="txtVolunteerHourValue" onkeypress="return isNumberKey(event)" class="form-control" placeholder="Enter 00.00">
+								</div>
+								<div class="col-sm-5 m-t-sm">
+									<span class="text-muted">
+										This is a base rate for the position. The rate can be adjusted when the role is assigned to a deployment.
+									</span>
+								</div>
+							</div>
+
+							<div class="form-group">
 								<label class="col-sm-2 control-label">Role Summary</label>
-								<div class="col-sm-10">
 									<span class="text-muted">
 										Short two sentence summary of this position.
 									</span>
+								<div class="col-sm-10">
 									<asp:TextBox ID="txtPositionSummary" MaxLength="250" CssClass="form-control" runat="server" TextMode="MultiLine" Rows="100" ClientIDMode="Static"></asp:TextBox>
 								</div>
 							</div>
