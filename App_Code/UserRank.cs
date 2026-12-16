@@ -146,12 +146,102 @@ namespace Stability
 				"🟢 Tip to improve your rank:\n• {0}", tip);
 		}
 
-		public string GetVolunteerValue()
-		{
-			const decimal hourlyRate = 31.00m;
-			decimal value = Math.Round((decimal)VolunteerHours * hourlyRate, 2);
-			return string.Format("{0:C}", value); // Formats as $X,XXX.XX based on system locale
-		}
+public string GetVolunteerValue()
+{
+    decimal defaultRate = 31.80m;
+
+    using (var dc = new CrowdReliefDBDataContext())
+    {
+        // Get position-level rates for this user in this org
+        var userDeploymentRates = (from cp in dc.ClaimedPositions
+                                   join op in dc.OpenPositions on cp.OrganizationEventPositionId equals op.OrganizationEventPositionId
+                                   join oe in dc.OrganizationEvents on op.OrganizationEventId equals oe.OrganizationEventId
+                                   where cp.UserId == this.UserId
+                                         && cp.OrganizationId == this.OrganizationId
+                                   select new
+                                   {
+                                       OrganizationEventId = (Guid?)oe.OrganizationEventId,
+                                       Rate = op.VolunteerHourlyRate ?? oe.VolunteerHourlyRate
+                                   }).ToList();
+
+        var rateLookup = userDeploymentRates
+            .Where(r => r.OrganizationEventId.HasValue)
+            .GroupBy(r => r.OrganizationEventId.Value)
+            .ToDictionary(
+                g => g.Key,
+                g => g.Max(r => r.Rate)
+            );
+
+        // Deployment-level fallback rates
+        var deploymentRates = (from oe in dc.OrganizationEvents
+                               where oe.OrganizationId == this.OrganizationId
+                               select new { oe.OrganizationEventId, oe.VolunteerHourlyRate })
+                              .ToDictionary(x => x.OrganizationEventId, x => x.VolunteerHourlyRate);
+
+        // Get punches for this user
+        var punches = (from t in dc.Timesheets
+                       where t.UserId == this.UserId
+                             && t.OrganizationId == this.OrganizationId
+                             && t.TimePunch.HasValue
+                       select new
+                       {
+                           t.OrganizationEventId,
+                           PunchDate = t.TimePunch.Value.Date,
+                           TimePunch = t.TimePunch.Value
+                       }).ToList();
+
+        decimal totalImpact = 0;
+
+        var deploymentGroups = punches.GroupBy(x => new { x.OrganizationEventId, x.PunchDate }).ToList();
+
+        foreach (var dayGroup in deploymentGroups)
+        {
+            var sorted = dayGroup.OrderBy(x => x.TimePunch).ToList();
+            double dayHours = 0;
+
+            for (int i = 0; i < sorted.Count; i += 2)
+            {
+                var punchIn = sorted[i].TimePunch;
+                if (i + 1 < sorted.Count)
+                {
+                    var punchOut = sorted[i + 1].TimePunch;
+                    var duration = (punchOut - punchIn).TotalHours;
+                    if (duration > 0 && duration <= 24)
+                        dayHours += duration;
+                }
+                else
+                {
+                    var defaultPunchOut = punchIn.AddHours(8);
+                    var midnight = punchIn.Date.AddDays(1);
+                    if (defaultPunchOut > midnight)
+                        defaultPunchOut = midnight;
+                    dayHours += (defaultPunchOut - punchIn).TotalHours;
+                }
+            }
+
+            var orgEventId = dayGroup.Key.OrganizationEventId;
+            if (orgEventId.HasValue)
+            {
+                decimal? positionRate = null;
+                if (rateLookup.ContainsKey(orgEventId.Value))
+                    positionRate = rateLookup[orgEventId.Value];
+
+                decimal? deploymentRate = null;
+                if (deploymentRates.ContainsKey(orgEventId.Value))
+                    deploymentRate = deploymentRates[orgEventId.Value];
+
+                decimal effectiveRate = positionRate ?? deploymentRate ?? defaultRate;
+                totalImpact += (decimal)dayHours * effectiveRate;
+            }
+            else
+            {
+                totalImpact += (decimal)dayHours * defaultRate;
+            }
+        }
+
+        return string.Format("{0:C}", Math.Round(totalImpact, 2));
+    }
+}
 
 		public class NeighborRank
 		{

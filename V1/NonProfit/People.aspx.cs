@@ -387,6 +387,10 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
                                      where m.UserId == userGuid
                                      select m.Email).FirstOrDefault();
 
+					var userName = (from m in dc.Profiles
+                                     where m.UserId == userGuid
+                                     select m.Firstname).FirstOrDefault();
+
                     if (!string.IsNullOrEmpty(userEmail))
                     {
                         ListDictionary ldEmailBodyReplacements = new ListDictionary
@@ -400,11 +404,11 @@ public partial class V1_NonProfit_People : BaseOrganizationWebForm
                             userMessage,
                             "You Have a New Message on Stability",
                             ldEmailBodyReplacements,
-                            "robertkgaudet@gmail.com",
-                            "Stability User Alert",
+                            userEmail, //"robertkgaudet@gmail.com",
+                            userName, //"Stability User Alert",
                             string.Empty,
                             string.Empty,
-                            "~\\EmailTemplates\\TeamMemberMessage.html",
+                            "~\\EmailTemplates\\TeamMemberMessageNoTeam.html",
                             out error
                         );
                     }

@@ -721,87 +721,185 @@ namespace CrowdRelief
             return stateResults;
         }
 
-		public static void SendEmail(
-			string message,
-			string subject,
-			ListDictionary ldEmailBodyReplacements,
-			string recipientsEmail,
-			string recipientsName,
-			string senderName,
-			string senderEmail,
-			string bodyFileNamePath,
-			out string error,
-			string bccAdmin = "support@stability.org",
-			string ccCommaSeparatedEmail = null)
+
+
+
+
+	public static void SendEmail(
+		string message,
+		string subject,
+		ListDictionary ldEmailBodyReplacements,
+		string recipientsEmail,
+		string recipientsName,
+		string senderName,
+		string senderEmail,
+		string bodyFileNamePath,
+		//string teamName,
+		//string urlFriendlyName,
+		out string error,
+		string bccAdmin = "support@stability.org",
+		string ccCommaSeparatedEmail = null)
+	{
+		error = string.Empty;
+		try
 		{
-            error = string.Empty;
-            //Make sure and update the email sent information.
-            try
-            {
-                string emailFrom = ConfigurationManager.AppSettings["emailFrom"].ToString();
-                string emailFromDisplayName = ConfigurationManager.AppSettings["emailFromDisplayName"].ToString();
-                string sendGridApiKey = ConfigurationManager.AppSettings["SendGridApiKey"].ToString();
+			string emailFrom = ConfigurationManager.AppSettings["emailFrom"].ToString();
+			string emailFromDisplayName = ConfigurationManager.AppSettings["emailFromDisplayName"].ToString();
+			string sendGridApiKey = ConfigurationManager.AppSettings["SendGridApiKey"].ToString();
 
-                if (!String.IsNullOrEmpty(senderEmail))
-                {
-                    emailFrom = senderEmail;
-                }
+			if (!String.IsNullOrEmpty(senderEmail))
+				emailFrom = senderEmail;
 
-                if (!String.IsNullOrEmpty(senderName))
-                {
-                    emailFromDisplayName = senderName;
-                }
+			if (!String.IsNullOrEmpty(senderName))
+				emailFromDisplayName = senderName;
 
-                MailDefinition mailDefinition = new MailDefinition();
-                mailDefinition.BodyFileName = string.IsNullOrEmpty(bodyFileNamePath) ? bodyFileNamePath : HttpContext.Current.Server.MapPath(bodyFileNamePath);
-                mailDefinition.Subject = subject;
-                mailDefinition.IsBodyHtml = true;
-                mailDefinition.From = emailFrom;
+			// Inject template replacements
+			if (ldEmailBodyReplacements == null)
+				ldEmailBodyReplacements = new ListDictionary();
 
-                MailMessage mail = string.IsNullOrEmpty(bodyFileNamePath) ? mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, message, new System.Web.UI.Control()) : mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, new System.Web.UI.Control());
-                mail.From = new MailAddress(emailFrom, emailFromDisplayName);
-                
-				MailAddress bcc = new MailAddress(bccAdmin);
+			ldEmailBodyReplacements["<% RecipientsName %>"] = recipientsName;
+			ldEmailBodyReplacements["<% SenderName %>"]     = senderName;
+			ldEmailBodyReplacements["<% Message %>"]        = message;
+			//ldEmailBodyReplacements["<% TeamName %>"]       = teamName;
+			//ldEmailBodyReplacements["<% URLFriendlyName %>"] = urlFriendlyName;
 
-				MailAddress to = new MailAddress(recipientsEmail, recipientsName);
-				mail.Bcc.Add(new MailAddress("robgaudet@stability.org", "Rob Gaudet"));
-				mail.Bcc.Add(bcc);
-                mail.To.Add(to);
+			MailDefinition mailDefinition = new MailDefinition();
+			mailDefinition.BodyFileName = string.IsNullOrEmpty(bodyFileNamePath)
+				? bodyFileNamePath
+				: HttpContext.Current.Server.MapPath(bodyFileNamePath);
+			mailDefinition.Subject = subject;
+			mailDefinition.IsBodyHtml = true;
+			mailDefinition.From = emailFrom;
 
-				if (!string.IsNullOrWhiteSpace(ccCommaSeparatedEmail))
+			MailMessage mail = string.IsNullOrEmpty(bodyFileNamePath)
+				? mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, message, new System.Web.UI.Control())
+				: mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, new System.Web.UI.Control());
+
+			mail.From = new MailAddress(emailFrom, emailFromDisplayName);
+
+			MailAddress bcc = new MailAddress(bccAdmin);
+			MailAddress to  = new MailAddress(recipientsEmail, recipientsName);
+			mail.Bcc.Add(new MailAddress("robgaudet@stability.org", "Rob Gaudet"));
+			mail.Bcc.Add(bcc);
+			mail.To.Add(to);
+
+			if (!string.IsNullOrWhiteSpace(ccCommaSeparatedEmail))
+			{
+				foreach (var cc in ccCommaSeparatedEmail.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
 				{
-					foreach (var cc in ccCommaSeparatedEmail.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+					try
 					{
-						try
-						{
-							var trimmed = cc.Trim();
-							if (!string.IsNullOrEmpty(trimmed))
-							{
-								mail.CC.Add(new MailAddress(trimmed));
-							}
-						}
-						catch (FormatException ex)
-						{
-							// Optional: log or collect invalid addresses
-							// Example: Logger.Log($"Invalid CC email skipped: {cc} - {ex.Message}");
-						}
+						var trimmed = cc.Trim();
+						if (!string.IsNullOrEmpty(trimmed))
+							mail.CC.Add(new MailAddress(trimmed));
 					}
+					catch (FormatException) { }
 				}
+			}
 
-				SmtpClient client = new SmtpClient("smtp.sendgrid.net");
-                ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
-                NetworkCredential credentials = new NetworkCredential("apikey", sendGridApiKey);
-                client.UseDefaultCredentials = false;
-                client.Credentials = credentials;
-                client.EnableSsl = true;
-                client.Port = 587;
-                client.Send(mail);
-            }
-            catch (Exception ex)
-            {
-                error = ex.Message;
-            }
-        }
+			SmtpClient client = new SmtpClient("smtp.sendgrid.net");
+			ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+			NetworkCredential credentials = new NetworkCredential("apikey", sendGridApiKey);
+			client.UseDefaultCredentials = false;
+			client.Credentials = credentials;
+			client.EnableSsl = true;
+			client.Port = 587;
+			client.Send(mail);
+		}
+		catch (Exception ex)
+		{
+			error = ex.Message;
+		}
+	}
+
+
+
+
+
+
+
+
+		//public static void SendEmail(
+		//	string message,
+		//	string subject,
+		//	ListDictionary ldEmailBodyReplacements,
+		//	string recipientsEmail,
+		//	string recipientsName,
+		//	string senderName,
+		//	string senderEmail,
+		//	string bodyFileNamePath,
+		//	out string error,
+		//	string bccAdmin = "support@stability.org",
+		//	string ccCommaSeparatedEmail = null)
+		//{
+  //          error = string.Empty;
+  //          //Make sure and update the email sent information.
+  //          try
+  //          {
+  //              string emailFrom = ConfigurationManager.AppSettings["emailFrom"].ToString();
+  //              string emailFromDisplayName = ConfigurationManager.AppSettings["emailFromDisplayName"].ToString();
+  //              string sendGridApiKey = ConfigurationManager.AppSettings["SendGridApiKey"].ToString();
+
+  //              if (!String.IsNullOrEmpty(senderEmail))
+  //              {
+  //                  emailFrom = senderEmail;
+  //              }
+
+  //              if (!String.IsNullOrEmpty(senderName))
+  //              {
+  //                  emailFromDisplayName = senderName;
+  //              }
+
+  //              MailDefinition mailDefinition = new MailDefinition();
+  //              mailDefinition.BodyFileName = string.IsNullOrEmpty(bodyFileNamePath) ? bodyFileNamePath : HttpContext.Current.Server.MapPath(bodyFileNamePath);
+  //              mailDefinition.Subject = subject;
+  //              mailDefinition.IsBodyHtml = true;
+  //              mailDefinition.From = emailFrom;
+
+  //              MailMessage mail = string.IsNullOrEmpty(bodyFileNamePath) ? mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, message, new System.Web.UI.Control()) : mailDefinition.CreateMailMessage(recipientsEmail, ldEmailBodyReplacements, new System.Web.UI.Control());
+  //              mail.From = new MailAddress(emailFrom, emailFromDisplayName);
+                
+		//		MailAddress bcc = new MailAddress(bccAdmin);
+
+		//		MailAddress to = new MailAddress(recipientsEmail, recipientsName);
+		//		mail.Bcc.Add(new MailAddress("robgaudet@stability.org", "Rob Gaudet"));
+		//		mail.Bcc.Add(bcc);
+  //              mail.To.Add(to);
+
+		//		if (!string.IsNullOrWhiteSpace(ccCommaSeparatedEmail))
+		//		{
+		//			foreach (var cc in ccCommaSeparatedEmail.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+		//			{
+		//				try
+		//				{
+		//					var trimmed = cc.Trim();
+		//					if (!string.IsNullOrEmpty(trimmed))
+		//					{
+		//						mail.CC.Add(new MailAddress(trimmed));
+		//					}
+		//				}
+		//				catch (FormatException ex)
+		//				{
+		//					// Optional: log or collect invalid addresses
+		//					// Example: Logger.Log($"Invalid CC email skipped: {cc} - {ex.Message}");
+		//				}
+		//			}
+		//		}
+
+		//		SmtpClient client = new SmtpClient("smtp.sendgrid.net");
+  //              ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+  //              NetworkCredential credentials = new NetworkCredential("apikey", sendGridApiKey);
+  //              client.UseDefaultCredentials = false;
+  //              client.Credentials = credentials;
+  //              client.EnableSsl = true;
+  //              client.Port = 587;
+  //              client.Send(mail);
+  //          }
+  //          catch (Exception ex)
+  //          {
+  //              error = ex.Message;
+  //          }
+  //      }
 
         //public static void SendEmail(string firstName, string lastName, string htmlFilePath, string subject, string recipientEmail, System.Web.UI.Control obj)
         //{

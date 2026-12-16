@@ -75,30 +75,6 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 
 		var userId = new Guid(_userId);
 
-		//var orgUser = (from o in dc.Organizations
-		//			   join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId into orgUsers
-		//			   from uo in orgUsers.Where(x => x.UserId == userId).DefaultIfEmpty()
-		//			   where o.OwnerId == userId || (uo != null && uo.UserId == userId)
-		//			   let isOwner = o.OwnerId == userId
-		//			   let isPrimary = (uo != null && (uo.IsPrimary ?? false))
-		//			   let showLogo = (uo != null && (uo.ShowTeamLogo ?? false))
-		//			   let priority = isOwner ? 0 : (isPrimary ? 1 : 2)
-		//			   select new
-		//			   {
-		//				   o.OrganizationId,
-		//				   o.URLFriendlyName,
-		//				   o.Name,
-		//				   o.LogoSquare,
-		//				   ShowTeamLogo = showLogo ? 1 : 0,
-		//				   Priority = priority,
-		//				   Created = o.CreatedOn,
-		//				   isPrimary
-		//			   })
-		//					   .OrderBy(x => x.Priority)
-		//					   .ThenBy(x => x.Created)
-		//					   .Take(1)
-		//					   .SingleOrDefault();
-
 		var orgUser = (from o in dc.Organizations
 					   join uo in dc.UserOrganizations on o.OrganizationId equals uo.OrganizationId into orgUsers
 					   from uo in orgUsers.Where(x => x.UserId == userId).DefaultIfEmpty()
@@ -182,7 +158,7 @@ public partial class V1_UserControls_MemberHeader : System.Web.UI.UserControl
 		}
 
 		if(!String.IsNullOrEmpty(_userId))
-		{ 
+		{
 			//Get the users rank information.
 			Stability.UserRank userRank = Stability.UserRank.Load(new Guid(_userId), primaryOrganizationId);
 			if (userRank != null)

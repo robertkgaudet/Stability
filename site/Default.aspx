@@ -1203,6 +1203,7 @@
                                 <div class="member-detail text-center">
                                     <h2 class="member-name member-name-large" style="margin:0px;"><asp:Literal ID="litChildOrganizationName" runat="server"></asp:Literal></h2>
 									<asp:HyperLink ID="hypTeamPage" runat="server" CssClass="ladda-button ladda-button-demo btn btn-primary btn-md m-t-xs" data-style="zoom-in"><i class="fa fa-users"></i> VIEW TEAM</asp:HyperLink>
+									<asp:HyperLink ID="hypJoin" runat="server" CssClass="ladda-button ladda-button-demo btn btn-success btn-sm m-t-sm" data-style="zoom-in"> JOIN</asp:HyperLink>
 									<asp:HyperLink ID="hypDonate" runat="server" CssClass="ladda-button ladda-button-demo btn btn-success btn-sm m-t-sm" data-style="zoom-in" Visible="false"><i class="fa fa-dollar"></i> DONATE</asp:HyperLink>
                                 </div>
                             </div>

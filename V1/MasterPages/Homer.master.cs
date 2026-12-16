@@ -1,6 +1,7 @@
 ﻿using Microsoft.SqlServer.Server;
 using System;
 using System.Activities.Expressions;
+using System.IdentityModel.Metadata;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -169,6 +170,8 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
 			CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext();
             if (HttpContext.Current.User.IsInRole("Administrator"))
             {
+
+				//Site admin only.
                 //menu.Style["margin-top"] = "60px";
                 adminFeatureSection.Visible = false;
 				//adminHeaderStyle = "{position: fixed; top: 65px; left: 0;width: 100%;z-index: 9999; background-color: #5e2e91; height: 58px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}";
@@ -212,7 +215,7 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
                     bodyStyle.Visible = false; // Hide the style block
                 }
             }
-
+			
             var profile = (from p in dc.Profiles
                            where p.UserId == userId
                            select new { p }).SingleOrDefault();
@@ -228,6 +231,22 @@ public partial class MasterPages_Homer : System.Web.UI.MasterPage
             if (orgUser != null)
             {
                 _organizationId = orgUser.OrganizationId.ToString();
+
+				TeamRoles teamRoles = TeamRoleService.GetTeamRoles(
+				userId, 
+				new Guid(_organizationId), 
+				HttpContext.Current.User.IsInRole("Administrator"));
+
+
+				if((teamRoles.IsTeamOwner || teamRoles.IsTeamAdministrator) && userId != Guid.Empty && !string.IsNullOrEmpty(_organizationId) && !string.IsNullOrEmpty(orgUser.URLFriendlyName))
+				{
+					AdminNav.Visible = true;
+					//Show the admin navigation if the user fits.
+					AdminNav.UserId         = userId.ToString();
+					AdminNav.OrganizationId = _organizationId;
+					AdminNav.URLFriendlyName = orgUser.URLFriendlyName;
+				}
+
                 teamUpdated = "yellowgreen";
                 hypActionPage.NavigateUrl = "/V1/NonProfit/ActivityDashboard.aspx?organizationId=" + _organizationId;
 				hypImpactBrief.NavigateUrl = "/SituationReport/" + orgUser.URLFriendlyName + "/" + DateTime.Today.ToString("yyyy-MM-dd");

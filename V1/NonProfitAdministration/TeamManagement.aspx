@@ -244,7 +244,7 @@
                     </div>
                     <div class="col-md-4 d-flex align-items-start gap-2" runat="server" visible="false" id="divTimesheets">
                         <i class="fa fa-map-signs"></i>
-                        <asp:HyperLink runat="server" ID="hypTimesheets">Timesheet Management</asp:HyperLink>
+                        <asp:HyperLink runat="server" ID="hypTimesheets">Team Time Summary</asp:HyperLink>
                     </div>
                 </div>
 			</div>

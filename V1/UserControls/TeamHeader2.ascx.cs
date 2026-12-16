@@ -3,6 +3,7 @@ using Microsoft.SqlServer.Server;
 //using Org.BouncyCastle.Crypto;
 using System;
 using System.Collections.Generic;
+using System.Collections.Specialized;
 using System.IdentityModel.Metadata;
 using System.IO;
 using System.Linq;
@@ -10,6 +11,7 @@ using System.Web;
 using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using Twilio.TwiML.Voice;
 
 public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
 {
@@ -22,9 +24,14 @@ public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
     public string _organizationId = string.Empty;
     public string _teamName = string.Empty;
     public string _streamClass = string.Empty;
+	public string createChapterLink = string.Empty;
+	public string urlFriendlyName = string.Empty;
 
 	private void CheckForPartnerRequests(string organizationId)
 	{
+		if (string.IsNullOrEmpty(organizationId))
+        return;
+
 		Guid pendingStatusId = new Guid("1d330c37-ca5c-48a0-b04d-9fc4d4333c44");
 
 		using (var db = new CrowdReliefDBDataContext())
@@ -52,9 +59,173 @@ public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
 			}
 		}
 	}
+	
+	private void LoadPartnerLogos(string organizationId)
+	{
+		if (string.IsNullOrEmpty(organizationId))
+		{
+			return;
+		}
+
+		Guid confirmedStatusId = new Guid("3C3E056B-F90E-4EA7-B338-353FBC5EC499");
+		Guid orgId;
+		if (!Guid.TryParse(organizationId, out orgId))
+		{
+			return;
+		}
+
+		using (var db = new CrowdReliefDBDataContext())
+		{
+
+			// Fetch accepted partners where organizationId is the RequestingOrganizationId
+			var acceptedAsRequester = (from oo in db.OrganizationOrganizations
+									   join o in db.Organizations on oo.AcceptingOrganizationId equals o.OrganizationId
+									   where oo.RequestingOrganizationId == new Guid(organizationId) &&
+											 oo.OrganizationOrganizationStatusId == confirmedStatusId
+											 orderby oo.IsDonatedResourceShare, oo.AcceptedOn
+									   select new
+									   {
+										   o.LogoSquare,
+										   o.URLFriendlyName,
+										   o.Name
+									   }).ToList();
+
+			// Fetch accepted partners where organizationId is the AcceptingOrganizationId
+			var acceptedAsAccepter = (from oo in db.OrganizationOrganizations
+									  join o in db.Organizations on oo.RequestingOrganizationId equals o.OrganizationId
+									  where oo.AcceptingOrganizationId == new Guid(organizationId) &&
+											oo.OrganizationOrganizationStatusId == confirmedStatusId
+											orderby oo.IsDonatedResourceShare, oo.AcceptedOn
+									  select new
+									  {
+										  o.LogoSquare,
+										  o.URLFriendlyName,
+										  o.Name
+									  }).ToList();
+
+			// Combine both accepted partner queries in memory
+			var processedPartnerLogos = acceptedAsRequester.Concat(acceptedAsAccepter)
+				.Select(p => new PartnerLogo
+				{
+					LogoSquare = !string.IsNullOrEmpty(p.LogoSquare)
+					? "/site/Images/Logos/" + p.LogoSquare
+					: "/V1/Images/Logo-Placeholder.png",
+					URLFriendlyName = p.URLFriendlyName,
+					Name = p.Name
+				}).ToList();
+
+			if(processedPartnerLogos.Count() > 0)
+			{
+				lblPartners.Visible = true;
+			}
+
+			// Bind to the Repeater
+			PartnerLogosRepeater.DataSource = processedPartnerLogos;
+			PartnerLogosRepeater.DataBind();
+		}
+	}
+
+	  protected void lbleave_Click(object sender, EventArgs e)
+    {
+        string organizationId = Request.QueryString["organizationId"];
+        urlFriendlyName = Request.QueryString["urlFriendlyName"];
+        if (HttpContext.Current.User.Identity.IsAuthenticated)
+        {
+            Guid userId = (Guid)Membership.GetUser().ProviderUserKey;
+
+            using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+            {
+                if (!String.IsNullOrEmpty(urlFriendlyName) && organizationId==null)
+                {
+                    var organizationIdCheck = (from o in dc.Organizations
+                                               where o.URLFriendlyName == urlFriendlyName
+                                               select new { o.OrganizationId }).SingleOrDefault();
+
+                    if (organizationIdCheck.OrganizationId != Guid.Empty)
+                    {
+                        organizationId = organizationIdCheck.OrganizationId.ToString();
+                    }
+                }
+                var userOrg = dc.UserOrganizations.FirstOrDefault(uo => uo.UserId == userId && uo.OrganizationId == new Guid(organizationId));
+
+                var userHistory = dc.UserOrganizationHistories.FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
+
+                if (userOrg != null)
+                {
+                     int previousStatus = (int)userOrg.Status;
+                    
+                        if (userHistory != null)
+                        {
+                            userHistory.PreviousStatus = previousStatus;
+                            userHistory.StatusChangedOn = DateTime.Now;
+                        }
+                    
+                    else
+                    {
+                        UserOrganizationHistory history = new UserOrganizationHistory
+                        {
+                            UserOrganizationHistoryId = Guid.NewGuid(),
+                            UserOrganizationId = userOrg.UserOrganizationId,
+                            UserId = userId,
+                            PreviousStatus = previousStatus,
+                            StatusChangedOn = DateTime.Now,
+                            DateToReApply = null
+                        };
+                    }
+                    userOrg.Status = (int)RequestStatus.RemovedByUser;
+                    dc.SubmitChanges();
+
+                    }
+            }
+
+        }
+        Response.Redirect(Request.RawUrl);
+    }
+
+	protected void lbprimary_Click(object sender, EventArgs e)
+    {
+        string organizationId = Request.QueryString["organizationId"];
+        urlFriendlyName = Request.QueryString["urlFriendlyName"];
+
+        if (HttpContext.Current.User.Identity.IsAuthenticated)
+        {
+            Guid userId = (Guid)Membership.GetUser().ProviderUserKey;
+
+            using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+            {
+                if (!String.IsNullOrEmpty(urlFriendlyName) && organizationId==null)
+                {
+                    var organizationIdCheck = (from o in dc.Organizations
+                                               where o.URLFriendlyName == urlFriendlyName
+                                               select new { o.OrganizationId }).SingleOrDefault();
+
+                    if (organizationIdCheck.OrganizationId != Guid.Empty)
+                    {
+                        organizationId = organizationIdCheck.OrganizationId.ToString();
+                    }
+                }
+                var currentPrimary = dc.UserOrganizations
+                                       .FirstOrDefault(uo => uo.UserId == userId && uo.IsPrimary == true && (uo.Status== (int)RequestStatus.Approved || uo.Status== (int)RequestStatus.Pending));
+                if (currentPrimary != null)
+                {
+                    currentPrimary.IsPrimary = false;
+                }
+
+                var newPrimary = dc.UserOrganizations
+                                   .FirstOrDefault(uo => uo.UserId == userId && uo.OrganizationId == new Guid(organizationId));
+                if (newPrimary != null)
+                {
+                    newPrimary.IsPrimary = true;
+                    dc.SubmitChanges();
+                }
+            }
+        }
+        Response.Redirect(Request.RawUrl);
+    }
 
     protected void Page_Load(object sender, EventArgs e)
 	{ 
+		lbVolunteer.Visible = true;
 		if(!IsPostBack)
 		{
 			imgTeamLogo.ImageUrl = _teamLogo;
@@ -75,13 +246,130 @@ public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
 				if (user != null && user.ProviderUserKey != null)
 				{
 					 currentUserId = (Guid)user.ProviderUserKey;
+
+					//---------- PAGE HEADER Buttons
+					TeamRoles teamRoles = TeamRoleService.GetTeamRoles(currentUserId, new Guid(_organizationId), HttpContext.Current.User.IsInRole("Administrator"));
+					if (teamRoles.IsTeamOwner || teamRoles.IsTeamAdministrator || teamRoles.IsSiteAdministrator)
+					{
+						lbCreateChapter.Visible = true;
+						createChapterLink = "/V1/NonProfit/NonProfitNew.aspx?parentOrganizationId=" + _organizationId;
+					}
+
+					UserOrganizationHistory userHistory = null;
+					var userOrg = dc.UserOrganizations.FirstOrDefault(uo => uo.UserId == currentUserId && uo.OrganizationId == new Guid(_organizationId));
+
+					if (userOrg != null)
+					{
+						userHistory = dc.UserOrganizationHistories
+										.FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
+					}
+					int? userStatus = null;
+					UserOrganization request = dc.UserOrganizations.FirstOrDefault(rr => rr.UserId == currentUserId && rr.OrganizationId == new Guid(_organizationId));
+					if (request != null)
+					{
+						userStatus = request.Status;
+					}
+					if (userStatus != null)
+					{
+						if (userStatus == (int)RequestStatus.Pending)
+						{
+							btnActiveVolunteer.Text = "Request Pending";
+							btnActiveVolunteer.Attributes["data-toggle"] = "tooltip";
+							btnActiveVolunteer.Attributes["title"] = "Your request is pending for approval";
+							btnActiveVolunteer.Visible = true;
+							btnActiveVolunteer.Enabled = false;
+							btnActiveVolunteer.Style.Add("background-color", "lightgray");
+							btnActiveVolunteer.Style.Add("color", "black");
+							lbVolunteer.Visible = false;
+						}
+						else if (userStatus == (int)RequestStatus.Denied && userHistory.DateToReApply >= DateTime.Now)
+						{
+							btnActiveVolunteer.Text = "Request Denied";
+							btnActiveVolunteer.Attributes["data-toggle"] = "tooltip";
+							btnActiveVolunteer.Attributes["title"] = string.Format("Your request was denied. You can reapply after {0:dd MMM yyyy}.", userHistory.DateToReApply);
+							btnActiveVolunteer.Visible = true;
+							btnActiveVolunteer.Enabled = false;
+							btnActiveVolunteer.Style.Add("background-color", "lightgray");
+							btnActiveVolunteer.Style.Add("color", "black");
+							lbVolunteer.Visible = false;
+						}
+
+						else if (userStatus == (int)RequestStatus.Blocked)
+						{
+							btnActiveVolunteer.Text = "Blocked";
+							btnActiveVolunteer.Attributes["data-toggle"] = "tooltip";
+							btnActiveVolunteer.Attributes["title"] = "You have been blocked from joining this team. Please contact the administrator for more details.";
+							btnActiveVolunteer.Visible = true;
+							btnActiveVolunteer.Enabled = false;
+							btnActiveVolunteer.Style.Add("background-color", "lightgray");
+							btnActiveVolunteer.Style.Add("color", "black");
+							lbVolunteer.Visible = false;
+						}
+						else if(userStatus== (int)RequestStatus.RemovedByUser)
+						{
+							lbVolunteer.Visible=true;
+						}
+						else if (userOrg.IsPrimary == true && (userStatus == (int)RequestStatus.Approved || userStatus == (int)RequestStatus.Pending))
+						{
+							lbleave.Visible = true;
+							lbVolunteer.Visible = false;
+							lbprimary.Visible = false;
+						}
+						else if (userStatus == (int)RequestStatus.Approved)
+						{
+							lbVolunteer.Visible = false;
+							lbleave.Visible = true;
+							lbprimary.Visible = true;
+						}
+                
+					}
+					else if (userOrg != null)
+					{
+						if (userOrg.IsPrimary == true)
+						{
+							lbleave.Visible = true;
+							lbVolunteer.Visible = false;
+							lbprimary.Visible = false;
+
+						}
+						else
+						{
+							lbVolunteer.Visible = false;
+							lbleave.Visible = true;
+							lbprimary.Visible = true;
+						}
+					}
+
+					if (teamRoles.IsTeamOwner)
+					{
+						lbleave.Visible = false;
+						lbleave.Text = "Transfer team ownership before leaving it.";
+						lbleave.CssClass = "btn btn-secondary  btn-large pull-right m-l-md disabled";
+						lbleave.Attributes["data-toggle"] = "tooltip";
+						lbleave.Attributes["title"] = "Transfer ownership of this team before leaving it.";
+						lbleave.Attributes["data-disabled"] = "true";
+					}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 				}
-			
-				//bool isPrimary = dc.UserOrganizations
-				//				.Where(uo => uo.UserId == currentUserId 
-				//				&& uo.OrganizationId == new Guid(_organizationId) 
-				//				&& (uo.Status == (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending)) 
-				//				.Select(uo => uo.IsPrimary ?? false).FirstOrDefault();
 
 				bool? isPrimary = dc.UserOrganizations
 					.Where(uo => uo.UserId == currentUserId
@@ -205,14 +493,6 @@ public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
 									"</a>";
 					}
 				}
-
-
-
-
-
-
-
-
 
 				string finalTeamLogo = !string.IsNullOrEmpty(teamlogo) ? teamlogo : !string.IsNullOrEmpty(teamlogo1) ? teamlogo1 : teamlogo2;
 
@@ -622,71 +902,180 @@ public partial class V1_UserControls_TeamHeader2 : System.Web.UI.UserControl
 
 		CheckForPartnerRequests(_organizationId);
 	}
+	   protected void AddNotificationsAndSendEmail(object sender, EventArgs e)
+    {
+        string organizationId = Request.QueryString["organizationId"];
+        urlFriendlyName = Request.QueryString["urlFriendlyName"];
 
-	private void LoadPartnerLogos(string organizationId)
-	{
-		if (string.IsNullOrEmpty(organizationId))
-		{
-			return;
-		}
+        if (HttpContext.Current.User.Identity.IsAuthenticated)
+        {
+            Guid userId = (Guid)Membership.GetUser().ProviderUserKey;
+            using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+            {
+                if (!String.IsNullOrEmpty(urlFriendlyName) && organizationId == null)
+                {
+                    var organizationIdCheck = (from o in dc.Organizations
+                                               where o.URLFriendlyName == urlFriendlyName
+                                               select new { o.OrganizationId }).SingleOrDefault();
 
-		Guid confirmedStatusId = new Guid("3C3E056B-F90E-4EA7-B338-353FBC5EC499");
-		Guid orgId;
-		if (!Guid.TryParse(organizationId, out orgId))
-		{
-			return;
-		}
+                    if (organizationIdCheck.OrganizationId != Guid.Empty)
+                    {
+                        organizationId = organizationIdCheck.OrganizationId.ToString();
+                    }
+                }
+                var adminOwners = dc.UserOrganizations
+               .Where(uo =>
+                uo.OrganizationId == new Guid(organizationId) &&
+               (uo.Status== (int)RequestStatus.Approved || uo.Status == (int)RequestStatus.Pending) &&
+            (uo.IsTeamAdministrator == true || uo.IsOwner == true)
+            )
+          .Select(uo => uo.UserId)
+          .ToList();
 
-		using (var db = new CrowdReliefDBDataContext())
-		{
+                string orgName = dc.Organizations
+                  .Where(o => o.OrganizationId == new Guid(organizationId))
+                  .Select(o => o.Name)
+                  .FirstOrDefault();
+                string userName = dc.Profiles
+                  .Where(p => p.UserId == userId)
+                  .Select(p => p.Firstname + " " + p.Lastname)
+                  .FirstOrDefault();
+                string message = "<a href='/V1/Member/Default.aspx?userId=" + userId + "'>" + userName + "</a> has requested to join your team " + orgName + ".";
+                foreach (var adminUserId in adminOwners)
+                {
+                    var userEmail = (from m in dc.aspnet_Memberships
+                                     where m.UserId == adminUserId
+                                     select m.Email).FirstOrDefault();
 
-			// Fetch accepted partners where organizationId is the RequestingOrganizationId
-			var acceptedAsRequester = (from oo in db.OrganizationOrganizations
-									   join o in db.Organizations on oo.AcceptingOrganizationId equals o.OrganizationId
-									   where oo.RequestingOrganizationId == new Guid(organizationId) &&
-											 oo.OrganizationOrganizationStatusId == confirmedStatusId
-											 orderby oo.IsDonatedResourceShare, oo.AcceptedOn
-									   select new
-									   {
-										   o.LogoSquare,
-										   o.URLFriendlyName,
-										   o.Name
-									   }).ToList();
+                    BaseWebForm.AddNotifications(
+                        NotificationType.Like,
+                        FeatureTypeEnum.TeamRequest,
+                        "Team Join Request",
+                         message,
+                        adminUserId,
+                        true,
+                        organizationId,
+                        new Guid(organizationId)
+                    );
 
-			// Fetch accepted partners where organizationId is the AcceptingOrganizationId
-			var acceptedAsAccepter = (from oo in db.OrganizationOrganizations
-									  join o in db.Organizations on oo.RequestingOrganizationId equals o.OrganizationId
-									  where oo.AcceptingOrganizationId == new Guid(organizationId) &&
-											oo.OrganizationOrganizationStatusId == confirmedStatusId
-											orderby oo.IsDonatedResourceShare, oo.AcceptedOn
-									  select new
-									  {
-										  o.LogoSquare,
-										  o.URLFriendlyName,
-										  o.Name
-									  }).ToList();
+                    ListDictionary ldEmailBodyReplacements = new ListDictionary
+                {
+                    { "##UserName##", userName },
+                    { "##OrganizationName##", orgName },
+                    { "##OrganizationId##", organizationId.ToString() },
+             
+                  };
+                    string error = string.Empty;
+                    Tools.SendEmail(
+                        userEmail,                                    
+                        "New Team Join Request",                      
+                        ldEmailBodyReplacements,                      
+                        userEmail,                     
+                        "Stability Team Alert",                        
+                        string.Empty,                                  
+                        string.Empty,                                 
+                        "~/EmailTemplates/TeamJoinRequest.html",       
+                        out error
+                    );
 
-			// Combine both accepted partner queries in memory
-			var processedPartnerLogos = acceptedAsRequester.Concat(acceptedAsAccepter)
-				.Select(p => new PartnerLogo
-				{
-					LogoSquare = !string.IsNullOrEmpty(p.LogoSquare)
-					? "/site/Images/Logos/" + p.LogoSquare
-					: "/V1/Images/Logo-Placeholder.png",
-					URLFriendlyName = p.URLFriendlyName,
-					Name = p.Name
-				}).ToList();
+                }
 
-			if(processedPartnerLogos.Count() > 0)
-			{
-				lblPartners.Visible = true;
-			}
+            }
+        }
+    }
 
-			// Bind to the Repeater
-			PartnerLogosRepeater.DataSource = processedPartnerLogos;
-			PartnerLogosRepeater.DataBind();
-		}
-	}
+    protected void lbVolunteer_Click(object sender, EventArgs e)
+    {
+        string organizationId = Request.QueryString["organizationId"];
+        urlFriendlyName = Request.QueryString["urlFriendlyName"];
+        if (!HttpContext.Current.User.Identity.IsAuthenticated)
+        {
+            //string returnUrl = Server.UrlEncode(Request.RawUrl);
+            Response.Redirect("~/Join/" + urlFriendlyName);
+            return;
+        }
+        else
+        {
+            if (!string.IsNullOrEmpty(organizationId) || urlFriendlyName!=null)
+            {
+                Guid userId = (Guid)Membership.GetUser().ProviderUserKey;
+                UserOrganizationHistory userHistory = null;
+
+
+                using (CrowdReliefDBDataContext dc = new CrowdReliefDBDataContext())
+                {
+
+                    if (!String.IsNullOrEmpty(urlFriendlyName) && organizationId == null)
+                    {
+                        var organizationIdCheck = (from o in dc.Organizations
+                                                   where o.URLFriendlyName == urlFriendlyName
+                                                   select new { o.OrganizationId }).SingleOrDefault();
+
+                        if (organizationIdCheck.OrganizationId != Guid.Empty)
+                        {
+                            organizationId = organizationIdCheck.OrganizationId.ToString();
+                        }
+                    }
+                    var userOrg = dc.UserOrganizations
+                                .FirstOrDefault(uo => uo.UserId == userId && uo.OrganizationId == new Guid(organizationId));
+                    int? previousStatus = null;
+
+                    if (userOrg == null)
+                    {
+						//User is not yet a member, add them.
+                        userOrg = new UserOrganization
+                        {
+                            UserOrganizationId = Guid.NewGuid(),
+                            UserId = userId,
+                            OrganizationId = new Guid(organizationId),
+                            ShowTeamLogo = false,
+                            TeamVerifiedDate = DateTime.Now,
+                            IsPrimary = false,
+                            IsPreviousOwner = false,
+                            IsTeamAdministrator = false,
+                            IsOwner = false,
+                            Status = (int)RequestStatus.Pending
+                        };
+
+                        dc.UserOrganizations.InsertOnSubmit(userOrg);
+                    }
+                    else
+                    {
+						//Put them back into pending mode.
+                        previousStatus = userOrg.Status;
+                        userOrg.Status = (int)RequestStatus.Pending;
+                        userHistory = dc.UserOrganizationHistories
+                                  .FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
+                    }
+
+                    if (userHistory == null)
+                    {
+                        UserOrganizationHistory history = new UserOrganizationHistory
+                        {
+                            UserOrganizationHistoryId = Guid.NewGuid(),
+                            UserOrganizationId = userOrg.UserOrganizationId,
+                            UserId = userId,
+                            PreviousStatus = (int)RequestStatus.Pending,
+                            StatusChangedOn = DateTime.Now,
+                            DateToReApply = null
+                        };
+
+                        dc.UserOrganizationHistories.InsertOnSubmit(history);
+                    }
+                    else
+                    {
+                        userHistory.PreviousStatus = previousStatus ?? 0;
+                        userHistory.StatusChangedOn = DateTime.Now;
+
+                    }
+                    dc.SubmitChanges();
+
+                    AddNotificationsAndSendEmail(null, EventArgs.Empty);
+                }
+            }
+        }
+        Response.Redirect(Request.RawUrl);
+    }
 
 	public class PartnerLogo
 	{

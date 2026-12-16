@@ -3,8 +3,9 @@
 <%@ Register Src="~/V1/UserControls/TeamHeader2.ascx" TagPrefix="uc1" TagName="TeamHeader" %>
 <%@ Register Src="~/V1/UserControls/TeamFooter2.ascx" TagPrefix="uc1" TagName="TeamFooter" %>
 <%@ MasterType VirtualPath="~/V1/MasterPages/Homer.master" %>
-
+	
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="Server">
+	<link rel="stylesheet" href="/Homer/vendor/fooTable/css/footable.core.min.css" />
 	<style>
 		.user-detail {
 			border: 1px solid #ddd; /* Light gray border */
@@ -39,490 +40,212 @@
     <uc1:TeamHeader runat="server" ID="ucTeamHeader" />
     <div class="panel-heading hbuilt">
         <div class="font-normal">
-            <h3 class="m-b-none"><i class="fa fa-clock-o"></i> Timesheet Management</h3>
-            <small class="text-muted">Choose a deployment to update the time and info.</small>
-				<h4>How to update time.</h4>
-				<ol>
-					<li>
-						Choose a deployment by clicking on the Deployment Name you want to edit.
-					</li>
-					<li>
-						Use the slider to adjust by the hour, then select the green Update Time Out button. Once done, the blue button will not be able to be used until you refresh the page.
-						(Faster but less accruate.)
-					</li>
-					<li>
-						Use the blue edit button to be more exact. This will open a new window where you will be able to precisely edit time. (Takes more time, but 100% accurate.)
-					</li>
-					<li>
-						Click the blue 'Insert A New Timesheet Record' to add a new time entry.
-					</li>
-				</ol>
+           <h2 class="no-margins"><i class="fa fa-clock-o"></i> Team Time Summary</h2>
+			<small>A lifetime summary of recorded time for all team members in this organization.</small>
+
+			<br /><br />
+
+			<h4><strong>How to read this report.</strong></h4>
+			<ol>
+				<li>Each row represents a unique team member who has recorded time within this organization.</li>
+				<li><strong>Deployments</strong> reflects the total number of unique events or deployments the member has participated in.</li>
+				<li><strong>Total Days</strong> reflects the total number of unique days the member has recorded time.</li>
+				<li><strong>Total Hours</strong> reflects the lifetime hours worked. If a punch-out record is missing, a default of 8 hours is applied, capped at midnight for that day.</li>
+			</ol>
         </div>
     </div>
-    <div class="panel-body">
-		<asp:Repeater ID="rptDeployments" runat="server" OnItemDataBound="rptDeployments_ItemDataBound">
-			<HeaderTemplate>
-				<div class="panel-group" id="accordion" role="tablist" aria-multiselectable="true">
-			</HeaderTemplate>
-			<ItemTemplate>
-				<div class="panel panel-default">
-					<div class="panel-heading" role="tab" id="heading<%# Container.ItemIndex %>">
-						<h4 class="panel-title">
-							<a data-toggle="collapse" data-parent="#accordion" href="#collapse<%# Container.ItemIndex %>" aria-expanded="true" aria-controls="collapse<%# Container.ItemIndex %>">
-								<%# Eval("DeploymentName") %> - <%# Eval("DisasterName") %>
-							</a>
-						</h4>
-					</div>
-					<div id="collapse<%# Container.ItemIndex %>" class="panel-collapse collapse" role="tabpanel" aria-labelledby="heading<%# Container.ItemIndex %>">
-						<div class="panel-body">
-							<div>
-								<button type="button" class="btn btn-primary m-b-lg" data-toggle="modal" data-target="#addTimesheetModal" data-organizationeventid="<%# Eval("OrganizationEventId") %>">
-									Insert A New Timesheet Record
-								</button>
-							</div>
-							<asp:Repeater ID="rptUsers" runat="server">
-								<ItemTemplate>
-									<div class="user-detail" style='<%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "background-color:#d4edda;" : "" %>'>
-										<div class="card-header-container">
-											<div class="card-header">
-												<button type="button" id="btnApprove<%# Eval("TimesheetId") %>" class="btn btn-success btn-approve-timesheet pull-right" data-timesheetid="<%# Eval("TimesheetId") %>" <%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "disabled" : "" %>>
-													Approve
-												</button>
-												<strong><%# Eval("FullName") %></strong>
-											</div>
-											<div class="card-body gy-3">
-												<small>
-												<%# Eval("Email") %>
-												<br />
-												<%# Eval("PhoneNumber") %></small>
-											</div>
-											<div class="card-body gy-3 panel-body" style="margin:20px 0px;">
-												<%# Eval("Description") %></small>
-											</div>
-										</div>
-										<p>
-											<h4 id="totalTime<%# Eval("TimesheetId") %>" style='<%# Eval("IsTotalTimeRed").ToString() == "True" ? "color:red;" : Eval("TotalTime").ToString() == "0.00" ? "color:red;" : "" %>'>
-												Total Time: <%# Eval("TotalTime") %> hours
-											</h4>
-											<br />
-											➡️ <%# Eval("TimeIn", "{0:M/d/yyyy h:mm tt}") %>
-											<br />
-											⬅️ <span id="timeOutDisplay<%# Eval("TimesheetId") %>"><%# Eval("TimeOutDisplay") %></span>
-										</p>
-										<!-- Slider Control -->
-										<div>
-											<label for="slider<%# Eval("TimesheetId") %>">Set Total Hours To: <span id="sliderValue<%# Eval("TimesheetId") %>">8</span> hours</label>
-											<input type="range" id="slider<%# Eval("TimesheetId") %>" min="1" max="24" value="8"  <%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "disabled" : "" %>/>
-										</div>
 
-										<!-- Update Button -->
-										<div class="row">
-											<div class="col-xs-12">
-												<button style="margin:5px;" type="button" id="btnTimeUpdate" class="btn btn-success pull-left" onclick="updateTimeOut('<%# Eval("TimesheetId") %>', '<%# Eval("TimeIn", "{0:yyyy-MM-ddTHH:mm:ss}") %>')" <%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "disabled" : "" %>>
-													Update Slider Time Out
-												</button>
-												<div class="pull-right">
-													<button style="margin:5px;" type="button" id="btnEditTime<%# Eval("TimesheetId") %>" class="btn btn-primary" data-toggle="modal" data-target="#editModal" 
-														data-userid="<%# Eval("UserId") %>" 
-														data-timein="<%# Eval("TimeIn", "{0:yyyy-MM-ddTHH:mm:ss}") %>" 
-														data-timeout='<%# Eval("TimeOut") != null ? Eval("TimeOut", "{0:yyyy-MM-ddTHH:mm:ss}") : "NA" %>'
-														 <%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "disabled" : "" %>>
-														Edit Details
-													</button>
-													<button style="margin:5px;" type="button" class="btn btn-danger btn-delete-timesheet" data-timesheetid="<%# Eval("TimesheetId") %>" <%# Eval("IsApproved") != null && Eval("IsApproved").ToString() == "True" ? "disabled" : "" %>>
-														Delete
-													</button>
-													<br />
-													<small><small><%# Eval("TimesheetId") %></small></small>
-												</div>
-											</div>
-										</div>
-									</div>
+
+		<div class="panel-body">
+			<div class="row m-t-sm">
+				<div class="col-xs-6 m-b-lg">
+					<h3 class="no-margins font-extra-bold text-success">
+						<asp:Label ID="lblContributingMembers" runat="server" />
+						<small class="text-success font-bold">MEMBERS</small>
+					</h3>
+					<div class="font-bold"><i class="fa fa-level-up text-success"></i> CONTRIBUTED TIME</div>
+				</div>
+				<div class="col-xs-6 m-b-lg">
+					<h3 class="no-margins font-extra-bold text-success">
+						<asp:Label ID="lblTotalDeployments" runat="server" />
+						<small class="text-success font-bold">DEPLOYMENTS</small>
+					</h3>
+					<div class="font-bold"><i class="fa fa-level-up text-success"></i> PARTICIPATED IN</div>
+				</div>
+				<div class="col-xs-6 m-b-lg">
+					<h3 class="no-margins font-extra-bold text-success">
+						<asp:Label ID="lblTotalDays" runat="server" />
+						<small class="text-success font-bold">DAYS</small>
+					</h3>
+					<div class="font-bold"><i class="fa fa-level-up text-success"></i> VOLUNTEERED</div>
+				</div>
+				<div class="col-xs-6 m-b-lg">
+					<h3 class="no-margins font-extra-bold text-success">
+						<asp:Label ID="lblHours" runat="server" />
+						<small class="text-success font-bold">HOURS</small>
+					</h3>
+					<div class="font-bold"><i class="fa fa-level-up text-success"></i> WORKED</div>
+				</div>
+				<div class="col-xs-12 m-b-lg">
+					<h3 class="no-margins font-extra-bold text-success">
+						<asp:Label ID="lblOffset" runat="server" />
+					</h3>
+					<div class="font-bold"><i class="fa fa-level-up text-success"></i> POTENTIAL OFFSET</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-xs-12">
+					<!-- Search Box -->
+					<div class="footable-filter-control input-group" style="margin-bottom:10px;">
+
+						<%-- Child org links (only shown if children exist) --%>
+						<asp:Panel ID="pnlChildOrgs" runat="server" Visible="false" CssClass="m-b-md">
+							<h5><i class="fa fa-sitemap"></i> Child Organizations</h5>
+							<asp:Repeater ID="rptChildOrgs" runat="server">
+								<ItemTemplate>
+									<a href='/V1/NonProfitAdministration/TimeSheets.aspx?userActionModal=false&organizationId=<%# Eval("OrganizationId") %>' 
+									   class="btn btn-xs btn-default m-r-xs m-b-xs">
+										<i class="fa fa-users"></i> <%# Eval("Name") %>
+									</a>
 								</ItemTemplate>
 							</asp:Repeater>
-						</div>
-					</div>
-				</div>
-			</ItemTemplate>
-			<FooterTemplate>
-				</div>
-			</FooterTemplate>
-		</asp:Repeater>
-    </div>
+						</asp:Panel>
 
+						<%-- Filter dropdown --%>
+						<asp:Panel ID="pnlOrgFilter" runat="server" Visible="false" CssClass="form-horizontal m-b-md">
+							<div class="form-group">
+								<label class="col-sm-2 control-label">Filter By</label>
+								<div class="col-sm-4">
+									<asp:DropDownList ID="ddlOrgFilter" runat="server" 
+										CssClass="form-control m-b"
+										AutoPostBack="true"
+										OnSelectedIndexChanged="ddlOrgFilter_SelectedIndexChanged">
+									</asp:DropDownList>
+								</div>
+							</div>
+						</asp:Panel>
 
+						<input type="text" class="form-control" id="gvTeamTimeListSearch" placeholder="Search team members..." />
+						<span class="input-group-btn">
+							<button class="btn btn-default" type="button" id="btnClearSearch">
+								<i class="fa fa-times"></i>
+							</button>
+						</span>
+					</div>
 
-	<div class="modal fade" id="addTimesheetModal" tabindex="-1" role="dialog" aria-labelledby="addTimesheetModalLabel" aria-hidden="true">
-		<div class="modal-dialog" role="document">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="addTimesheetModalLabel">Add A New Timesheet Record</h5>
-					<button type="button" class="close m-b-md" data-dismiss="modal" aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-					<input type="hidden" id="hfOrganizationEventId" />
-					<div class="form-group">
-						<label for="userSearch">User</label>
-						<input type="text" id="userSearch" class="form-control" placeholder="Search for a user" />
-					</div>
-					<div class="form-group">
-						<label for="positionSelect">Position</label>
-						<select id="positionSelect" class="form-control"></select>
-					</div>
-					<div class="form-group">
-						<label for="txtdescription">Detailed Description of Work</label>
-						<textarea id="txtdescription" class="form-control" rows="3"></textarea>
-					</div>
-					<div class="form-group">
-						<label for="deploymentDate">Date</label>
-						<input type="date" id="deploymentDate" class="form-control" />
-					</div>
-					<div class="form-group">
-						<label for="arrivalTime">Arrival Time</label>
-						<input type="time" id="arrivalTime" class="form-control" value="08:00" />
-					</div>
-					<div class="form-group">
-						<label for="departureTime">Departure Time</label>
-						<input type="time" id="departureTime" class="form-control" value="16:00" />
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-					<button type="button" class="btn btn-primary" onclick="addTimesheet()">Add Timesheet</button>
-				</div>
-			</div>
-		</div>
-	</div>
+					<span class="pull-right"><i class="glyphicon glyphicon-time"style='color: #d9534f'></i> = Missing Time Entries</span>
 
-
-
-
-
-	<div class="modal fade" id="editModal" tabindex="-1" role="dialog" aria-labelledby="editModalLabel" aria-hidden="true">
-		<div class="modal-dialog" role="document">
-			<div class="modal-content">
-				<div class="modal-header">
-					<h5 class="modal-title" id="editModalLabel">Edit Total Time</h5>
-					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
-						<span aria-hidden="true">&times;</span>
-					</button>
-				</div>
-				<div class="modal-body">
-					<input type="hidden" id="hfUserId" />
-					<div class="form-group">
-						<label for="timeIn">Time In</label>
-						<input type="datetime-local" id="timeIn" class="form-control" />
-					</div>
-					<div class="form-group">
-						<label for="timeOut">Time Out</label>
-						<input type="datetime-local" id="timeOut" class="form-control" />
-					</div>
-				</div>
-				<div class="modal-footer">
-					<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-					<button type="button" class="btn btn-primary" onclick="saveTime()">Save changes</button>
+					<asp:GridView ID="gvTeamTimeList" runat="server" AutoGenerateColumns="false"
+						CssClass="footable table table-striped"
+						UseAccessibleHeader="true"
+						data-paging="true"
+						data-filtering="true"
+						data-sorting="true"
+						data-filter="#gvTeamTimeListSearch">
+						<HeaderStyle CssClass="footable-header" />
+						<Columns>	
+							<asp:TemplateField HeaderText="" ItemStyle-CssClass="col-xs-1" HeaderStyle-CssClass="col-xs-1">
+								<ItemTemplate>
+									<a href='/V1/Profile/Time.aspx?userid=<%# Eval("UserId") %>' target="_blank" title='<%# (bool)Eval("HasClockingIssue") ? "Clock-out missing" : "View Time" %>'>
+										<span class="glyphicon glyphicon-time" style='color: <%# (bool)Eval("HasClockingIssue") ? "#d9534f" : "#5cb85c" %>'></span>
+									</a>
+								</ItemTemplate>
+							</asp:TemplateField>
+							<asp:BoundField DataField="Lastname" HeaderText="Last Name"
+								ItemStyle-CssClass="col-xs-3"
+								HeaderStyle-CssClass="col-xs-3"
+								SortExpression="Lastname" />
+							<asp:BoundField DataField="Firstname" HeaderText="First Name"
+								ItemStyle-CssClass="col-xs-3"
+								HeaderStyle-CssClass="col-xs-3"
+								SortExpression="Firstname" />
+							<asp:BoundField DataField="TotalDeployments" HeaderText="Deployments"
+								ItemStyle-CssClass="col-xs-2"
+								HeaderStyle-CssClass="col-xs-2"
+								SortExpression="TotalDeployments" />
+							<asp:BoundField DataField="TotalDays" HeaderText="Total Days"
+								ItemStyle-CssClass="col-xs-2"
+								HeaderStyle-CssClass="col-xs-2"
+								SortExpression="TotalDays" />
+							<asp:BoundField DataField="TotalHours" HeaderText="Total Hours"
+								DataFormatString="{0:N2}"
+								ItemStyle-CssClass="col-xs-2"
+								HeaderStyle-CssClass="col-xs-2"
+								SortExpression="TotalHours" />
+							<asp:BoundField DataField="TotalImpact" HeaderText="Impact"
+								DataFormatString="{0:C}"
+								ItemStyle-CssClass="col-xs-2"
+								HeaderStyle-CssClass="col-xs-2"
+								SortExpression="TotalImpact" />
+						</Columns>
+					</asp:GridView>
 				</div>
 			</div>
 		</div>
-	</div>
+    <uc1:TeamFooter runat="server" ID="ucTeamFooter" />
+	
+	<script src="/Homer/vendor/iCheck/icheck.min.js"></script>
+	<script src="/Homer/vendor/sparkline/index.js"></script>
+	<script src="/Homer/vendor/fooTable/dist/footable.all.min.js"></script>
 	<script>
-		$(document).on('click', '.btn-approve-timesheet', function () {
-			var $btn = $(this);
-			var timesheetId = $btn.data('timesheetid');
-
-			Swal.fire({
-				title: 'Are you sure?',
-				text: "This will permanently approve the timesheet record, it cannot be un-done without system approval.",
-				icon: 'question',
-				showCancelButton: true,
-				confirmButtonColor: '#28a745',
-				cancelButtonColor: '#d33',
-				confirmButtonText: 'Yes, approve it!'
-			}).then((result) => {
-				if (result.isConfirmed) {
-					$.ajax({
-						type: "POST",
-						url: "Timesheets.aspx/ApproveTimesheet",
-						contentType: "application/json; charset=utf-8",
-						data: JSON.stringify({ timesheetId: timesheetId }),
-						dataType: "json",
-						success: function (response) {
-							if (response.d && response.d.success) {
-								// Change the background color of the user-detail div
-								var $userDetail = $btn.closest('.user-detail');
-								$userDetail.css('background-color', '#d4edda'); // Subtle green
-								// Disable all buttons within the user-detail panel
-								$userDetail.find('button').prop('disabled', true);
-								// Disable the slider within the user-detail panel
-								$userDetail.find('input[type="range"]').prop('disabled', true);
-								Swal.fire('Approved!', 'The timesheet record has been approved.', 'success');
-							} else {
-								Swal.fire('Error', (response.d && response.d.message) ? response.d.message : 'Unknown error', 'error');
-							}
-						},
-						error: function () {
-							Swal.fire('Error', 'An error occurred while approving the timesheet.', 'error');
-						}
-					});
-				}
-			});
-		});
-
-
-
-
-		$(document).on('click', '.btn-delete-timesheet', function () {
-			var $btn = $(this);
-			var timesheetId = $btn.data('timesheetid');
-
-			Swal.fire({
-				title: 'Are you sure?',
-				text: "This will delete the timesheet record.",
-				icon: 'warning',
-				showCancelButton: true,
-				confirmButtonColor: '#d33',
-				cancelButtonColor: '#3085d6',
-				confirmButtonText: 'Yes, delete it!'
-			}).then((result) => {
-				if (result.isConfirmed) {
-					$.ajax({
-						type: "POST",
-						url: "Timesheets.aspx/DeleteTimesheet",
-						contentType: "application/json; charset=utf-8",
-						data: JSON.stringify({ timesheetId: timesheetId }),
-						dataType: "json",
-						success: function (response) {
-							if (response.d && response.d.success) {
-								$btn.closest('.user-detail').remove();
-								Swal.fire('Deleted!', 'The timesheet record has been deleted.', 'success');
-							} else {
-								Swal.fire('Error', (response.d && response.d.message) ? response.d.message : 'Unknown error', 'error');
-							}
-						},
-						error: function () {
-							Swal.fire('Error', 'An error occurred while deleting the timesheet.', 'error');
-						}
-					});
-				}
-			});
-		});
-
-
-
-
 		$(document).ready(function () {
-			// Open modal and set OrganizationEventId
-			$('#addTimesheetModal').on('show.bs.modal', function (event) {
-				var button = $(event.relatedTarget);
-				var organizationEventId = button.data('organizationeventid');
-				$('#hfOrganizationEventId').val(organizationEventId);
+			try {
+				var table = $('#ContentPlaceHolder1_gvTeamTimeList');
 
-				// Populate positions dropdown
-				$.ajax({
-					type: 'POST',
-					url: 'Timesheets.aspx/GetPositions',
-					contentType: 'application/json; charset=utf-8',
-					data: JSON.stringify({ organizationId: '<%= organizationId %>' }),
-					dataType: 'json',
-					success: function (response) {
-						var positions = response.d;
-						var positionSelect = $('#positionSelect');
-						positionSelect.empty();
-						positions.forEach(function (position) {
-							positionSelect.append(new Option(position.Name, position.PositionId));
-						});
-					},
-					error: function () {
-						alert('Failed to load positions.');
-					}
+				// Add average columns to header
+				table.find('thead tr').append('<th class="col-xs-2">Avg Hours/Day</th>');
+				table.find('thead tr').append('<th class="col-xs-2">Avg Hours/Deployment</th>');
+
+				// Calculate and append averages BEFORE prepending the # column
+				table.find('tbody tr').each(function () {
+					var $cells = $(this).find('td');
+					var deployments = parseFloat($cells.eq(2).text().replace(/,/g, '')) || 0;
+					var totalDays = parseFloat($cells.eq(3).text().replace(/,/g, '')) || 0;
+					var totalHours = parseFloat($cells.eq(4).text().replace(/,/g, '')) || 0;
+
+					var avgPerDay = totalDays > 0 ? (totalHours / totalDays).toFixed(2) : '0.00';
+					var avgPerDeployment = deployments > 0 ? (totalHours / deployments).toFixed(2) : '0.00';
+
+					$(this).append('<td class="col-xs-2">' + avgPerDay + '</td>');
+					$(this).append('<td class="col-xs-2">' + avgPerDeployment + '</td>');
 				});
-			});
 
-			// Autocomplete for user search
-			$('#userSearch').autocomplete({
-				appendTo: '#addTimesheetModal', // Append the dropdown to the modal
-				source: function (request, response) {
-					$.ajax({
-						type: 'POST',
-						url: 'Timesheets.aspx/SearchUsers',
-						contentType: 'application/json; charset=utf-8',
-						data: JSON.stringify({ searchTerm: request.term, organizationId: '<%= organizationId %>' }),
-						dataType: 'json',
-						success: function (data) {
-							response($.map(data.d, function (item) {
-								return { label: item.FullName, value: item.UserId };
-							}));
-						},
-						error: function () {
-							alert('Failed to search users.');
-						}
-					});
-				},
-				select: function (event, ui) {
-					$('#userSearch').val(ui.item.label);
-					$('#userSearch').data('selectedUserId', ui.item.value);
-					// Prevent the default behavior of setting the value to UserId
-					return false;
-				}
-			});
-		});
-
-		// Add timesheet
-		function addTimesheet() {
-			var organizationEventId = $('#hfOrganizationEventId').val();
-			var userId = $('#userSearch').data('selectedUserId');
-			var positionId = $('#positionSelect').val();
-			var txtdescription = $('#txtdescription').val();
-			var deploymentDate = $('#deploymentDate').val();
-			var arrivalTime = $('#arrivalTime').val();
-			var departureTime = $('#departureTime').val();
-
-			$.ajax({
-				type: 'POST',
-				url: 'Timesheets.aspx/AddTimesheet',
-				contentType: 'application/json; charset=utf-8',
-				data: JSON.stringify({
-					organizationEventId: organizationEventId,
-					organizationId: '<%= organizationId %>',
-					userId: userId,
-					positionId: positionId,
-					description: txtdescription,
-					deploymentDate: deploymentDate,
-					arrivalTime: arrivalTime,
-					departureTime: departureTime
-				}),
-				dataType: 'json',
-				success: function (response) {
-					if (response.d.success) {
-						Swal.fire('Success', 'Timesheet added successfully!', 'success');
-						// Add the new record to the top of the user-detail list
-						var newRecord = response.d.newRecordHtml;
-						$('#collapse' + organizationEventId + ' .panel-body').prepend(newRecord);
-						$('#addTimesheetModal').modal('hide');
-					} else {
-						Swal.fire('Error', response.d.message, 'error');
-					}
-				},
-				error: function () {
-					Swal.fire('Error', 'An error occurred while adding the timesheet.', 'error');
-				}
-			});
-		}
+				// Now prepend the # column
+				table.find('thead tr').prepend('<th class="col-xs-1">#</th>');
+				table.find('tbody tr').each(function (index) {
+					$(this).prepend('<td class="col-xs-1">' + (index + 1) + '</td>');
+				});
 
 
+				table.find('thead th:eq(0)').attr('data-type', 'numeric');
+				table.find('thead th:eq(1)').attr('data-type', 'alpha').attr('data-sort-initial', 'ascending');
+				table.find('thead th:eq(2)').attr('data-type', 'alpha');
+				table.find('thead th:eq(3)').attr('data-type', 'numeric').attr('data-hide', 'phone');
+				table.find('thead th:eq(4)').attr('data-type', 'numeric');
+				table.find('thead th:eq(5)').attr('data-type', 'numeric');
+				table.find('thead th:eq(6)').attr('data-type', 'numeric').attr('data-hide', 'phone');
+				table.find('thead th:eq(7)').attr('data-type', 'numeric').attr('data-hide', 'phone');
+				table.find('thead th:eq(8)').attr('data-type', 'numeric').attr('data-hide', 'phone');
 
+				table.footable({
+					sort: true,
+					filter: {
+						enabled: true,
+						input: '#gvTeamTimeListSearch',
+						timeout: 300,
+						minimum: 1
+					},
+					paginate: true,
+					pageSize: 3000
+				});
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-		$('#editModal').on('show.bs.modal', function (event) {
-			var button = $(event.relatedTarget); // Button that triggered the modal
-			var userId = button.data('userid');
-			var timeIn = button.data('timein');
-			var timeOut = button.data('timeout');
-
-			var modal = $(this);
-			modal.find('#hfUserId').val(userId);
-			modal.find('#timeIn').val(timeIn);
-			modal.find('#timeOut').val(timeOut);
-		});
-
-		function saveTime() {
-			var userId = $('#hfUserId').val();
-			var timeIn = $('#timeIn').val();
-			var timeOut = $('#timeOut').val();
-
-			$.ajax({
-				type: 'POST',
-				url: 'Timesheets.aspx/UpdateTimesheet',
-				contentType: 'application/json; charset=utf-8',
-				data: JSON.stringify({ userId: userId, timeIn: timeIn, timeOut: timeOut }),
-				dataType: 'json',
-				success: function (response) {
-					if (response.d.success) {
-						alert('Time updated successfully!');
-						location.reload();
-					} else {
-						alert('Failed to update time.');
-					}
-				},
-				error: function () {
-					alert('An error occurred while updating the time.');
-				}
-			});
-		}
-
-		// Update slider value display and deactivate btnEditTime
-		document.addEventListener("input", function (event) {
-			if (event.target.type === "range") {
-				const sliderId = event.target.id; // Get the slider's ID
-				const sliderValueId = "sliderValue" + sliderId.replace("slider", ""); // Match the corresponding span ID
-				const sliderValueElement = document.getElementById(sliderValueId);
-				if (sliderValueElement) {
-					sliderValueElement.innerText = event.target.value; // Update the displayed value
-				}
-
+				$('#btnClearSearch').on('click', function () {
+					$('#gvTeamTimeListSearch').val('');
+					table.trigger('footable_filter', { filter: '' });
+				});
+			} catch (e) {
+				console.log('FooTable init error: ' + e);
 			}
 		});
-
-		// AJAX call to update TimeOut
-		function updateTimeOut(timesheetId, timeIn) {
-			event.preventDefault();
-
-			const slider = document.getElementById("slider" + timesheetId);
-			const hours = parseInt(slider.value);
-
-			$.ajax({
-				type: "POST",
-				url: "Timesheets.aspx/UpdateTimeOut",
-				contentType: "application/json; charset=utf-8",
-				data: JSON.stringify({ timesheetId: timesheetId, timeIn: timeIn, hours: hours }),
-				dataType: "json",
-				success: function (response) {
-					if (response.d.success) {
-
-						// Update TimeOutDisplay
-						const timeOutElement = document.querySelector(`#timeOutDisplay${timesheetId}`);
-						if (timeOutElement) {
-							timeOutElement.innerText = response.d.timeOutDisplay; // Update with new TimeOutDisplay
-						}
-
-						// Update TotalTime
-						const totalTimeElement = document.querySelector(`#totalTime${timesheetId}`);
-						if (totalTimeElement) {
-							totalTimeElement.innerText = "Total Time: " + `${response.d.totalTime} hours`; // Update with new TotalTime
-						}
-
-						// Deactivate the corresponding btnEditTime button
-						const btnEditTime = document.querySelector(`#btnEditTime${timesheetId}`);
-						if (btnEditTime) {
-							btnEditTime.disabled = true; // Disable the button
-						}
-					} else {
-						alert("Failed to update TimeOut: " + response.d.message);
-					}
-				},
-				error: function () {
-					alert("An error occurred while updating TimeOut.");
-				}
-			});
-		}
-	</script>
-    <uc1:TeamFooter runat="server" ID="ucTeamFooter" />
+		</script>
 </asp:Content>

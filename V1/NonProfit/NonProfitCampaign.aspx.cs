@@ -181,7 +181,7 @@ public partial class V1_NonProfit_NonProfitCampaign : BaseOrganizationWebForm
 
         //ucTimeBoard.organizationEventId = organizationEvent.oe.OrganizationEventId;
 
-        rpNonProfitPeople.DataSource = peopleList;
+        rpNonProfitPeople.DataSource = peopleList.Distinct();
         rpNonProfitPeople.DataBind();
 
         //Master.PageTitle = organizationEvent.oe.CampaignName + " by " + organizationEvent.o.Name + " - Stability";

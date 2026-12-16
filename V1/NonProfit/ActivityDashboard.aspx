@@ -104,17 +104,41 @@
 												</small>
 											</div>
 											<div class="row m-t-sm">
-												<div class="col-lg-6 m-b-lg">
-													<h3 class="no-margins font-extra-bold text-success"><asp:Label id="lblContributingMembers" runat="server"></asp:Label> MEMBERS</h3>
-													<div class="font-bold"> <i class="fa fa-level-up text-success"></i> CONTRIBUTED TIME</div>
-												</div>
-												<div class="col-lg-6 m-b-lg">
-													<h3 class="no-margins font-extra-bold text-success m-b-lg"><asp:Label id="lblHours" runat="server"></asp:Label></h3>
-													<div class="font-bold"> <i class="fa fa-level-up text-success"></i> HOURS WORKED</div>
-												</div>
-												<div class="col-lg-6 m-b-lg">
-													<h3 class="no-margins font-extra-bold text-success m-b-lg"><asp:Label id="lblOffset" runat="server"></asp:Label></h3>
-													<div class="font-bold"><i class="fa fa-level-up text-success"></i> POTENTIAL OFFSET</div>
+												<div class="row m-t-sm">
+													<div class="col-xs-6 m-b-lg">
+														<h3 class="no-margins font-extra-bold text-success">
+															<asp:Label ID="lblContributingMembers" runat="server" />
+															<small class="text-success font-bold">MEMBERS</small>
+														</h3>
+														<div class="font-bold"><i class="fa fa-level-up text-success"></i> CONTRIBUTED TIME</div>
+													</div>
+													<div class="col-xs-6 m-b-lg">
+														<h3 class="no-margins font-extra-bold text-success">
+															<asp:Label ID="lblTotalDeployments" runat="server" />
+															<small class="text-success font-bold">DEPLOYMENTS</small>
+														</h3>
+														<div class="font-bold"><i class="fa fa-level-up text-success"></i> PARTICIPATED IN</div>
+													</div>
+													<div class="col-xs-6 m-b-lg">
+														<h3 class="no-margins font-extra-bold text-success">
+															<asp:Label ID="lblTotalDays" runat="server" />
+															<small class="text-success font-bold">DAYS</small>
+														</h3>
+														<div class="font-bold"><i class="fa fa-level-up text-success"></i> VOLUNTEERED</div>
+													</div>
+													<div class="col-xs-6 m-b-lg">
+														<h3 class="no-margins font-extra-bold text-success">
+															<asp:Label ID="lblHours" runat="server" />
+															<small class="text-success font-bold">HOURS</small>
+														</h3>
+														<div class="font-bold"><i class="fa fa-level-up text-success"></i> WORKED</div>
+													</div>
+													<div class="col-xs-12 m-b-lg">
+														<h3 class="no-margins font-extra-bold text-success">
+															<asp:Label ID="lblOffset" runat="server" />
+														</h3>
+														<div class="font-bold"><i class="fa fa-level-up text-success"></i> POTENTIAL OFFSET</div>
+													</div>
 												</div>
 												 <div class="col-xs-12 text-right no-padding">
 													<small class="muted">

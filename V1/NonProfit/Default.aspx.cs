@@ -217,14 +217,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
                                    select uo;
 
 
-            UserOrganization request = dc.UserOrganizations.FirstOrDefault(rr => rr.UserId == userId && rr.OrganizationId == new Guid(organizationId));
 
-            int? userStatus = null;
-
-            if (request != null)
-            {
-				userStatus = request.Status;
-            }
 
             var userOrg = dc.UserOrganizations.FirstOrDefault(uo => uo.UserId == userId && uo.OrganizationId == new Guid(organizationId));
 
@@ -236,6 +229,14 @@ public partial class V1_NonProfit_Default : BaseWebForm
                                 .FirstOrDefault(uh => uh.UserOrganizationId == userOrg.UserOrganizationId);
             }
             DateTime currentRequestTime = DateTime.Now;
+
+            int? userStatus = null;
+
+            UserOrganization request = dc.UserOrganizations.FirstOrDefault(rr => rr.UserId == userId && rr.OrganizationId == new Guid(organizationId));
+            if (request != null)
+            {
+				userStatus = request.Status;
+            }
             if (userStatus != null)
             {
                 if (userStatus == (int)RequestStatus.Pending)
@@ -535,6 +536,7 @@ public partial class V1_NonProfit_Default : BaseWebForm
         }
         Response.Redirect(Request.RawUrl);
     }
+
     protected void lbVolunteer_Click(object sender, EventArgs e)
     {
         if (!User.Identity.IsAuthenticated)

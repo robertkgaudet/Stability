@@ -141,117 +141,13 @@ public partial class V1_NonProfit_ActivityDashboard : BaseWebForm
 		////////////////////////
 		#endregion
 
-
-		var organizationEvents = from oe in dc.OrganizationEvents
-								 where oe.OrganizationId == new Guid(organizationId)
-								 select new { oe.VolunteerHourlyRate, oe.OrganizationEventId };
-
-		decimal? totalCauseVolunteerValue = 0;
-		decimal? causeVolunteerValue = 0;
-		int totalVolunteerHours = 0;
-
-		// We're looping here to get the rate paid per deployment.
-		foreach (var organizationEvent in organizationEvents)
-		{
-			var result = dc.GetTotalHoursByCause(organizationEvent.OrganizationEventId).FirstOrDefault();
-
-			if (result != null && result.TotalHours.HasValue)
-			{
-				decimal parsedVolunteerHour = result.TotalHours.Value;
-				decimal hourlyRate = organizationEvent.VolunteerHourlyRate ?? 0;
-
-				totalVolunteerHours += Convert.ToInt32(Math.Floor(parsedVolunteerHour));
-				causeVolunteerValue += parsedVolunteerHour * hourlyRate;
-			}
-		}
-
-
-		if (causeVolunteerValue.HasValue)
-		{
-			// Round to 2 decimal places if not null
-			causeVolunteerValue = Math.Round(causeVolunteerValue.Value, 2);
-		}
-		else
-		{
-			// Default to 0 if null
-			causeVolunteerValue = 0;
-		}
-
+		var impact = TeamImpactCalculator.Calculate(organizationId);
 		CultureInfo culture = new CultureInfo("en-US");
-		lblOffset.Text = string.Format(culture, "{0:C}", causeVolunteerValue);
-		lblHours.Text = string.Format(culture, "{0:N0}", totalVolunteerHours);
-
-		var totalVolunteers = (from org in dc.UserOrganizations
-							   where org.OrganizationId == new Guid(organizationId)
-							   && (org.Status == (int)RequestStatus.Approved
-							   || org.Status == (int)RequestStatus.Pending)
-							   select org).Distinct().Count();
-
-		lblTeamCount.Text = totalVolunteers.ToString();
-
-		var deployments = from org in dc.Organizations
-						  join oe in dc.OrganizationEvents on org.OrganizationId equals oe.OrganizationId
-						  join ev in dc.Events on oe.EventId equals ev.EventId
-						  where oe.OrganizationId == new Guid(organizationId)
-						  &&
-						  ev.IsActive == true
-						  &&
-						  org.IsActive == true
-						  &&
-						  oe.IsActive == true
-						  select org;
-
-		lblCauseCount.Text = deployments.Count().ToString();
-
-		var campaigns = from oe in dc.OrganizationEvents
-						join ev in dc.Events on oe.EventId equals ev.EventId
-						where oe.OrganizationId == new Guid(organizationId)
-						select new { oe.OrganizationEventId, oe.URLFriendlyCampaignName, campaignName = oe.CampaignName, oe.EndDate, oe.BeginDate };
-
-		rptActiveCampaigns.DataSource = campaigns.OrderByDescending(d => d.BeginDate).ToList();
-		rptActiveCampaigns.DataBind();
-
-		litStatesCounties.Text = CrowdRelief.Tools.GetImpactedStateCountyStringByTeam(new Guid(organizationId));
-
-		LoadTeamCountGraph(organizationId);
-
-		//var punches = (from t in dc.Timesheets
-		//			   join uoe in dc.UserOrganizationEvents
-		//				   on t.UserOrganizationEventId equals uoe.UserOrganizationEventId
-		//			   join oe in dc.OrganizationEvents
-		//				   on uoe.OrganizationEventId equals oe.OrganizationEventId
-		//			   where oe.OrganizationId == new Guid(organizationId)
-		//					 && t.TimePunch.HasValue
-		//					 && t.UserOrganizationEventId.HasValue
-		//			   select new
-		//			   {
-		//				   t.UserId,
-		//				   t.UserOrganizationEventId,
-		//				   oe.VolunteerHourlyRate,
-		//				   PunchDate = t.TimePunch.Value.Date,
-		//				   TimePunch = t.TimePunch.Value
-		//			   }).ToList();
-
-		var punches = (from t in dc.Timesheets
-               where t.OrganizationId == new Guid(organizationId)
-                     && t.TimePunch.HasValue
-               select new
-               {
-                   t.UserId,
-                   t.UserOrganizationEventId,
-                   VolunteerHourlyRate = 30, // Fixed rate of $30 per hour
-                   PunchDate = t.TimePunch.Value.Date,
-                   TimePunch = t.TimePunch.Value
-               }).ToList();
-
-		int totalTeamMembers = punches
-			.Select(p => p.UserId)
-			.Distinct()
-			.Count();
-
-		lblContributingMembers.Text = totalTeamMembers.ToString();
-
-
+		lblContributingMembers.Text = impact.TotalVolunteers.ToString();
+		lblTotalDeployments.Text = impact.TotalDeployments.ToString();
+		lblTotalDays.Text = impact.TotalDays.ToString("N0");
+		lblHours.Text = string.Format(culture, "{0:N0}", impact.TotalHours);
+		lblOffset.Text = string.Format(culture, "{0:C}", impact.TotalImpact);
 	}
 
 	public void LoadTeamCountGraph(string organizationId)

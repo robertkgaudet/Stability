@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" fill="none">
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="260" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e8f8fa"/>
+      <stop offset="100%" stop-color="#f0f8ff"/>
+    </linearGradient>
+    <linearGradient id="crisisGrad" x1="260" y1="0" x2="520" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1432"/>
+      <stop offset="100%" stop-color="#1a2a52"/>
+    </linearGradient>
+    <linearGradient id="pulseGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e86430"/>
+      <stop offset="100%" stop-color="#f0a030"/>
+    </linearGradient>
+    <filter id="shad" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#0a1432" flood-opacity="0.08"/>
+    </filter>
+    <filter id="shadDark" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="6" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+    <filter id="alertPulse" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- ============================================ -->
+  <!-- LEFT HALF: Blue Sky / Calm Days -->
+  <!-- ============================================ -->
+  <rect x="0" y="0" width="260" height="440" fill="url(#skyGrad)"/>
+
+  <!-- Sun -->
+  <circle cx="60" cy="50" r="22" fill="#f0a030" opacity="0.15"/>
+  <circle cx="60" cy="50" r="14" fill="#f0a030" opacity="0.25"/>
+  <circle cx="60" cy="50" r="8" fill="#f0a030" opacity="0.5"/>
+
+  <!-- Clouds -->
+  <g opacity="0.25">
+    <ellipse cx="140" cy="38" rx="30" ry="10" fill="#1a4dbe"/>
+    <ellipse cx="155" cy="32" rx="20" ry="8" fill="#1a4dbe"/>
+    <ellipse cx="200" cy="56" rx="22" ry="7" fill="#1a4dbe"/>
+  </g>
+
+  <!-- Label -->
+  <text x="130" y="92" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a1432" text-anchor="middle">Blue Sky Days</text>
+  <text x="130" y="108" font-family="system-ui, sans-serif" font-size="9" fill="#8896a8" text-anchor="middle">Track · Verify · Build Trust</text>
+
+  <!-- Calm contributor cards -->
+  <!-- Person 1 -->
+  <g transform="translate(30, 130)" filter="url(#shad)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="white"/>
+    <circle cx="26" cy="26" r="16" fill="#45c8c8" opacity="0.12"/>
+    <circle cx="26" cy="22" r="6" fill="#45c8c8" opacity="0.5"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#45c8c8" opacity="0.35"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432">Maria Torres</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8">248 hrs · Verified ✓</text>
+    <!-- Trust indicator -->
+    <rect x="160" y="16" width="28" height="20" rx="6" fill="#45c8c8" opacity="0.1"/>
+    <text x="174" y="30" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#45c8c8" text-anchor="middle">A+</text>
+  </g>
+
+  <!-- Person 2 -->
+  <g transform="translate(30, 195)" filter="url(#shad)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="white"/>
+    <circle cx="26" cy="26" r="16" fill="#1a4dbe" opacity="0.12"/>
+    <circle cx="26" cy="22" r="6" fill="#1a4dbe" opacity="0.5"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#1a4dbe" opacity="0.35"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432">James Reed</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8">182 hrs · Verified ✓</text>
+    <rect x="160" y="16" width="28" height="20" rx="6" fill="#1a4dbe" opacity="0.1"/>
+    <text x="174" y="30" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#1a4dbe" text-anchor="middle">A</text>
+  </g>
+
+  <!-- Person 3 -->
+  <g transform="translate(30, 260)" filter="url(#shad)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="white"/>
+    <circle cx="26" cy="26" r="16" fill="#f0a030" opacity="0.12"/>
+    <circle cx="26" cy="22" r="6" fill="#f0a030" opacity="0.5"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#f0a030" opacity="0.35"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432">Rotary Club #42</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8">1,240 hrs · 18 members</text>
+    <rect x="160" y="16" width="28" height="20" rx="6" fill="#f0a030" opacity="0.1"/>
+    <text x="174" y="30" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#f0a030" text-anchor="middle">A+</text>
+  </g>
+
+  <!-- Calm status -->
+  <g transform="translate(60, 340)">
+    <rect x="0" y="0" width="140" height="30" rx="15" fill="#45c8c8" opacity="0.1"/>
+    <circle cx="18" cy="15" r="4" fill="#45c8c8"/>
+    <text x="30" y="19" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#45c8c8">All Systems Normal</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- CENTER DIVIDER -->
+  <!-- ============================================ -->
+  <line x1="260" y1="0" x2="260" y2="440" stroke="#1a4dbe" stroke-width="2" opacity="0.2"/>
+
+  <!-- Transform arrow -->
+  <g transform="translate(260, 220)">
+    <circle cx="0" cy="0" r="20" fill="white" stroke="#e86430" stroke-width="2"/>
+    <polygon points="-6,-5 6,0 -6,5" fill="#e86430"/>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- RIGHT HALF: Crisis / Activation -->
+  <!-- ============================================ -->
+  <rect x="260" y="0" width="260" height="440" fill="url(#crisisGrad)"/>
+
+  <!-- Alert indicator -->
+  <g transform="translate(390, 46)" filter="url(#alertPulse)">
+    <circle cx="0" cy="0" r="18" fill="#e86430" opacity="0.15"/>
+    <circle cx="0" cy="0" r="10" fill="#e86430" opacity="0.3"/>
+    <circle cx="0" cy="0" r="5" fill="#e86430"/>
+  </g>
+
+  <!-- Label -->
+  <text x="390" y="92" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="white" text-anchor="middle">Crisis Activation</text>
+  <text x="390" y="108" font-family="system-ui, sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" text-anchor="middle">Deploy · Coordinate · Report</text>
+
+  <!-- Activated contributor cards — same people, now mobilized -->
+  <!-- Person 1 — DEPLOYED -->
+  <g transform="translate(290, 130)" filter="url(#shadDark)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
+    <rect x="0" y="0" width="200" height="52" rx="10" stroke="#45c8c8" stroke-width="1" fill="none" opacity="0.3"/>
+    <circle cx="26" cy="26" r="16" fill="#45c8c8" opacity="0.2"/>
+    <circle cx="26" cy="22" r="6" fill="#45c8c8" opacity="0.7"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#45c8c8" opacity="0.5"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Maria Torres</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)">Feeding Site Lead</text>
+    <!-- Deploy badge -->
+    <rect x="148" y="14" width="44" height="20" rx="6" fill="#e86430"/>
+    <text x="170" y="28" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="white" text-anchor="middle">ACTIVE</text>
+  </g>
+
+  <!-- Person 2 — DEPLOYED -->
+  <g transform="translate(290, 195)" filter="url(#shadDark)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
+    <rect x="0" y="0" width="200" height="52" rx="10" stroke="#1a4dbe" stroke-width="1" fill="none" opacity="0.3"/>
+    <circle cx="26" cy="26" r="16" fill="#1a4dbe" opacity="0.2"/>
+    <circle cx="26" cy="22" r="6" fill="#1a4dbe" opacity="0.7"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#1a4dbe" opacity="0.5"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">James Reed</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)">Logistics Coordinator</text>
+    <rect x="148" y="14" width="44" height="20" rx="6" fill="#e86430"/>
+    <text x="170" y="28" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="white" text-anchor="middle">ACTIVE</text>
+  </g>
+
+  <!-- Team — DEPLOYED -->
+  <g transform="translate(290, 260)" filter="url(#shadDark)">
+    <rect x="0" y="0" width="200" height="52" rx="10" fill="rgba(255,255,255,0.08)"/>
+    <rect x="0" y="0" width="200" height="52" rx="10" stroke="#f0a030" stroke-width="1" fill="none" opacity="0.3"/>
+    <circle cx="26" cy="26" r="16" fill="#f0a030" opacity="0.2"/>
+    <circle cx="26" cy="22" r="6" fill="#f0a030" opacity="0.7"/>
+    <path d="M16,36 Q16,28 26,28 Q36,28 36,36" fill="#f0a030" opacity="0.5"/>
+    <text x="52" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="white">Rotary Club #42</text>
+    <text x="52" y="36" font-family="system-ui, sans-serif" font-size="8" fill="rgba(255,255,255,0.5)">18 members mobilized</text>
+    <rect x="148" y="14" width="44" height="20" rx="6" fill="#f0a030"/>
+    <text x="170" y="28" font-family="system-ui, sans-serif" font-size="7" font-weight="700" fill="white" text-anchor="middle">ACTIVE</text>
+  </g>
+
+  <!-- Activation status -->
+  <g transform="translate(320, 340)">
+    <rect x="0" y="0" width="140" height="30" rx="15" fill="#e86430" opacity="0.2"/>
+    <!-- Pulsing dot -->
+    <circle cx="18" cy="15" r="6" fill="#e86430" opacity="0.3"/>
+    <circle cx="18" cy="15" r="4" fill="#e86430"/>
+    <text x="30" y="19" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#e86430">Event Activated</text>
+  </g>
+
+  <!-- Bottom connector text -->
+  <rect x="160" y="400" width="200" height="28" rx="14" fill="white" filter="url(#shad)"/>
+  <text x="260" y="418" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#0a1432" text-anchor="middle">Same people. Same data. Instant response.</text>
+</svg>

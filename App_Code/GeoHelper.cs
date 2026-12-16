@@ -14,6 +14,9 @@ public static class GeoHelper
 
 	public static GeoResult GetLatLonZipFromCityState(string city, string state)
 	{
+		System.Net.ServicePointManager.SecurityProtocol = 
+		System.Net.SecurityProtocolType.Tls12 | 
+		System.Net.SecurityProtocolType.Tls11;
 		using (var client = new HttpClient())
 		{
 			try { 

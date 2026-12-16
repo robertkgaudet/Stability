@@ -304,7 +304,7 @@
             <hr runat="server" id="hr1"></hr>
             <ul class="mailbox-list" runat="server" id="ulAdmin" visible="false">
                 <li <%=_teamManagement%>>
-                    <asp:HyperLink runat="server" ID="hypTeamManagement" Visible="false"><i class="fa fa-users text-success"></i> Team Management
+                    <asp:HyperLink runat="server" ID="hypTeamManagement" Visible="false"><i class="fa fa-users text-success"></i> Team Settings
                     </asp:HyperLink>
                 </li>
                 <li <%=_caseManagement%>>

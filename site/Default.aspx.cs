@@ -628,6 +628,7 @@ public partial class site_Default : System.Web.UI.Page
 			// Find controls
 			var divMasonryItem = (Panel)e.Item.FindControl("divMasonryItem");
 			var hypDonate = (HyperLink)e.Item.FindControl("hypDonate");
+			var hypJoin = (HyperLink)e.Item.FindControl("hypJoin");
 			var hypTeamPage = (HyperLink)e.Item.FindControl("hypTeamPage");
 			var imgChildOrganization = (Image)e.Item.FindControl("imgChildOrganization");
 			var litChildOrganizationName = (Literal)e.Item.FindControl("litChildOrganizationName");
@@ -642,6 +643,7 @@ public partial class site_Default : System.Web.UI.Page
 			}
 
 			hypTeamPage.NavigateUrl = "https://www.stability.org/team/" + dataItem.URLFriendlyName;
+			hypJoin.NavigateUrl = "https://www.stability.org/join/" + dataItem.URLFriendlyName;
 
 			// Set the organization name
 			litChildOrganizationName.Text = dataItem.Name;

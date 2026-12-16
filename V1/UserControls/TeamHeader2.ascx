@@ -233,57 +233,106 @@
 <%--SECTION: End Header Styles--%>
 
 <script>
-    $(document).ready(function () {
+	// Global scope - called from OnClientClick attributes
+	function confirmLeave() {
+		var btn = document.getElementById('<%= lbleave.ClientID %>');
+		if (btn && btn.getAttribute("data-disabled") === "true") {
+			return false;
+		}
+		event.preventDefault();
 
-		$('.partnerApproval').click(function () {
-			window.location.href = "/V1/NonProfit/TeamPartners.aspx?organizationId=<%=_organizationId%>"; // Change to your desired URL
+		Swal.fire({
+			title: "Are you sure?",
+			text: "You will leave this team!",
+			icon: "warning",
+			showCancelButton: true,
+			confirmButtonText: "Yes, Leave",
+			cancelButtonText: "No, Stay",
+			confirmButtonColor: "#d33",
+		}).then((result) => {
+			if (result.isConfirmed) {
+				__doPostBack('<%= lbleave.UniqueID %>', '');
+			}
+		});
+		return false;
+	}
+
+	function setprimary() {
+		event.preventDefault();
+
+		Swal.fire({
+			title: "Are you sure?",
+			text: "You will set this team as your primary team!",
+			icon: "success",
+			showCancelButton: true,
+			confirmButtonText: "Yes, Set Primary",
+			cancelButtonText: "No",
+			}).then((result) => {
+				if (result.isConfirmed) {
+					__doPostBack('<%= lbprimary.UniqueID %>', '');
+			}
+		});
+		return false;
+	}
+
+	$(document).ready(function () {
+
+		$(document).on('click', '#lbCreateChapter', function (e) {
+			e.preventDefault();
+			window.location.href = '<%=createChapterLink%>';
 		});
 
-        $('.faIdBadgeClick').click(function () {
-            window.location.href = "/IDCard";
-            return false;
-        });
+		$('.partnerApproval').click(function () {
+			window.location.href = "/V1/NonProfit/TeamPartners.aspx?organizationId=<%=_organizationId%>";
+		});
+
+		$('.faIdBadgeClick').click(function () {
+			window.location.href = "/IDCard";
+			return false;
+		});
 
 		$("body").tooltip({ selector: '[data-toggle=tooltip]' });
 
-        var totalAdmins = parseInt($('#<%= hfTeamAdminCount.ClientID %>').val()) || 0;
-        if (totalAdmins === 0) {
-            $('#teamAdminTitle').hide(); 
-        } else if (totalAdmins === 1) {
-            $('#teamAdminTitle').text('Team Administrator').show();
-        } else {
-            $('#teamAdminTitle').text('Team Administrators').show();
+		var totalAdmins = parseInt($('#<%= hfTeamAdminCount.ClientID %>').val()) || 0;
+		if (totalAdmins === 0) {
+			$('#teamAdminTitle').hide();
+		} else if (totalAdmins === 1) {
+			$('#teamAdminTitle').text('Team Administrator').show();
+		} else {
+			$('#teamAdminTitle').text('Team Administrators').show();
 		}
 
-       $(document).on("click", "#btnSendRequest", function (e) {
-           e.preventDefault();
-           var receiverUserIdString = $(this).data("userid");
-           var requestorUserIdString = $(this).data("senderid");
+		// toggle-admin-btn moved inside document.ready
+		$(".toggle-admin-btn").click(function () {
+			var icon = $(this).find("i");
+			var adminPanel = $("#adminPanels");
+			icon.toggleClass("fa-chevron-down fa-chevron-up");
+			adminPanel.collapse("toggle");
+		});
 
-           var $button = $(this);
+		$(document).on("click", "#btnSendRequest", function (e) {
+			e.preventDefault();
+			var receiverUserIdString = $(this).data("userid");
+			var requestorUserIdString = $(this).data("senderid");
+			var $button = $(this);
 
-           $.ajax({
-               type: "POST",
-               url: '/V1/Member/Default.aspx/RequestConnection',
-               data: JSON.stringify({ receiverUserIdString: receiverUserIdString, requestorUserIdString: requestorUserIdString }),
-               contentType: "application/json; charset=utf-8",
-               dataType: "json",
-               success: function () {
-				   $button.replaceWith("<span class='sent-status font-trans'>Connection Pending</span>");
-               },
-               error: function () {
-                   alert("Request failed.");
-               }
-           });
-       });
-   });
-
-
-	$(".toggle-admin-btn").click(function () {
-		var icon = $(this).find("i");
-		var adminPanel = $("#adminPanels");
-		icon.toggleClass("fa-chevron-down fa-chevron-up");
-		adminPanel.collapse("toggle");
+			$.ajax({
+				type: "POST",
+				url: '/V1/Member/Default.aspx/RequestConnection',
+				data: JSON.stringify({
+					receiverUserIdString: receiverUserIdString,
+					requestorUserIdString: requestorUserIdString
+				}),
+				contentType: "application/json; charset=utf-8",
+				dataType: "json",
+				success: function () {
+					$button.replaceWith("<span class='sent-status font-trans'>Connection Pending</span>");
+				},
+				error: function () {
+					alert("Request failed.");
+				}
+			});
+		});
 	});
 
 </script>
@@ -303,12 +352,47 @@
                         <div class="row memberDetail">
                             <div class="col-xs-12 col-lg-12">
 								<div class="row">
-									<div class="col-lg-9">
-										<div style="color:darkslategrey; font-size: 20px; font-weight: 800; margin-right: 10px;"><asp:Literal ID="litTitle" runat="server"></asp:Literal></div>
+									<div class="col-lg-6">
+										<div style="color:darkslategrey; font-size: 20px; font-weight: 800; margin-right: 10px;"><asp:Literal ID="litTitle" runat="server"></asp:Literal> <span class="badge badge-primary" id="isprimaryteam" runat="server" visible="false">Your Primary Team</span></div>
 										<asp:HyperLink ID="hypParentOrganization" runat="server" Visible="false"></asp:HyperLink>
 									</div>
-									<div class="col-lg-3">
-										<span class="badge badge-primary" id="isprimaryteam" runat="server" visible="false">Your Primary Team</span>
+									<div class="col-lg-6">
+										<div class="row">
+											<div class="col-xs-12">
+												<asp:LinkButton 
+													Type="Button"
+													ID="lbCreateChapter" ClientIDMode="Static" runat="server" 
+													CssClass="btn btn-success btn-large createChapterButton pull-right m-l-md" 
+													Text="Create Chapter" 
+													Visible="false"></asp:LinkButton>
+												<asp:LinkButton 
+													ID="lbVolunteer" runat="server" 
+													OnClick="lbVolunteer_Click" 
+													CssClass="btn btn-success btn-large volunteerButton pull-right m-l-md" 
+													Text="Join This Team" 
+													Visible="false"></asp:LinkButton>
+												<asp:Button 
+													ID="btnActiveVolunteer" runat="server" 
+													CssClass="btn btn-light btn-large pull-right m-l-md" 
+													Visible="false" />
+												<asp:LinkButton 
+													ID="lbleave" runat="server" 
+													Text="Leave This Team" 
+													CssClass="btn btn-danger btn-large pull-right m-l-md"
+													OnClick="lbleave_Click" 
+													OnClientClick="return confirmLeave();" 
+													CausesValidation="false" 
+													Visible="false"></asp:LinkButton>
+												<asp:LinkButton 
+													ID="lbprimary" runat="server" 
+													Text="Set Primary Team" 
+													CssClass="btn btn-success btn-large pull-right m-l-md"
+													OnClick="lbprimary_Click" 
+													OnClientClick="return setprimary();" 
+													CausesValidation="false" 
+													Visible="false"></asp:LinkButton>
+											</div>
+										</div>
 									</div>
 								</div>
                                 <p style="font-size: 16px;">

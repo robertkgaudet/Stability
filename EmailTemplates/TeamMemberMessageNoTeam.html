@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+	<style>
+		body {
+			font-family: Arial, sans-serif;
+			font-size: 18px;
+			color: #333;
+			line-height: 1.6;
+			padding: 20px;
+			background-color: #ffffff;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			min-height: 100vh;
+			margin: 0;
+		}
+
+		.container {
+			text-align: center;
+		}
+
+		.logo-container {
+			margin-bottom: 10px;
+		}
+
+		.logo-container img {
+			max-width: 80px;
+		}
+
+		.email-title {
+			font-size: 26px;
+			font-weight: bold;
+			margin-bottom: 30px;
+			color: #1a202c;
+		}
+
+		.important-box {
+			border: 2px dashed #444;
+			background-color: #f8f8f8;
+			margin: 30px auto;
+			padding: 20px;
+			text-align: center;
+			font-size: 22px;
+			max-width: 400px;
+		}
+
+		a {
+			color: #0056b3;
+			font-weight: bold;
+		}
+
+		.footer-note {
+			font-size: 16px;
+			color: #666;
+			margin-top: 30px;
+		}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<div class="logo-container">
+			<img src="https://www.stability.org/V1/Images/pinwheel.png" width="60" alt="Stability Logo">
+		</div>
+
+		<div class="email-title"><% RecipientsName %>, You Have a New Message</div>
+
+		<p>Your team leader on Stability sent you the following message:</p>
+
+		<div class="important-box">
+			<div><% Message %></div><br>
+		</div>
+
+		<p>If you need help, contact <a href="mailto:Support@Stability.org">Support@Stability.org</a>.</p>
+
+		<div class="footer-note">
+			With care,<br>
+			The Stability.org Team
+		</div>
+	</div>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" fill="none">
+  <defs>
+    <linearGradient id="threadGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1a4dbe"/>
+      <stop offset="50%" stop-color="#3dd9e6"/>
+      <stop offset="100%" stop-color="#45c8c8"/>
+    </linearGradient>
+    <linearGradient id="layer1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1432" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#1a4dbe" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="white"/>
+      <stop offset="100%" stop-color="#f8f9fc"/>
+    </linearGradient>
+    <filter id="shadow1" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="8" flood-color="#0a1432" flood-opacity="0.07"/>
+    </filter>
+    <filter id="personGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0a1432" flood-opacity="0.1"/>
+    </filter>
+    <clipPath id="circClip1"><circle cx="0" cy="0" r="26"/></clipPath>
+    <clipPath id="circClip2"><circle cx="0" cy="0" r="26"/></clipPath>
+  </defs>
+
+  <!-- Background -->
+  <rect width="520" height="440" rx="16" fill="url(#layer1)"/>
+
+  <!-- ============================================ -->
+  <!-- THE CONTINUOUS THREAD — the core visual idea -->
+  <!-- ============================================ -->
+
+  <!-- Persistent data river running through the entire graphic -->
+  <path d="M0,310 C60,310 80,290 130,290 C180,290 200,310 260,310 C320,310 340,290 390,290 C440,290 460,310 520,310"
+    stroke="url(#threadGrad)" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.3"/>
+  <path d="M0,316 C60,316 80,296 130,296 C180,296 200,316 260,316 C320,316 340,296 390,296 C440,296 460,316 520,316"
+    stroke="url(#threadGrad)" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.15"/>
+
+  <!-- Glowing data nodes along the thread -->
+  <circle cx="130" cy="290" r="5" fill="#3dd9e6" opacity="0.5"/>
+  <circle cx="130" cy="290" r="2.5" fill="#3dd9e6"/>
+  <circle cx="260" cy="310" r="5" fill="#3dd9e6" opacity="0.5"/>
+  <circle cx="260" cy="310" r="2.5" fill="#3dd9e6"/>
+  <circle cx="390" cy="290" r="5" fill="#3dd9e6" opacity="0.5"/>
+  <circle cx="390" cy="290" r="2.5" fill="#3dd9e6"/>
+
+  <!-- "Stability Platform" label on the thread -->
+  <rect x="190" y="324" width="140" height="22" rx="11" fill="#0a1432" opacity="0.06"/>
+  <text x="213" y="339" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#1a4dbe" letter-spacing="1">STABILITY LAYER</text>
+
+  <!-- ============================================ -->
+  <!-- YEAR/ERA COLUMNS -->
+  <!-- ============================================ -->
+
+  <!-- Year labels -->
+  <text x="100" y="395" font-family="system-ui, sans-serif" font-size="11" fill="#8896a8" text-anchor="middle">2023</text>
+  <text x="260" y="395" font-family="system-ui, sans-serif" font-size="11" fill="#8896a8" text-anchor="middle">2024</text>
+  <text x="420" y="395" font-family="system-ui, sans-serif" font-size="11" fill="#8896a8" text-anchor="middle">2025</text>
+
+  <!-- Vertical era dividers -->
+  <line x1="180" y1="60" x2="180" y2="375" stroke="#e0e4ea" stroke-width="1" stroke-dasharray="4,6"/>
+  <line x1="340" y1="60" x2="340" y2="375" stroke="#e0e4ea" stroke-width="1" stroke-dasharray="4,6"/>
+
+  <!-- ============================================ -->
+  <!-- LEADER CARDS — each era has a leader who changes -->
+  <!-- ============================================ -->
+
+  <!-- Header -->
+  <text x="260" y="40" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#0a1432" text-anchor="middle">Leadership Changes. Knowledge Persists.</text>
+
+  <!-- LEADER 1: 2023 — EM Director A -->
+  <g transform="translate(100, 120)" filter="url(#shadow1)">
+    <rect x="-60" y="-30" width="120" height="130" rx="12" fill="url(#cardFill)"/>
+    <!-- Person icon -->
+    <circle cx="0" cy="0" r="26" fill="#1a4dbe" opacity="0.1"/>
+    <circle cx="0" cy="-6" r="10" fill="#1a4dbe" opacity="0.6"/>
+    <path d="M-16,16 Q-16,4 0,4 Q16,4 16,16" fill="#1a4dbe" opacity="0.4"/>
+    <!-- Info -->
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432" text-anchor="middle">Director Williams</text>
+    <text x="0" y="58" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8" text-anchor="middle">EM Director</text>
+    <!-- Status badge -->
+    <rect x="-24" y="68" width="48" height="16" rx="8" fill="#e86430" opacity="0.12"/>
+    <text x="0" y="79" font-family="system-ui, sans-serif" font-size="7" font-weight="600" fill="#e86430" text-anchor="middle">ROTATED</text>
+  </g>
+
+  <!-- Transition arrow 1→2 -->
+  <g opacity="0.5">
+    <line x1="165" y1="120" x2="195" y2="120" stroke="#e86430" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <polygon points="195,117 201,120 195,123" fill="#e86430"/>
+  </g>
+
+  <!-- LEADER 2: 2024 — EM Director B -->
+  <g transform="translate(260, 120)" filter="url(#shadow1)">
+    <rect x="-60" y="-30" width="120" height="130" rx="12" fill="url(#cardFill)"/>
+    <!-- Person icon (different shade) -->
+    <circle cx="0" cy="0" r="26" fill="#e86430" opacity="0.1"/>
+    <circle cx="0" cy="-6" r="10" fill="#e86430" opacity="0.6"/>
+    <path d="M-16,16 Q-16,4 0,4 Q16,4 16,16" fill="#e86430" opacity="0.4"/>
+    <!-- Info -->
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432" text-anchor="middle">Director Patel</text>
+    <text x="0" y="58" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8" text-anchor="middle">EM Director</text>
+    <!-- Status badge -->
+    <rect x="-24" y="68" width="48" height="16" rx="8" fill="#e86430" opacity="0.12"/>
+    <text x="0" y="79" font-family="system-ui, sans-serif" font-size="7" font-weight="600" fill="#e86430" text-anchor="middle">ROTATED</text>
+  </g>
+
+  <!-- Transition arrow 2→3 -->
+  <g opacity="0.5">
+    <line x1="325" y1="120" x2="355" y2="120" stroke="#e86430" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <polygon points="355,117 361,120 355,123" fill="#e86430"/>
+  </g>
+
+  <!-- LEADER 3: 2025 — EM Director C -->
+  <g transform="translate(420, 120)" filter="url(#shadow1)">
+    <rect x="-60" y="-30" width="120" height="130" rx="12" fill="url(#cardFill)"/>
+    <!-- Person icon -->
+    <circle cx="0" cy="0" r="26" fill="#45c8c8" opacity="0.1"/>
+    <circle cx="0" cy="-6" r="10" fill="#45c8c8" opacity="0.6"/>
+    <path d="M-16,16 Q-16,4 0,4 Q16,4 16,16" fill="#45c8c8" opacity="0.4"/>
+    <!-- Info -->
+    <text x="0" y="44" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#0a1432" text-anchor="middle">Director Chen</text>
+    <text x="0" y="58" font-family="system-ui, sans-serif" font-size="8" fill="#8896a8" text-anchor="middle">EM Director</text>
+    <!-- Status badge — current, green -->
+    <rect x="-24" y="68" width="48" height="16" rx="8" fill="#45c8c8" opacity="0.12"/>
+    <text x="0" y="79" font-family="system-ui, sans-serif" font-size="7" font-weight="600" fill="#45c8c8" text-anchor="middle">CURRENT</text>
+  </g>
+
+  <!-- ============================================ -->
+  <!-- DATA CARDS anchored to the thread — showing what persists -->
+  <!-- ============================================ -->
+
+  <!-- Persistent data point 1 -->
+  <g transform="translate(72, 260)">
+    <rect x="0" y="0" width="110" height="24" rx="6" fill="white" filter="url(#shadow1)"/>
+    <circle cx="14" cy="12" r="5" fill="#3dd9e6" opacity="0.3"/>
+    <circle cx="14" cy="12" r="2.5" fill="#3dd9e6"/>
+    <text x="24" y="16" font-family="system-ui, sans-serif" font-size="8" fill="#0a1432">842 hrs logged</text>
+  </g>
+
+  <!-- Persistent data point 2 -->
+  <g transform="translate(205, 270)">
+    <rect x="0" y="0" width="110" height="24" rx="6" fill="white" filter="url(#shadow1)"/>
+    <circle cx="14" cy="12" r="5" fill="#f0a030" opacity="0.3"/>
+    <circle cx="14" cy="12" r="2.5" fill="#f0a030"/>
+    <text x="24" y="16" font-family="system-ui, sans-serif" font-size="8" fill="#0a1432">12 teams verified</text>
+  </g>
+
+  <!-- Persistent data point 3 -->
+  <g transform="translate(340, 260)">
+    <rect x="0" y="0" width="130" height="24" rx="6" fill="white" filter="url(#shadow1)"/>
+    <circle cx="14" cy="12" r="5" fill="#1a4dbe" opacity="0.3"/>
+    <circle cx="14" cy="12" r="2.5" fill="#1a4dbe"/>
+    <text x="24" y="16" font-family="system-ui, sans-serif" font-size="8" fill="#0a1432">Full history available</text>
+  </g>
+
+  <!-- Bottom label -->
+  <text x="260" y="425" font-family="system-ui, sans-serif" font-size="10" fill="#8896a8" text-anchor="middle">Leaders rotate — impact history compounds</text>
+</svg>

@@ -14,7 +14,7 @@ public partial class V1_UserControls_ActivityDashboard : System.Web.UI.UserContr
 	protected string organizationEventId = string.Empty;
 	protected string deploymentBeginEndDates = string.Empty;
 	public string date = string.Empty;
-	public string formattedDate = " - Choose Date";
+	public string formattedDate = "Choose A Date";
 
 	protected void Page_Load(object sender, EventArgs e)
 	{
@@ -23,7 +23,7 @@ public partial class V1_UserControls_ActivityDashboard : System.Web.UI.UserContr
 
 		if (!String.IsNullOrEmpty(date))
 		{
-			formattedDate = " - " + DateTime.Parse(date).ToLongDateString();
+			formattedDate = DateTime.Parse(date).ToLongDateString();
 			organizationEventId = HttpContext.Current.Request["organizationEventId"];
 
 			if (!String.IsNullOrEmpty(organizationEventId) && !CheckOrganizationEventsOnDate(organizationId, Convert.ToDateTime(date)))

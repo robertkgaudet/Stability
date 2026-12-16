@@ -1,5 +1,5 @@
 ﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Homer.master.cs" Inherits="MasterPages_Homer" %>
-
+<%@ Register Src="~/V1/UserControls/AdminNavigation.ascx" TagName="AdminNavigation" TagPrefix="uc" %>
 <!DOCTYPE html>
 <html>
 	<head runat="server">
@@ -1115,6 +1115,7 @@
 						<br />
 					</div>
 				</aside>
+				<uc:AdminNavigation ID="AdminNav" runat="server" Visible="false" />
 				<!-- Main Wrapper -->
 				<div id="wrapper">
 					<div id="divMasterCover" class="divMasterCover" runat="server"></div>

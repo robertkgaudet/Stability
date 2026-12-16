@@ -243,7 +243,7 @@
 		text-align:center;
 	}
     </style>
-	<h2>Daily Impact Report <%=formattedDate%>
+	<h2><%=formattedDate%> - Impact Report
 		<br /><small style="font-size:14px;">Choose a cell for the date of the report you want to view.</small>
 	</h2>
 	<div class="block day-simple-chart-wrapper-outer">
